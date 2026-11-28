@@ -1,0 +1,15 @@
+---
+title: ""
+date: "2026-11-28T23:45:37+08:00"
+entry-signature: "902408cc731be87784600ad3dd765dfb1c5552187a55671f8b8cfe591f0418a5"
+---
+
+::: {.log-photo-grid}
+
+![](/assets/log/20261128-234537-entry/photo-01.jpg)
+
+![](/assets/log/20261128-234537-entry/photo-02.jpg)
+
+![](/assets/log/20261128-234537-entry/photo-03.jpg)
+
+:::

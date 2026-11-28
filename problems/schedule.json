@@ -193,5 +193,10 @@
   ],
   "2026-11-27": [
     "linear-algebra-self-nilpotent-inverse"
+  ],
+  "2026-11-28": [
+    "linear-algebra-notes-151-hessenberg-determinant",
+    "linear-algebra-notes-152-row-sum-determinant",
+    "linear-algebra-notes-1532-factorial-determinant"
   ]
 }

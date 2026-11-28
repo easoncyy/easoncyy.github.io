@@ -1,0 +1,29 @@
+---
+title: "末列带参数的 Hessenberg 行列式"
+category-path: ["MATH", "LINEAR-ALGEBRA", "行列式"]
+tags: ["递推展开", "Hessenberg 行列式", "多项式"]
+source: "《高等代数学》· 1.5.1"
+draft: false
+---
+
+设 $n\ge2$，$a_1,\ldots,a_n$ 与 $\lambda$ 为实数。计算
+$$
+F_n=\begin{vmatrix}
+\lambda&0&\cdots&0&a_n\\
+-1&\lambda&\cdots&0&a_{n-1}\\
+0&-1&\ddots&\vdots&a_{n-2}\\
+\vdots&\ddots&\ddots&\lambda&a_2\\
+0&\cdots&0&-1&\lambda+a_1
+\end{vmatrix}.
+$$
+
+<!-- answer -->
+
+沿第一行展开。左上角元素的余子式仍是同型行列式，但参数列缩短为 $a_1,\ldots,a_{n-1}$。右上角元素的余子式是对角元全为 $-1$ 的上三角行列式，其值为 $(-1)^{n-1}$；相应代数余子式的符号为 $(-1)^{n+1}$，故这一项恰为 $a_n$。因此
+$$
+F_n=\lambda F_{n-1}+a_n,\qquad F_1=\lambda+a_1.
+$$
+反复代入得到
+$$
+\boxed{F_n=\lambda^n+a_1\lambda^{n-1}+a_2\lambda^{n-2}+\cdots+a_{n-1}\lambda+a_n}.
+$$

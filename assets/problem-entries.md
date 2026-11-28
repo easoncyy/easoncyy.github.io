@@ -1,3 +1,159 @@
+::: {.problem-day data-date="2026-11-28"}
+
+## 2026-11-28 {.problem-date-heading}
+
+::: {.problem-entry data-problem="{&quot;path&quot;: [&quot;MATH&quot;, &quot;LINEAR-ALGEBRA&quot;, &quot;行列式&quot;], &quot;tags&quot;: [&quot;递推展开&quot;, &quot;Hessenberg 行列式&quot;, &quot;多项式&quot;], &quot;title&quot;: &quot;末列带参数的 Hessenberg 行列式&quot;}"}
+
+```{=html}
+
+<div class="problem-meta">MATH / LINEAR-ALGEBRA / 行列式</div>
+
+<h3>01. 末列带参数的 Hessenberg 行列式</h3>
+
+<div class="entry-tags">#递推展开 · #Hessenberg 行列式 · #多项式</div>
+
+```
+
+设 $n\ge2$，$a_1,\ldots,a_n$ 与 $\lambda$ 为实数。计算
+$$
+F_n=\begin{vmatrix}
+\lambda&0&\cdots&0&a_n\\
+-1&\lambda&\cdots&0&a_{n-1}\\
+0&-1&\ddots&\vdots&a_{n-2}\\
+\vdots&\ddots&\ddots&\lambda&a_2\\
+0&\cdots&0&-1&\lambda+a_1
+\end{vmatrix}.
+$$
+
+```{=html}
+
+<details class="problem-answer"><summary>answer/ 展开答案</summary><div class="problem-solution">
+
+```
+
+沿第一行展开。左上角元素的余子式仍是同型行列式，但参数列缩短为 $a_1,\ldots,a_{n-1}$。右上角元素的余子式是对角元全为 $-1$ 的上三角行列式，其值为 $(-1)^{n-1}$；相应代数余子式的符号为 $(-1)^{n+1}$，故这一项恰为 $a_n$。因此
+$$
+F_n=\lambda F_{n-1}+a_n,\qquad F_1=\lambda+a_1.
+$$
+反复代入得到
+$$
+\boxed{F_n=\lambda^n+a_1\lambda^{n-1}+a_2\lambda^{n-2}+\cdots+a_{n-1}\lambda+a_n}.
+$$
+
+```{=html}
+
+</div></details>
+
+<p class="problem-source">来源：《高等代数学》· 1.5.1</p>
+
+```
+
+:::
+
+::: {.problem-entry data-problem="{&quot;path&quot;: [&quot;MATH&quot;, &quot;LINEAR-ALGEBRA&quot;, &quot;行列式&quot;], &quot;tags&quot;: [&quot;矩阵分解&quot;, &quot;初等变换&quot;, &quot;行和&quot;], &quot;title&quot;: &quot;行和减去原元素的行列式&quot;}"}
+
+```{=html}
+
+<div class="problem-meta">MATH / LINEAR-ALGEBRA / 行列式</div>
+
+<h3>02. 行和减去原元素的行列式</h3>
+
+<div class="entry-tags">#矩阵分解 · #初等变换 · #行和</div>
+
+```
+
+设 $n\ge2$，$A=(a_{ij})$ 是 $n$ 阶矩阵，记第 $i$ 行元素之和为 $s_i=\sum_{k=1}^n a_{ik}$。令 $B=(b_{ij})$，其中 $b_{ij}=s_i-a_{ij}$。证明：
+$$
+\det B=(-1)^{n-1}(n-1)\det A.
+$$
+
+```{=html}
+
+<details class="problem-answer"><summary>answer/ 展开答案</summary><div class="problem-solution">
+
+```
+
+令 $J$ 为所有元素均为 $1$ 的 $n$ 阶矩阵，$I$ 为单位矩阵。由于 $(AJ)_{ij}=s_i$，有 $B=A(J-I)$，故
+$$
+\det B=\det A\,\det(J-I).
+$$
+计算后一个行列式：先将第 $2$ 至第 $n$ 行各自减去第 $1$ 行，再把第 $2$ 至第 $n$ 列分别加到第 $1$ 列。所得矩阵的第一行是 $(n-1,1,\ldots,1)$；其余各行在第一列均为 $0$，右下角是对角元全为 $-1$ 的对角矩阵。因此
+$$
+\det(J-I)=(n-1)(-1)^{n-1},
+$$
+代回即得所证。
+
+```{=html}
+
+</div></details>
+
+<p class="problem-source">来源：《高等代数学》· 1.5.2</p>
+
+```
+
+:::
+
+::: {.problem-entry data-problem="{&quot;path&quot;: [&quot;MATH&quot;, &quot;LINEAR-ALGEBRA&quot;, &quot;行列式&quot;], &quot;tags&quot;: [&quot;列变换&quot;, &quot;阶乘&quot;, &quot;三角行列式&quot;], &quot;title&quot;: &quot;列倍数与逐列作差求阶乘行列式&quot;}"}
+
+```{=html}
+
+<div class="problem-meta">MATH / LINEAR-ALGEBRA / 行列式</div>
+
+<h3>03. 列倍数与逐列作差求阶乘行列式</h3>
+
+<div class="entry-tags">#列变换 · #阶乘 · #三角行列式</div>
+
+```
+
+设 $n\ge2$。计算 $n$ 阶行列式
+$$
+D_n=\begin{vmatrix}
+1&2&3&\cdots&n\\
+-1&0&3&\cdots&n\\
+-1&-2&0&\cdots&n\\
+\vdots&\vdots&\vdots&\ddots&\vdots\\
+-1&-2&-3&\cdots&0
+\end{vmatrix}.
+$$
+其中第 $j$ 列在主对角线上方的元素为 $j$，下方的元素为 $-j$，而左上角元素为 $1$。
+
+```{=html}
+
+<details class="problem-answer"><summary>answer/ 展开答案</summary><div class="problem-solution">
+
+```
+
+从第 $j$ 列提出公因子 $j$（$j=1,\ldots,n$），得 $D_n=n!\det C$，其中 $C$ 的第一行全为 $1$；其余位置的元素在主对角线上方为 $1$，下方为 $-1$，主对角线上为 $0$。
+
+从右向左依次进行列变换 $C_j\leftarrow C_j-C_{j-1}$（$j=n,n-1,\ldots,2$）。第一行变为 $(1,0,\ldots,0)$。删去第一行、第一列后，余下矩阵为上三角矩阵：主对角元均为 $1$，紧邻其上的元素也为 $1$，其余元素为 $0$。所以 $\det C=1$，从而
+$$
+\boxed{D_n=n!}.
+$$
+
+```{=html}
+
+</div></details>
+
+<p class="problem-source">来源：《高等代数学》· 1.5.3（2）</p>
+
+```
+
+:::
+
+```{=html}
+
+<details id="discussion-2026-11-28" class="log-comments problem-discussion" data-comment-term="/problems/2026-11-28/" data-comment-date="2026-11-28" data-comment-title="每日好题 · 2026-11-28">
+
+<summary>discussion/ <span>2026-11-28 · 当日讨论</span></summary>
+
+<div class="log-comments-body"><p class="log-comments-status" aria-live="polite">展开后加载讨论，使用 GitHub 账号分享思路、提问或勘误。</p><div class="log-comments-widget"></div></div>
+
+</details>
+
+```
+
+:::
+
 ::: {.problem-day data-date="2026-11-27"}
 
 ## 2026-11-27 {.problem-date-heading}
@@ -6724,6 +6880,6 @@ $$
 
 ```{=html}
 
-<script id="problem-index" type="application/json">{"builtDate": "2026-11-27", "dates": {"2026-11-27": 1, "2026-11-26": 2, "2026-11-25": 4, "2026-11-24": 3, "2026-11-23": 7, "2026-11-22": 2, "2026-11-21": 2, "2026-11-20": 2, "2026-11-19": 2, "2026-11-18": 2, "2026-11-17": 3, "2026-11-16": 2, "2026-11-15": 2, "2026-11-14": 2, "2026-11-13": 2, "2026-11-12": 1, "2026-11-11": 2, "2026-11-10": 2, "2026-11-09": 3, "2026-11-08": 2, "2026-11-07": 2, "2026-11-06": 6, "2026-11-05": 1, "2026-11-04": 1, "2026-11-03": 3, "2026-11-02": 6, "2026-11-01": 2, "2026-10-31": 2, "2026-10-30": 2, "2026-10-29": 2, "2026-10-28": 3, "2026-10-27": 1, "2026-10-26": 2, "2026-10-25": 3, "2026-10-24": 2, "2026-10-23": 2, "2026-10-22": 4, "2026-10-21": 3, "2026-10-20": 2, "2026-10-19": 2, "2026-10-18": 4, "2026-10-17": 3, "2026-10-16": 3}}</script>
+<script id="problem-index" type="application/json">{"builtDate": "2026-11-28", "dates": {"2026-11-28": 3, "2026-11-27": 1, "2026-11-26": 2, "2026-11-25": 4, "2026-11-24": 3, "2026-11-23": 7, "2026-11-22": 2, "2026-11-21": 2, "2026-11-20": 2, "2026-11-19": 2, "2026-11-18": 2, "2026-11-17": 3, "2026-11-16": 2, "2026-11-15": 2, "2026-11-14": 2, "2026-11-13": 2, "2026-11-12": 1, "2026-11-11": 2, "2026-11-10": 2, "2026-11-09": 3, "2026-11-08": 2, "2026-11-07": 2, "2026-11-06": 6, "2026-11-05": 1, "2026-11-04": 1, "2026-11-03": 3, "2026-11-02": 6, "2026-11-01": 2, "2026-10-31": 2, "2026-10-30": 2, "2026-10-29": 2, "2026-10-28": 3, "2026-10-27": 1, "2026-10-26": 2, "2026-10-25": 3, "2026-10-24": 2, "2026-10-23": 2, "2026-10-22": 4, "2026-10-21": 3, "2026-10-20": 2, "2026-10-19": 2, "2026-10-18": 4, "2026-10-17": 3, "2026-10-16": 3}}</script>
 
 ```
