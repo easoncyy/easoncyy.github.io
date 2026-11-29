@@ -198,5 +198,9 @@
     "linear-algebra-notes-151-hessenberg-determinant",
     "linear-algebra-notes-152-row-sum-determinant",
     "linear-algebra-notes-1532-factorial-determinant"
+  ],
+  "2026-11-29": [
+    "linear-algebra-recent-adjugate-product",
+    "linear-algebra-recent-odd-skew-rank"
   ]
 }

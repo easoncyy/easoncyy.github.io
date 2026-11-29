@@ -1,3 +1,95 @@
+::: {.problem-day data-date="2026-11-29"}
+
+## 2026-11-29 {.problem-date-heading}
+
+::: {.problem-entry data-problem="{&quot;path&quot;: [&quot;MATH&quot;, &quot;LINEAR-ALGEBRA&quot;, &quot;矩阵&quot;], &quot;tags&quot;: [&quot;伴随矩阵&quot;, &quot;矩阵乘积&quot;], &quot;title&quot;: &quot;伴随矩阵乘积的次序&quot;}"}
+
+```{=html}
+
+<div class="problem-meta">MATH / LINEAR-ALGEBRA / 矩阵</div>
+
+<h3>01. 伴随矩阵乘积的次序</h3>
+
+<div class="entry-tags">#伴随矩阵 · #矩阵乘积</div>
+
+```
+
+设 $A,B$ 为同阶方阵，证明 $(AB)^*=B^*A^*$。要求证明也适用于奇异矩阵。
+
+```{=html}
+
+<details class="problem-answer"><summary>answer/ 展开答案</summary><div class="problem-solution">
+
+```
+
+先假设 $A,B$ 均可逆。由 $X^*=(\det X)X^{-1}$，有
+$$
+(AB)^*=\det(A)\det(B)B^{-1}A^{-1}=B^*A^*.
+$$
+对一般方阵，取 $A_t=A+tI$、$B_s=B+sI$。除有限多个 $t,s$ 外，两者均可逆，故已证等式对这些参数成立。两边每个元素都是 $t,s$ 的多项式，恒等式因而对所有 $t,s$ 成立。令 $t=s=0$，即得结论。
+
+```{=html}
+
+</div></details>
+
+<p class="problem-source">来源：近期讨论：《高等代数习题解》（杨子胥编）第 538 题的伴随矩阵性质延伸</p>
+
+```
+
+:::
+
+::: {.problem-entry data-problem="{&quot;path&quot;: [&quot;MATH&quot;, &quot;LINEAR-ALGEBRA&quot;, &quot;矩阵&quot;], &quot;tags&quot;: [&quot;反对称矩阵&quot;, &quot;行列式&quot;, &quot;秩&quot;], &quot;title&quot;: &quot;奇数阶反对称矩阵的秩&quot;}"}
+
+```{=html}
+
+<div class="problem-meta">MATH / LINEAR-ALGEBRA / 矩阵</div>
+
+<h3>02. 奇数阶反对称矩阵的秩</h3>
+
+<div class="entry-tags">#反对称矩阵 · #行列式 · #秩</div>
+
+```
+
+设 $A$ 为实数域上的 $n$ 阶反对称矩阵，$n$ 为奇数。证明 $\det A=0$，并进一步证明 $\operatorname{rank}(A)$ 为偶数。
+
+```{=html}
+
+<details class="problem-answer"><summary>answer/ 展开答案</summary><div class="problem-solution">
+
+```
+
+由 $A^T=-A$，
+$$
+\det A=\det A^T=\det(-A)=(-1)^n\det A=-\det A,
+$$
+所以 $\det A=0$。
+
+若 $A\ne0$，选取 $a_{ij}\ne0$，将第 $i,j$ 个坐标置前。对其余坐标作适当的成对行、列初等变换，可把 $A$ 合同化为一个非零的 $2\times2$ 反对称块与一个 $n-2$ 阶反对称块的直和。合同变换不改变秩，而前一个块的秩为 $2$。对余下的反对称块重复此过程，直到剩下零矩阵。故 $\operatorname{rank}(A)$ 是若干个 $2$ 之和，为偶数。
+
+```{=html}
+
+</div></details>
+
+<p class="problem-source">来源：近期讨论：奇数阶反对称矩阵与行列式</p>
+
+```
+
+:::
+
+```{=html}
+
+<details id="discussion-2026-11-29" class="log-comments problem-discussion" data-comment-term="/problems/2026-11-29/" data-comment-date="2026-11-29" data-comment-title="每日好题 · 2026-11-29">
+
+<summary>discussion/ <span>2026-11-29 · 当日讨论</span></summary>
+
+<div class="log-comments-body"><p class="log-comments-status" aria-live="polite">展开后加载讨论，使用 GitHub 账号分享思路、提问或勘误。</p><div class="log-comments-widget"></div></div>
+
+</details>
+
+```
+
+:::
+
 ::: {.problem-day data-date="2026-11-28"}
 
 ## 2026-11-28 {.problem-date-heading}
@@ -6880,6 +6972,6 @@ $$
 
 ```{=html}
 
-<script id="problem-index" type="application/json">{"builtDate": "2026-11-28", "dates": {"2026-11-28": 3, "2026-11-27": 1, "2026-11-26": 2, "2026-11-25": 4, "2026-11-24": 3, "2026-11-23": 7, "2026-11-22": 2, "2026-11-21": 2, "2026-11-20": 2, "2026-11-19": 2, "2026-11-18": 2, "2026-11-17": 3, "2026-11-16": 2, "2026-11-15": 2, "2026-11-14": 2, "2026-11-13": 2, "2026-11-12": 1, "2026-11-11": 2, "2026-11-10": 2, "2026-11-09": 3, "2026-11-08": 2, "2026-11-07": 2, "2026-11-06": 6, "2026-11-05": 1, "2026-11-04": 1, "2026-11-03": 3, "2026-11-02": 6, "2026-11-01": 2, "2026-10-31": 2, "2026-10-30": 2, "2026-10-29": 2, "2026-10-28": 3, "2026-10-27": 1, "2026-10-26": 2, "2026-10-25": 3, "2026-10-24": 2, "2026-10-23": 2, "2026-10-22": 4, "2026-10-21": 3, "2026-10-20": 2, "2026-10-19": 2, "2026-10-18": 4, "2026-10-17": 3, "2026-10-16": 3}}</script>
+<script id="problem-index" type="application/json">{"builtDate": "2026-11-29", "dates": {"2026-11-29": 2, "2026-11-28": 3, "2026-11-27": 1, "2026-11-26": 2, "2026-11-25": 4, "2026-11-24": 3, "2026-11-23": 7, "2026-11-22": 2, "2026-11-21": 2, "2026-11-20": 2, "2026-11-19": 2, "2026-11-18": 2, "2026-11-17": 3, "2026-11-16": 2, "2026-11-15": 2, "2026-11-14": 2, "2026-11-13": 2, "2026-11-12": 1, "2026-11-11": 2, "2026-11-10": 2, "2026-11-09": 3, "2026-11-08": 2, "2026-11-07": 2, "2026-11-06": 6, "2026-11-05": 1, "2026-11-04": 1, "2026-11-03": 3, "2026-11-02": 6, "2026-11-01": 2, "2026-10-31": 2, "2026-10-30": 2, "2026-10-29": 2, "2026-10-28": 3, "2026-10-27": 1, "2026-10-26": 2, "2026-10-25": 3, "2026-10-24": 2, "2026-10-23": 2, "2026-10-22": 4, "2026-10-21": 3, "2026-10-20": 2, "2026-10-19": 2, "2026-10-18": 4, "2026-10-17": 3, "2026-10-16": 3}}</script>
 
 ```
