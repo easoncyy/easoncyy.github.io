@@ -1,0 +1,20 @@
+---
+title: "反正切指数函数与根式的积分"
+category-path: ["MATH", "CALCULUS", "不定积分"]
+tags: ["分部积分", "反正切代换"]
+source: "《微积分》（卢兴江等编）"
+draft: false
+---
+
+计算 $\displaystyle\int \frac{x e^{\arctan x}}{(1+x^2)^{3/2}}\,dx$。
+
+<!-- answer -->
+
+分部积分，取 $u=e^{\arctan x}$，$dv=x(1+x^2)^{-3/2}dx$，则 $du=e^{\arctan x}(1+x^2)^{-1}dx$，$v=-(1+x^2)^{-1/2}$。故
+$$
+I=-\frac{e^{\arctan x}}{\sqrt{1+x^2}}+\int\frac{e^{\arctan x}}{(1+x^2)^{3/2}}\,dx.
+$$
+令 $t=\arctan x$，后一个积分变为 $\int e^t\cos t\,dt=\frac12e^t(\sin t+\cos t)$。代回并化简，得
+$$
+\boxed{I=\frac{(x-1)e^{\arctan x}}{2\sqrt{1+x^2}}+C}.
+$$

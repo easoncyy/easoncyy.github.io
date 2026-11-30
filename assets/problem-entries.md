@@ -1,3 +1,106 @@
+::: {.problem-day data-date="2026-11-30"}
+
+## 2026-11-30 {.problem-date-heading}
+
+::: {.problem-entry data-problem="{&quot;path&quot;: [&quot;MATH&quot;, &quot;CALCULUS&quot;, &quot;不定积分&quot;], &quot;tags&quot;: [&quot;三角代换&quot;, &quot;部分分式&quot;], &quot;title&quot;: &quot;含二次根式与线性因子的积分&quot;}"}
+
+```{=html}
+
+<div class="problem-meta">MATH / CALCULUS / 不定积分</div>
+
+<h3>01. 含二次根式与线性因子的积分</h3>
+
+<div class="entry-tags">#三角代换 · #部分分式</div>
+
+```
+
+计算 $\displaystyle\int \frac{x\,dx}{(1+x)\sqrt{1-x-x^2}}$。
+
+```{=html}
+
+<details class="problem-answer"><summary>answer/ 展开答案</summary><div class="problem-solution">
+
+```
+
+设 $t=2x+1$，则 $1-x-x^2=(5-t^2)/4$，原积分化为
+$$
+\int\frac{t-1}{(t+1)\sqrt{5-t^2}}\,dt
+=\int\frac{dt}{\sqrt{5-t^2}}-2\int\frac{dt}{(t+1)\sqrt{5-t^2}}.
+$$
+令 $t=\sqrt5\sin\theta$，再令 $u=\tan(\theta/2)$，则
+$$
+\int\frac{dt}{(t+1)\sqrt{5-t^2}}
+=\int\frac{2\,du}{u^2+2\sqrt5u+1}
+=\frac12\ln\left|\frac{u+\sqrt5-2}{u+\sqrt5+2}\right|+C.
+$$
+其中 $u=t/(\sqrt5+\sqrt{5-t^2})$。因此在定义域的每个连通区间上，原函数为
+$$
+\boxed{\arcsin\frac{2x+1}{\sqrt5}-\ln\left|\frac{u+\sqrt5-2}{u+\sqrt5+2}\right|+C,\quad u=\frac{2x+1}{\sqrt5+2\sqrt{1-x-x^2}}}.
+$$
+
+```{=html}
+
+</div></details>
+
+<p class="problem-source">来源：《微积分》（苏德矿等编）</p>
+
+```
+
+:::
+
+::: {.problem-entry data-problem="{&quot;path&quot;: [&quot;MATH&quot;, &quot;CALCULUS&quot;, &quot;不定积分&quot;], &quot;tags&quot;: [&quot;分部积分&quot;, &quot;反正切代换&quot;], &quot;title&quot;: &quot;反正切指数函数与根式的积分&quot;}"}
+
+```{=html}
+
+<div class="problem-meta">MATH / CALCULUS / 不定积分</div>
+
+<h3>02. 反正切指数函数与根式的积分</h3>
+
+<div class="entry-tags">#分部积分 · #反正切代换</div>
+
+```
+
+计算 $\displaystyle\int \frac{x e^{\arctan x}}{(1+x^2)^{3/2}}\,dx$。
+
+```{=html}
+
+<details class="problem-answer"><summary>answer/ 展开答案</summary><div class="problem-solution">
+
+```
+
+分部积分，取 $u=e^{\arctan x}$，$dv=x(1+x^2)^{-3/2}dx$，则 $du=e^{\arctan x}(1+x^2)^{-1}dx$，$v=-(1+x^2)^{-1/2}$。故
+$$
+I=-\frac{e^{\arctan x}}{\sqrt{1+x^2}}+\int\frac{e^{\arctan x}}{(1+x^2)^{3/2}}\,dx.
+$$
+令 $t=\arctan x$，后一个积分变为 $\int e^t\cos t\,dt=\frac12e^t(\sin t+\cos t)$。代回并化简，得
+$$
+\boxed{I=\frac{(x-1)e^{\arctan x}}{2\sqrt{1+x^2}}+C}.
+$$
+
+```{=html}
+
+</div></details>
+
+<p class="problem-source">来源：《微积分》（卢兴江等编）</p>
+
+```
+
+:::
+
+```{=html}
+
+<details id="discussion-2026-11-30" class="log-comments problem-discussion" data-comment-term="/problems/2026-11-30/" data-comment-date="2026-11-30" data-comment-title="每日好题 · 2026-11-30">
+
+<summary>discussion/ <span>2026-11-30 · 当日讨论</span></summary>
+
+<div class="log-comments-body"><p class="log-comments-status" aria-live="polite">展开后加载讨论，使用 GitHub 账号分享思路、提问或勘误。</p><div class="log-comments-widget"></div></div>
+
+</details>
+
+```
+
+:::
+
 ::: {.problem-day data-date="2026-11-29"}
 
 ## 2026-11-29 {.problem-date-heading}
@@ -6972,6 +7075,6 @@ $$
 
 ```{=html}
 
-<script id="problem-index" type="application/json">{"builtDate": "2026-11-29", "dates": {"2026-11-29": 2, "2026-11-28": 3, "2026-11-27": 1, "2026-11-26": 2, "2026-11-25": 4, "2026-11-24": 3, "2026-11-23": 7, "2026-11-22": 2, "2026-11-21": 2, "2026-11-20": 2, "2026-11-19": 2, "2026-11-18": 2, "2026-11-17": 3, "2026-11-16": 2, "2026-11-15": 2, "2026-11-14": 2, "2026-11-13": 2, "2026-11-12": 1, "2026-11-11": 2, "2026-11-10": 2, "2026-11-09": 3, "2026-11-08": 2, "2026-11-07": 2, "2026-11-06": 6, "2026-11-05": 1, "2026-11-04": 1, "2026-11-03": 3, "2026-11-02": 6, "2026-11-01": 2, "2026-10-31": 2, "2026-10-30": 2, "2026-10-29": 2, "2026-10-28": 3, "2026-10-27": 1, "2026-10-26": 2, "2026-10-25": 3, "2026-10-24": 2, "2026-10-23": 2, "2026-10-22": 4, "2026-10-21": 3, "2026-10-20": 2, "2026-10-19": 2, "2026-10-18": 4, "2026-10-17": 3, "2026-10-16": 3}}</script>
+<script id="problem-index" type="application/json">{"builtDate": "2026-11-30", "dates": {"2026-11-30": 2, "2026-11-29": 2, "2026-11-28": 3, "2026-11-27": 1, "2026-11-26": 2, "2026-11-25": 4, "2026-11-24": 3, "2026-11-23": 7, "2026-11-22": 2, "2026-11-21": 2, "2026-11-20": 2, "2026-11-19": 2, "2026-11-18": 2, "2026-11-17": 3, "2026-11-16": 2, "2026-11-15": 2, "2026-11-14": 2, "2026-11-13": 2, "2026-11-12": 1, "2026-11-11": 2, "2026-11-10": 2, "2026-11-09": 3, "2026-11-08": 2, "2026-11-07": 2, "2026-11-06": 6, "2026-11-05": 1, "2026-11-04": 1, "2026-11-03": 3, "2026-11-02": 6, "2026-11-01": 2, "2026-10-31": 2, "2026-10-30": 2, "2026-10-29": 2, "2026-10-28": 3, "2026-10-27": 1, "2026-10-26": 2, "2026-10-25": 3, "2026-10-24": 2, "2026-10-23": 2, "2026-10-22": 4, "2026-10-21": 3, "2026-10-20": 2, "2026-10-19": 2, "2026-10-18": 4, "2026-10-17": 3, "2026-10-16": 3}}</script>
 
 ```

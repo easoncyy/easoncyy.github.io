@@ -1,5 +1,39 @@
 ::: {.log-stream}
 
+::: {#20261130-233500-entry .log-entry}
+
+```{=html}
+
+<div class="log-stamp"><time datetime="2026-11-30T23:35:00+08:00">2026-11-30 23:35:00 +0800</time></div>
+
+```
+
+::: {.log-payload}
+
+```{=html}
+
+<p class="log-entry-title">Saepe peccamus</p>
+
+```
+
+![](/assets/log/20261130-233500-entry/photo-01.jpg)
+
+```{=html}
+
+<details id="comments-20261130-233500-entry" class="log-comments" data-comment-term="/logs/20261130-233500-entry/">
+
+<summary>comments/ <span>评论</span></summary>
+
+<div class="log-comments-body"><p class="log-comments-status" aria-live="polite">展开后加载评论，使用 GitHub 账号参与讨论。</p><div class="log-comments-widget"></div></div>
+
+</details>
+
+```
+
+:::
+
+:::
+
 ::: {#20261129-225220-entry .log-entry}
 
 ```{=html}
