@@ -209,5 +209,8 @@
   ],
   "2026-12-01": [
     "fip-w12-optimal-merge-huffman"
+  ],
+  "2026-12-02": [
+    "fip-inorder-generator-mutation"
   ]
 }
