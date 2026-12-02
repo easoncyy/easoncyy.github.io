@@ -1,0 +1,813 @@
+---
+title: "FIP · 第二次小测复习笔记"
+date: "2026-12-02"
+category-path: ["AI", "FIP", "学习笔记"]
+categories: ["学习笔记", "小测复习"]
+description: "W1–12知识梳理、代码手推与20分钟模拟练习。"
+execute: {"enabled": false}
+toc-depth: 3
+---
+
+范围：W1–12，理论课、阅读材料与研讨课内容。考试时间20分钟。按第一次小测的两道程序输出、两道程序填空准备；以下模拟沿用每题25分。
+
+## 复习顺序与答题检查
+
+
+先过W9–12代码，再复习W6–8递归、分治与栈队列，最后查W1–5语法细节。复杂实现先认清出口、状态更新和返回值，再尝试遮住关键行填空。
+
+| 题型 | 手推方式 | 最后检查 |
+|---|---|---|
+| 输出 | 记录变量、容器和打印顺序；递归区分进入与返回 | 空格、换行、`None`、列表与数组打印差异 |
+| 填空 | 先读功能与接口，再确定每空的状态或边界 | 空位前后已有的符号、左闭右开、返回值是否接回 |
+
+20分钟可按输出各4分钟、填空各5分钟、检查2分钟分配。练习时先手推，再运行核对。
+
+## W1 计算与程序基础
+
+
+| 知识 | 易错点 |
+|---|---|
+| `input()` | 返回字符串；`int(input())` 才是整数 |
+| `map(int, input().split())` | 按空白分隔并转换；`map` 是可迭代对象，不是列表 |
+| `/`、`//`、`%` | 真除、向下取整、取余；`-7//2 == -4`，`-7%2 == 1` |
+| `**` | 右结合，`2**3**2 == 512`；`-2**2 == -4` |
+| `print(a,b)` | 默认用空格分隔，结尾换行；`end=' '` 改为尾随空格 |
+| `print()` | 单独输出换行；连续调用可能产生空行 |
+| 转换 | `int(3.9)==3`，`int('3.9')` 报错 |
+| 赋值 | `a,b=b,a` 先算右侧；`=` 赋值，`==` 比较 |
+
+哨兵输入先判断是否结束，再累计。平均数要处理没有有效数据的情况。时间换算先统一单位：小时乘3600、分钟乘60；除法和取余可拆回时分秒。
+
+格式化：`f'{x:.2f}'` 保留两位小数并输出字符串；浮点数可能有误差，数值迭代用容差判断，不宜依赖精确相等。
+
+## W2 枚举与减治
+
+
+### 分支、逻辑与循环
+
+
+`if/elif/else` 只进入第一个满足的分支；多个独立 `if` 可分别执行。条件表达式为 `a if condition else b`。
+
+`and`、`or` 短路且返回操作数，不一定返回布尔值：`0 or [] or 'x'` 得到 `'x'`。`not` 返回布尔值。空容器、0、`None` 为假。
+
+`range(start, stop, step)` 不含 `stop`，步长不能为0；`range(6,0,-2)` 为6、4、2。`break` 只退出最近一层循环；`continue` 跳过本轮剩余语句。循环正常结束执行 `else`，因 `break` 结束则跳过。
+
+### 素数、枚举与最大公约数
+
+
+```python
+def is_prime(n):
+    if n < 2:
+        return False
+    for d in range(2, int(n ** 0.5) + 1):
+        if n % d == 0:
+            return False
+    return True
+
+def gcd(a, b):
+    while b:
+        a, b = b, a % b
+    return a
+```
+
+
+素数判断到平方根即可，整除则提前返回。最大公约数从小到大枚举时用 `range(1,min(a,b)+1)`，每次遇到公约数更新答案。
+
+零钱枚举先确定变量范围，最后一种金额可由剩余金额计算，避免多余循环。二分求根需要连续性及合适的异号区间，每轮保留仍包含根的一半。
+
+## W3 迭代、模拟与函数
+
+
+### 参数、返回值与状态
+
+
+| 写法 | 含义 |
+|---|---|
+| `f(a,b=1)` | 默认参数在定义时求值 |
+| `f(x=2)` | 关键字按参数名传值 |
+| `*args` / `**kwargs` | 定义处收集位置实参 / 关键字实参 |
+| `f(*values)` / `f(**mapping)` | 调用处拆开实参 |
+| `return a,b` | 返回元组，可拆包 |
+| 无 `return` 或裸 `return` | 返回 `None`，打印不等于返回 |
+| `x: int` | 类型注解，默认不强制检查 |
+
+函数内赋值通常创建局部变量；修改外部列表内容与重新绑定变量不同。`global` 用于重新绑定全局变量。
+
+可变默认参数会跨调用保留：`memo={}` 共用默认缓存；`memo=None` 后在函数内新建字典，每次顶层调用独立。递归时显式传入同一个 `memo`，同次计算仍共享缓存。
+
+### 数值迭代与模拟
+
+
+- 牛顿法：$x_{new}=x-f(x)/f'(x)$，检查导数为0及终止条件。
+- 弦截法：$x_2=x_1-f(x_1)(x_1-x_0)/(f(x_1)-f(x_0))$，检查分母；更新两个旧点。
+- 残差 `abs(f(x))` 与步长 `abs(x-old)` 不是同一判据，应按题意判断。
+- 蒙特卡洛估计由命中比例换算；圆周率例为四分之一圆命中比例乘4。
+- `random.seed` 便于复现随机序列，不保证结果更准确；`randint(a,b)` 包含两端，`range` 不含右端。
+
+字符串不可原地修改。`split` 分割，`join` 拼接字符串，`strip` 去两端指定字符，`find` 未找到返回-1。大整数按字符串逐位加法时，从末位计算，保存进位，最后反转结果。
+
+## W4 序列与查找
+
+
+### 切片、别名与遍历
+
+
+```python
+a = [4, 9, 1, 6, 8]
+a[::2]       # [4,1,8]
+a[::-1]      # [8,6,1,9,4]
+a[-1]        # 8
+b = a        # 同一个列表
+c = a[:]     # 浅拷贝；嵌套元素仍可能共享
+```
+
+
+`a=[[]]*2` 的两个位置指向同一个内层列表；`[[] for _ in range(2)]` 才创建两个内层列表。`append`、`sort` 等原地修改方法通常返回 `None`；`sorted` 返回新列表。
+
+`enumerate(a,start=1)` 给出编号和元素，`start` 只改编号，不跳过元素。`zip(a,b)` 按位置配对，默认到较短序列结束。`any` 遇真停止、`all` 遇假停止；空输入分别为假、真。生成器表达式可边生成边短路，列表推导式会先算完列表。
+
+### 闭区间二分查找
+
+
+```python
+def binary_search(a, target):
+    left, right = 0, len(a) - 1
+    while left <= right:
+        mid = left + (right - left) // 2
+        if a[mid] == target:
+            return mid
+        if a[mid] < target:
+            left = mid + 1
+        else:
+            right = mid - 1
+    return -1
+```
+
+
+前提是按查找键有序。闭区间循环用 `<=`，更新必须排除已比较的 `mid`。线性查找 $O(n)$，二分 $O(\log n)$；切片版递归需额外计算复制成本。
+
+## W5 哈希、字典与集合
+
+
+哈希把键映射到位置，冲突可用开链或线性探测处理。哈希表平均查找 $O(1)$，不保证最坏 $O(1)$。线性探测删除不能简单清空而破坏后续查找链。
+
+| 操作 | 注意 |
+|---|---|
+| `d[k]` | 缺键抛 `KeyError` |
+| `d.get(k,0)` | 缺键返回0，不插入 |
+| `for k in d` | 遍历键；字典保持插入顺序，不是自动按键排序 |
+| `d.items()` | 键值对；`values()` 为值 |
+| 字典键、集合元素 | 必须可哈希；含列表的元组也不可哈希 |
+| `{}` / `set()` | 空字典 / 空集合 |
+| 集合运算 | `&` 交、`\|` 并、`-` 差、`^` 对称差 |
+
+```python
+def modes(scores):
+    count = {}
+    for score in scores:
+        count[score] = count.get(score, 0) + 1
+    if not count:
+        return []
+    most = max(count.values())
+    return sorted((s for s, n in count.items() if n == most), key=float)
+```
+
+
+`key=float` 只生成比较依据，返回元素仍是原类型。多条件排序可用 `key=lambda x:(x[0],-x[1])`；排序稳定。
+
+两数之和：先查 `target-x` 是否已经见过，再保存当前值，避免同一元素用两次。异常处理捕获具体类型，不能用裸 `except: pass` 掩盖问题。
+
+## W6 递归与记忆化
+
+
+递归检查三件事：出口、规模减小、子调用结果如何组合。输出题分清递归前打印与递归后打印；每层有自己的参数和局部变量。
+
+```python
+def hanoi(n, source, aux, target):
+    if n == 0:
+        return
+    hanoi(n - 1, source, target, aux)
+    print(source, target)
+    hanoi(n - 1, aux, source, target)
+
+def fib_memo(n, memo=None):
+    if memo is None:
+        memo = {}
+    if n in memo:
+        return memo[n]
+    if n < 2:
+        result = n
+    else:
+        result = fib_memo(n - 1, memo) + fib_memo(n - 2, memo)
+    memo[n] = result
+    return result
+```
+
+
+汉诺塔移动 $2^n-1$ 次，栈空间 $O(n)$。朴素fib重复计算，`fib(4)` 含自身调用9次；记忆化每个状态算一次，时间、缓存和递归栈均为 $O(n)$。`@lru_cache(maxsize=None)` 可替代手写缓存，参数须可哈希，结果应适合复用。
+
+杨辉三角先算一次上一行，再组合：不能在循环里反复递归求同一行。全排列是选择、递归、撤销；保存答案要用当前路径的副本。尾递归返回后无需额外运算，但Python默认不做尾调用优化。
+
+## W7 分治与排序
+
+
+### 归并排序与逆序对
+
+
+```python
+def merge_sort(a):
+    if len(a) <= 1:
+        return a[:]
+    mid = len(a) // 2
+    left = merge_sort(a[:mid])
+    right = merge_sort(a[mid:])
+    i = j = 0
+    out = []
+    while i < len(left) and j < len(right):
+        if left[i] <= right[j]:
+            out.append(left[i])
+            i += 1
+        else:
+            out.append(right[j])
+            j += 1
+    return out + left[i:] + right[j:]
+```
+
+
+归并先递归再合并，时间 $O(n\log n)$。数逆序对时，仅当 `left[i] > right[j]` 取右元素，新增 `len(left)-i` 对；相等不计。循环归并依次合并长度1、2、4、8的有序段。
+
+快排先分区再递归，平均 $O(n\log n)$；首元素为基准遇到有序输入可退化到 $O(n^2)$。三路分区分别保存小于、等于、大于基准的元素。
+
+### 最大连续子串和
+
+
+```python
+def max_sum(a):
+    prefix = min_prefix = 0
+    best = a[0]
+    for x in a:
+        prefix += x
+        best = max(best, prefix - min_prefix)
+        min_prefix = min(min_prefix, prefix)
+    return best
+```
+
+
+约定非空输入且子串不能为空。先用之前的最小前缀更新答案，再更新最小前缀；否则可能把空串0当答案。Kadane等价地维护“以当前位置结尾的最大和”：`ending=max(x,ending+x)`。两者均为 $O(n)$ 时间、$O(1)$ 辅助空间。
+
+## W8 栈、队列与Git
+
+
+数组按下标访问 $O(1)$，中间插删 $O(n)$；链表按位置查找 $O(n)$，已知合适结点引用时改链可为 $O(1)$。
+
+栈：`append/pop()`，后进先出。队列：`deque.append/popleft()`，先进先出；`list.pop(0)` 单次 $O(n)$。
+
+```python
+def is_valid(s):
+    stack = []
+    pairs = {')': '(', ']': '[', '}': '{'}
+    for ch in s:
+        if ch in '([{':
+            stack.append(ch)
+        else:
+            if not stack or stack[-1] != pairs[ch]:
+                return False
+            stack.pop()
+    return not stack
+```
+
+
+输入只含六种括号。先判栈空避免越界；结束后仍有左括号也不合法。时间、最坏空间均为 $O(n)$。
+
+Git：`add` 工作区到暂存区，`commit` 生成本地提交，`push` 推送远程；`.gitignore` 忽略文件，不会自动取消已经跟踪的文件。
+
+## W9 循环队列、窗口与优先队列
+
+
+### 循环队列
+
+
+线性读写指针到末尾后不能复用前方空位，产生假溢出。循环队列用 `% capacity` 绕回。
+
+| 方案 | 空 | 满 | 可存个数 |
+|---|---|---|---|
+| 用计数 | `count==0` | `count==capacity` | `capacity` |
+| 留一空位 | `front==rear` | `(rear+1)%capacity==front` | `capacity-1` |
+
+```python
+class CircularQueue:
+    def __init__(self, capacity):
+        self.items = [None] * capacity
+        self.capacity = capacity
+        self.front = self.rear = self.count = 0
+
+    def enqueue(self, x):
+        if self.count == self.capacity:
+            return
+        self.items[self.rear] = x
+        self.rear = (self.rear + 1) % self.capacity
+        self.count += 1
+
+    def dequeue(self):
+        if self.count == 0:
+            return None
+        x = self.items[self.front]
+        self.front = (self.front + 1) % self.capacity
+        self.count -= 1
+        return x
+```
+
+
+`front` 指向下一个出队位置，`rear` 指向下一个写入位置；`front==rear` 在计数方案中可能空也可能满。数组残留旧数据不等于仍在队列。容量4，入1、2，出一次，再入3、4、5，最后为 `front=rear=1,count=4`，逻辑顺序2、3、4、5。
+
+约瑟夫环固定数组模拟：下标始终 `(i+1)%n`，空位不计数；5人数到3，出圈3、1、5、2，留下4。
+
+### 单调队列
+
+
+```python
+from collections import deque
+
+def max_sliding_window(nums, k):
+    dq = deque()
+    result = []
+    for i, x in enumerate(nums):
+        if dq and dq[0] <= i - k:
+            dq.popleft()
+        while dq and nums[dq[-1]] <= x:
+            dq.pop()
+        dq.append(i)
+        if i >= k - 1:
+            result.append(nums[dq[0]])
+    return result
+```
+
+
+存下标，头部删过期、尾部删不优；新值更大且更晚过期，旧小值不再可能成为最大值。对应数值从头到尾递减，队头是最大值下标。每个下标至多进出一次，时间 $O(n)$，队列空间 $O(k)$。求最小值把尾部比较改为 `>=`。
+
+### 优先队列与SSH
+
+
+`heapq` 默认最小先出；元组 `(priority,sequence,task)` 先比优先级，再比到达序号。优先级3、1、4、1、5，对应1起始编号的处理顺序2、4、1、3、5。最大先出存负数。`heapq.merge(*runs)` 要求每一路已经有序，`*` 在调用处解包。
+
+SSH只上传 `.pub` 公钥，私钥留本机；`ssh -T git@github.com` 测认证，`git remote -v` 查地址，`remote set-url` 切换SSH。
+
+## W10 NumPy：形状、广播与聚合
+
+
+### 数组与索引
+
+
+`shape` 为各轴长度，`ndim` 为轴数，`size` 为总元素数，`dtype` 为类型，`itemsize` 为单元素字节数。数学4维向量可以是 `shape=(4,),ndim=1`。`5.` 是浮点数 `5.0`。
+
+`np.array` 创建；`zeros/ones/full/eye` 填充；`arange` 不含终点，`linspace` 默认含两端；`reshape` 不改变总元素数。
+
+```python
+import numpy as np
+A = np.array([[1, 2, 3], [4, 5, 6]])
+A[0]           # [1,2,3]，shape (3,)
+A[:, 1]        # [2,5]，shape (2,)
+A[:, 1:2]      # [[2],[5]]，shape (2,1)
+A[A > 3]       # [4,5,6]，同形掩码筛元素，结果一维
+A[A[:, 0] > 2] # 4,5,6，一维行掩码筛整行
+```
+
+
+数组基本切片通常为视图，修改可影响原数组，独立副本用 `.copy()`；布尔索引通常得到副本，但 `A[mask]=x` 直接修改A。多条件写 `(A>1)&(A<5)`，不用 `and`；取并用 `|`，表格内注意符号转义。
+
+### 聚合、形状与广播
+
+
+| 对 `A.shape==(2,3)` | 值 | 形状 |
+|---|---|---|
+| `A.sum(axis=0)` | `[5,7,9]` | `(3,)` |
+| `A.sum(axis=1)` | `[6,15]` | `(2,)` |
+| `A.mean(axis=1,keepdims=True)` | `[[2.],[5.]]` | `(2,1)` |
+| `A.argmax(axis=1)` | `[2,2]` | `(2,)` |
+| `(A>=3).all(axis=1)` | `[False,True]` | `(2,)` |
+
+`axis` 指定被消去的轴：0消行得每列统计，1消列得每行统计。不指定轴汇总全部；`argmax()` 返回展平位置，有并列取第一个。`any/all` 可逐轴归约。`np.argsort(total)[::-1][:3]` 返回总分前三名下标。
+
+广播从最后一维对齐，各维相等或某一侧为1；缺失前导轴视为1。`(5,3)+(3,)` 可，`(5,3)+(5,)` 不可，改为 `(5,1)` 可按行加。`keepdims=True` 便于保留单轴进行广播。
+
+### 向量、矩阵与标准化
+
+
+| 运算 | 实现 | 注意 |
+|---|---|---|
+| 内积 | `np.dot(u,v)` | 一维时为标量 |
+| L2范数 | `np.linalg.norm(v)` | $\sqrt{\sum v_i^2}$ |
+| 欧氏距离 | `np.linalg.norm(u-v)` | 不是绝对值之和 |
+| 余弦 | `np.dot(u,v)/(norm(u)*norm(v))` | 零向量无定义；不是 `np.cosine_similarity` |
+| 逐元素乘 | `A*B` | 适用广播 |
+| 矩阵乘 | `A@B` | `(m,n)@(n,p)→(m,p)` |
+
+余弦看方向，正倍数缩放不变；内积也受模长影响。`cosine_similarity` 是笔记自定义函数。`(m,n)@(n,)→(m,)`；一维数组 `.T` 不会变成列矩阵。
+
+```python
+# X: (batch,in)，W: (out,in)，b: (out,)
+H = X @ W.T + b                     # (batch,out)
+mean = data.mean(axis=0)
+std = data.std(axis=0)
+z = (data - mean) / np.where(std == 0, 1, std)
+norms = np.linalg.norm(ratings, axis=1, keepdims=True)
+U = ratings / np.where(norms == 0, 1, norms)
+S = U @ U.T                        # 两两余弦；零行须另定规则
+```
+
+
+Z-score为 $(x-\mu)/\sigma$，可为负；Min-Max为 $(x-min)/(max-min)$，需检查常数列。批量点每行一个，先旋转再缩放用 `((S@R)@points.T).T`，从右向左作用。
+
+装包使用 `python -m pip` 对齐解释器，虚拟环境 `.venv` 不提交。`plt.plot` 画线，`show` 显示，`savefig` 保存；导入失败先读异常，不要吞掉错误。
+
+## W11 树的遍历与BST
+
+
+### 术语与四种遍历
+
+
+深度从根向下数边；高度从当前结点到最远叶子数边。根深度0，叶子高度0，空树高度约定为 $-1$。一般树用 `children` 列表，二叉树用 `left/right`，空孩子为 `None`。
+
+```python
+class TreeNode:
+    def __init__(self, val):
+        self.val = val
+        self.left = self.right = None
+
+def postorder(node):
+    if node is None:
+        return
+    postorder(node.left)
+    postorder(node.right)
+    print(node.val, end=' ')
+```
+
+
+前、中、后序都递归左再右，只改变访问当前结点的位置。树为根1、左2（孩子4、5）、右3时：
+
+| 遍历 | 顺序 | 输出 |
+|---|---|---|
+| 前序 | 根左右 | `1 2 4 5 3` |
+| 中序 | 左根右 | `4 2 5 1 3` |
+| 后序 | 左右根 | `4 5 2 3 1` |
+| 层序 | 每层从左到右 | `1 2 3 4 5` |
+
+### 显式栈与队列
+
+
+```python
+def inorder_stack(root):
+    stack, node = [], root
+    while stack or node:
+        while node:
+            stack.append(node)
+            node = node.left
+        node = stack.pop()
+        print(node.val, end=' ')
+        node = node.right
+
+def postorder_stack(root):
+    if root is None:
+        return
+    s1, s2 = [root], []
+    while s1:
+        node = s1.pop()
+        s2.append(node)
+        if node.left:
+            s1.append(node.left)
+        if node.right:
+            s1.append(node.right)
+    while s2:
+        print(s2.pop().val, end=' ')
+
+def level_order(root):
+    if root is None:
+        return
+    q = deque([root])
+    while q:
+        node = q.popleft()
+        print(node.val, end=' ')
+        if node.left:
+            q.append(node.left)
+        if node.right:
+            q.append(node.right)
+```
+
+
+前序显式栈：弹出即访问，先压右再压左。后序双栈：先压左再压右，放入s2为根右左，弹出打印为左右根。`append` 暂存不等于打印。所有遍历时间 $O(n)$；递归栈 $O(h+1)$，双栈 $O(n)$，层序 $O(w)$。
+
+表达式树前序为前缀、后序为后缀；中序需括号恢复原语义。叶子计数先判空返回0，再判左右均空返回1；总结点为 `1+左结点数+右结点数`。
+
+### BST查找、插入与删除
+
+
+BST约束整棵子树：左侧全部小于根，右侧全部大于根。中序升序，查找每次排除一侧，不保证一半。
+
+```python
+def insert(root, val):
+    if root is None:
+        return TreeNode(val)
+    if val < root.val:
+        root.left = insert(root.left, val)
+    elif val > root.val:
+        root.right = insert(root.right, val)
+    return root
+
+def delete(root, val):
+    if root is None:
+        return None
+    if val < root.val:
+        root.left = delete(root.left, val)
+    elif val > root.val:
+        root.right = delete(root.right, val)
+    else:
+        if root.left is None:
+            return root.right
+        if root.right is None:
+            return root.left
+        succ = root.right
+        while succ.left:
+            succ = succ.left
+        root.val = succ.val
+        root.right = delete(root.right, succ.val)
+    return root
+```
+
+
+约定重复值不插入。调用 `root=insert(root,x)`、`root=delete(root,x)` 接回新根。双孩子删除使用右子树最小值替换，再删除原后继；直接返回左孩子会丢失右子树。单孩子由孩子顶替，叶子返回 `None`。
+
+普通BST操作 $O(h+1)$，平均常见情形 $O(\log n)$，有序插入退化 $O(n)$。静态查找适合排序数组，动态有序查询适合平衡树。
+
+## W12 AVL、红黑树、堆与哈夫曼
+
+
+### 平衡树
+
+
+AVL每个结点满足 $|h(left)-h(right)|\le1$；插入后从新增结点向上找最低失衡祖先，按路径判断：
+
+| 类型 | 调整 | 次数 |
+|---|---|---|
+| LL | 右旋根，左孩子上升 | 单旋 |
+| RR | 左旋根，右孩子上升 | 单旋 |
+| LR | 左旋左孩子，再右旋根 | 双旋 |
+| RL | 右旋右孩子，再左旋根 | 双旋 |
+
+`rotateWithLeftChild` 是与左孩子旋转，即右旋，不是左旋。旋转保持中序不变；中间子树要重新接回，不能丢失。保存高度时先更新下降旧根，再更新上升新根。
+
+```python
+def right_rotate(root):
+    new_root = root.left
+    root.left = new_root.right
+    new_root.right = root
+    return new_root
+
+def left_rotate(root):
+    new_root = root.right
+    root.right = new_root.left
+    new_root.left = root
+    return new_root
+```
+
+
+这里只演示指针变化。红黑树的根和NIL为黑，红结点不能相邻，各结点到后代NIL的路径黑结点数相同。通过染色和旋转保持高度 $O(\log n)$，不要求每个结点左右高度差至多1。AVL、红黑树查找插删最坏均为 $O(\log n)$。
+
+### 堆与建堆
+
+
+小根堆是完全二叉树，每个父结点不大于孩子；堆顶最小，数组不是排序结果。
+
+| 下标 | 公式 |
+|---|---|
+| 父，`i>0` | `(i-1)//2` |
+| 左、右孩子 | `2*i+1`、`2*i+2`，须小于n |
+| 最后非叶子 | `n//2-1` |
+
+```python
+def sift_down(a, i, n):
+    smallest = i
+    left, right = 2 * i + 1, 2 * i + 2
+    if left < n and a[left] < a[smallest]:
+        smallest = left
+    if right < n and a[right] < a[smallest]:
+        smallest = right
+    if smallest != i:
+        a[i], a[smallest] = a[smallest], a[i]
+        sift_down(a, smallest, n)
+
+def heapify(a):
+    for i in range(len(a) // 2 - 1, -1, -1):
+        sift_down(a, i, len(a))
+```
+
+
+先建好子树，再调整父结点；从根向末尾只扫一遍可能得不到堆。`[4,10,3,5,1]` 先下沉索引1，得到 `[4,1,3,5,10]`，再下沉0得 `[1,4,3,5,10]`。
+
+建堆 $O(n)$；入堆末尾上浮、出堆末尾补根下沉，均 $O(\log n)$；查看堆顶 $O(1)$。`heapq.heapify` 原地操作，返回 `None`。升序原地堆排序通常用大根堆，逐次把根交换到堆末尾，缩短有效堆再下沉，时间 $O(n\log n)$；冒泡每轮扫描相邻元素，最坏 $O(n^2)$。
+
+### 哈夫曼WPL：不建树也能算
+
+
+```python
+import heapq
+
+def huffman_wpl(freqs):
+    heap = list(freqs)
+    heapq.heapify(heap)
+    wpl = 0
+    while len(heap) > 1:
+        a = heapq.heappop(heap)
+        b = heapq.heappop(heap)
+        merged = a + b
+        wpl += merged
+        heapq.heappush(heap, merged)
+    return wpl
+```
+
+
+每次取当前最小两棵，不是仅将原频次排序后按相邻项合并。新合并权重必须放回候选。每次合并使两侧叶子深度加1，因此合并权重之和就是 $WPL=\sum_i w_i d_i$。时间 $O(n\log n)$、空间 $O(n)$。
+
+`45,13,12,30,9,5` 依次合并14、25、39、69、114，总和261。课件中第三步合并14和30不符合最小规则。
+
+编码只给叶子，左0右1，路径为码；不存在某码是另一码的前缀。不同左右方向可得到不同码，但WPL不变。单字符树WPL按深度算为0；实际编码约定用一个字符 `0` 时，位数计算需单独处理，不能混用定义。
+
+### BSTSet与生成器
+
+
+```python
+def inorder_gen(node):
+    if node is None:
+        return
+    yield from inorder_gen(node.left)
+    yield node.val
+    yield from inorder_gen(node.right)
+
+class BSTSet:
+    def __init__(self):
+        self.root = None
+
+    def add(self, val):
+        self.root = insert(self.root, val)
+
+    def __contains__(self, val):
+        node = self.root
+        while node is not None:
+            if val == node.val:
+                return True
+            node = node.left if val < node.val else node.right
+        return False
+
+    def __iter__(self):
+        yield from inorder_gen(self.root)
+
+    def __len__(self):
+        return sum(1 for _ in self)
+```
+
+
+`in` 对应 `__contains__`，`for/list` 使用 `__iter__`，`len` 对应 `__len__`。`yield` 暂停并产出，下次继续；`return` 结束。`yield from` 转交子生成器的各个值，不是返回一个列表。生成器耗尽后不能重来，重新 `iter(s)` 可得到新迭代器。
+
+该实现去重、按中序有序；`len` 为 $O(n)$，不是自动 $O(1)$。普通BST仍可能退化。有序范围查询要计入输出项数 $r$，平衡树通常为 $O(\log n+r)$；只查存在可用哈希表。
+
+## 20分钟模拟：两道输出、两道填空
+
+
+每题25分，共100分。题目独立，不使用选择题。填空只填空位内容；输出按实际行书写。
+
+### 1. 程序输出（25分）
+
+
+以下二叉树按递归返回顺序打印。写出全部输出。
+
+```python
+class Node:
+    def __init__(self, val, left=None, right=None):
+        self.val, self.left, self.right = val, left, right
+
+def walk(node):
+    if node is None:
+        return 0
+    left = walk(node.left)
+    right = walk(node.right)
+    print(node.val, left + right)
+    return 1 + max(left, right)
+
+root = Node(4, Node(2, Node(1), Node(3)), Node(6))
+print(walk(root))
+```
+
+
+### 2. 程序填空（25分，每空5分）
+
+
+给定非空正频次列表，计算哈夫曼树的最小WPL。输入 `[5,9,12,13,30,45]` 应返回261，不修改原列表。
+
+```python
+import heapq
+
+def wpl(freqs):
+    heap = list(freqs)
+    heapq.__①__(heap)
+    total = 0
+    while __②__:
+        a = heapq.__③__(heap)
+        b = heapq.__③__(heap)
+        total += __④__
+        heapq.heappush(heap, __⑤__)
+    return total
+```
+
+
+### 3. 程序输出（25分，每行5分）
+
+
+注意数组的切片、聚合与生成器的消耗位置。
+
+```python
+import numpy as np
+
+def emit(a):
+    for row in a:
+        yield int(row.sum())
+
+a = np.array([[1, 2, 3], [4, 5, 6]])
+b = a[:, 1:]
+b[0, 0] = 9
+g = emit(a)
+print(next(g))
+a[1, 0] = 0
+print(list(g))
+print(a.sum(axis=0).tolist())
+print(a[(a >= 3).all(axis=1)].tolist())
+print((a - a.mean(axis=1, keepdims=True)).sum(axis=1).round(6).tolist())
+```
+
+
+### 4. 程序填空（25分，每空5分）
+
+
+求非空数组的滑动窗口最大值，约定 `1 <= k <= len(nums)`。输入 `[5,3,4,1,2]`、`k=3`，返回 `[5,4,4]`。
+
+```python
+from collections import deque
+
+def window_max(nums, k):
+    dq, result = deque(), []
+    for i, x in enumerate(nums):
+        if dq and __①__:
+            dq.__②__()
+        while dq and __③__:
+            dq.pop()
+        dq.append(__④__)
+        if i >= k - 1:
+            result.append(__⑤__)
+    return result
+```
+
+
+## 模拟参考答案
+
+
+### 1. 输出
+
+
+```text
+1 0
+3 0
+2 2
+6 0
+4 3
+3
+```
+
+
+打印按后序。函数返回以结点数计算的子树高度，空树0、叶子1，与正文按边数定义的高度差1；打印的第二项是两个子调用返回值之和，不是结点数或高度本身。
+
+### 2. 填空
+
+
+① `heapify`；② `len(heap) > 1`；③ `heappop`；④ `a + b`；⑤ `a + b`。
+
+### 3. 输出
+
+
+```text
+13
+[11]
+[1, 14, 9]
+[]
+[0.0, 0.0]
+```
+
+
+`b` 为视图，改写影响a。生成器第一次只读第一行，第二行到 `list(g)` 时才读取，因而得到11；两行都不能满足每个元素至少3。最后每行减自身均值，行和经舍入为0。
+
+### 4. 填空
+
+
+① `dq[0] <= i - k`；② `popleft`；③ `nums[dq[-1]] <= x`；④ `i`；⑤ `nums[dq[0]]`。
+
+## 对照材料
+
+
+W1–8详细例题与PTA题干见 FIP期中复习笔记；新增内容见 [复杂线性数据结构](/posts/20261110-fip-w09-complex-linear-data-structures/index.html)、[向量与矩阵](/posts/20261117-fip-w10-vectors-matrices/index.html)、[树及其遍历](/posts/20261124-fip-w11-trees-traversal/index.html)、[树的应用](/posts/20261201-fip-w12-tree-applications/index.html)。第一次小测题型见 第一次月考归档。
