@@ -1,0 +1,21 @@
+---
+title: "反正切平方的分部积分"
+category-path: ["MATH", "CALCULUS", "不定积分"]
+tags: ["分部积分", "反正切"]
+source: "《吉米多维奇数学分析习题集》第 1813 题"
+draft: false
+---
+
+计算 $\int x(\arctan x)^2\,dx$。
+
+<!-- answer -->
+
+令 $t=\arctan x$。分部积分得
+$$
+I=\frac{x^2}{2}t^2-\int\frac{x^2t}{1+x^2}\,dx
+=\frac{x^2}{2}t^2-\int t\,dx+\int\frac{t}{1+x^2}\,dx.
+$$
+其中 $\int t\,dx=xt-\frac12\ln(1+x^2)$，而 $\int t(1+x^2)^{-1}dx=\frac12t^2$。故
+$$
+\boxed{I=\frac{1+x^2}{2}(\arctan x)^2-x\arctan x+\frac12\ln(1+x^2)+C}.
+$$

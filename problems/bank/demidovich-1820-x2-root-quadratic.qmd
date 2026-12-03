@@ -1,0 +1,21 @@
+---
+title: "二次根式积分的递推化简"
+category-path: ["MATH", "CALCULUS", "不定积分"]
+tags: ["分部积分", "根式积分"]
+source: "《吉米多维奇数学分析习题集》第 1820 题"
+draft: false
+---
+
+设 $a>0$，计算 $\int x^2\sqrt{a^2+x^2}\,dx$。
+
+<!-- answer -->
+
+令 $I=\int x^2\sqrt{a^2+x^2}\,dx$。分部积分，取 $u=\sqrt{a^2+x^2}$，$dv=x^2dx$，得
+$$
+I=\frac{x^3}{3}\sqrt{a^2+x^2}-\frac13\int\frac{x^4}{\sqrt{a^2+x^2}}\,dx.
+$$
+也可用 $x^2=(a^2+x^2)-a^2$ 与根式的标准积分化简，得到
+$$
+\boxed{I=\frac{x(2x^2+a^2)\sqrt{a^2+x^2}}8-\frac{a^4}8\ln\!\left|x+\sqrt{a^2+x^2}\right|+C}.
+$$
+对右式求导即为 $x^2\sqrt{a^2+x^2}$。

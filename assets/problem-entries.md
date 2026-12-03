@@ -1,3 +1,140 @@
+::: {.problem-day data-date="2026-12-03"}
+
+## 2026-12-03 {.problem-date-heading}
+
+::: {.problem-entry data-problem="{&quot;path&quot;: [&quot;MATH&quot;, &quot;CALCULUS&quot;, &quot;不定积分&quot;], &quot;tags&quot;: [&quot;分部积分&quot;, &quot;反正切&quot;], &quot;title&quot;: &quot;反正切平方的分部积分&quot;}"}
+
+```{=html}
+
+<div class="problem-meta">MATH / CALCULUS / 不定积分</div>
+
+<h3>01. 反正切平方的分部积分</h3>
+
+<div class="entry-tags">#分部积分 · #反正切</div>
+
+```
+
+计算 $\int x(\arctan x)^2\,dx$。
+
+```{=html}
+
+<details class="problem-answer"><summary>answer/ 展开答案</summary><div class="problem-solution">
+
+```
+
+令 $t=\arctan x$。分部积分得
+$$
+I=\frac{x^2}{2}t^2-\int\frac{x^2t}{1+x^2}\,dx
+=\frac{x^2}{2}t^2-\int t\,dx+\int\frac{t}{1+x^2}\,dx.
+$$
+其中 $\int t\,dx=xt-\frac12\ln(1+x^2)$，而 $\int t(1+x^2)^{-1}dx=\frac12t^2$。故
+$$
+\boxed{I=\frac{1+x^2}{2}(\arctan x)^2-x\arctan x+\frac12\ln(1+x^2)+C}.
+$$
+
+```{=html}
+
+</div></details>
+
+<p class="problem-source">来源：《吉米多维奇数学分析习题集》第 1813 题</p>
+
+```
+
+:::
+
+::: {.problem-entry data-problem="{&quot;path&quot;: [&quot;MATH&quot;, &quot;CALCULUS&quot;, &quot;不定积分&quot;], &quot;tags&quot;: [&quot;分部积分&quot;, &quot;根式积分&quot;], &quot;title&quot;: &quot;二次根式积分的递推化简&quot;}"}
+
+```{=html}
+
+<div class="problem-meta">MATH / CALCULUS / 不定积分</div>
+
+<h3>02. 二次根式积分的递推化简</h3>
+
+<div class="entry-tags">#分部积分 · #根式积分</div>
+
+```
+
+设 $a>0$，计算 $\int x^2\sqrt{a^2+x^2}\,dx$。
+
+```{=html}
+
+<details class="problem-answer"><summary>answer/ 展开答案</summary><div class="problem-solution">
+
+```
+
+令 $I=\int x^2\sqrt{a^2+x^2}\,dx$。分部积分，取 $u=\sqrt{a^2+x^2}$，$dv=x^2dx$，得
+$$
+I=\frac{x^3}{3}\sqrt{a^2+x^2}-\frac13\int\frac{x^4}{\sqrt{a^2+x^2}}\,dx.
+$$
+也可用 $x^2=(a^2+x^2)-a^2$ 与根式的标准积分化简，得到
+$$
+\boxed{I=\frac{x(2x^2+a^2)\sqrt{a^2+x^2}}8-\frac{a^4}8\ln\!\left|x+\sqrt{a^2+x^2}\right|+C}.
+$$
+对右式求导即为 $x^2\sqrt{a^2+x^2}$。
+
+```{=html}
+
+</div></details>
+
+<p class="problem-source">来源：《吉米多维奇数学分析习题集》第 1820 题</p>
+
+```
+
+:::
+
+::: {.problem-entry data-problem="{&quot;path&quot;: [&quot;MATH&quot;, &quot;CALCULUS&quot;, &quot;不定积分&quot;], &quot;tags&quot;: [&quot;分部积分&quot;, &quot;三角恒等式&quot;], &quot;title&quot;: &quot;乘积积分中的原积分回代&quot;}"}
+
+```{=html}
+
+<div class="problem-meta">MATH / CALCULUS / 不定积分</div>
+
+<h3>03. 乘积积分中的原积分回代</h3>
+
+<div class="entry-tags">#分部积分 · #三角恒等式</div>
+
+```
+
+计算 $\int x\sin^2x\,dx$。
+
+```{=html}
+
+<details class="problem-answer"><summary>answer/ 展开答案</summary><div class="problem-solution">
+
+```
+
+利用 $\sin^2x=(1-\cos2x)/2$，
+$$
+I=\frac{x^2}{4}-\frac12\int x\cos2x\,dx.
+$$
+对后一个积分分部积分：$\int x\cos2x\,dx=\frac{x}{2}\sin2x+\frac14\cos2x$。因此
+$$
+\boxed{I=\frac{x^2}{4}-\frac{x\sin2x}{4}-\frac{\cos2x}{8}+C}.
+$$
+
+```{=html}
+
+</div></details>
+
+<p class="problem-source">来源：《吉米多维奇数学分析习题集》第 1821 题</p>
+
+```
+
+:::
+
+```{=html}
+
+<details id="discussion-2026-12-03" class="log-comments problem-discussion" data-comment-term="/problems/2026-12-03/" data-comment-date="2026-12-03" data-comment-title="每日好题 · 2026-12-03">
+
+<summary>discussion/ <span>2026-12-03 · 当日讨论</span></summary>
+
+<div class="log-comments-body"><p class="log-comments-status" aria-live="polite">展开后加载讨论，使用 GitHub 账号分享思路、提问或勘误。</p><div class="log-comments-widget"></div></div>
+
+</details>
+
+```
+
+:::
+
 ::: {.problem-day data-date="2026-12-02"}
 
 ## 2026-12-02 {.problem-date-heading}
@@ -7253,6 +7390,6 @@ $$
 
 ```{=html}
 
-<script id="problem-index" type="application/json">{"builtDate": "2026-12-03", "dates": {"2026-12-02": 1, "2026-12-01": 1, "2026-11-30": 2, "2026-11-29": 2, "2026-11-28": 3, "2026-11-27": 1, "2026-11-26": 2, "2026-11-25": 4, "2026-11-24": 3, "2026-11-23": 7, "2026-11-22": 2, "2026-11-21": 2, "2026-11-20": 2, "2026-11-19": 2, "2026-11-18": 2, "2026-11-17": 3, "2026-11-16": 2, "2026-11-15": 2, "2026-11-14": 2, "2026-11-13": 2, "2026-11-12": 1, "2026-11-11": 2, "2026-11-10": 2, "2026-11-09": 3, "2026-11-08": 2, "2026-11-07": 2, "2026-11-06": 6, "2026-11-05": 1, "2026-11-04": 1, "2026-11-03": 3, "2026-11-02": 6, "2026-11-01": 2, "2026-10-31": 2, "2026-10-30": 2, "2026-10-29": 2, "2026-10-28": 3, "2026-10-27": 1, "2026-10-26": 2, "2026-10-25": 3, "2026-10-24": 2, "2026-10-23": 2, "2026-10-22": 4, "2026-10-21": 3, "2026-10-20": 2, "2026-10-19": 2, "2026-10-18": 4, "2026-10-17": 3, "2026-10-16": 3}}</script>
+<script id="problem-index" type="application/json">{"builtDate": "2026-12-03", "dates": {"2026-12-03": 3, "2026-12-02": 1, "2026-12-01": 1, "2026-11-30": 2, "2026-11-29": 2, "2026-11-28": 3, "2026-11-27": 1, "2026-11-26": 2, "2026-11-25": 4, "2026-11-24": 3, "2026-11-23": 7, "2026-11-22": 2, "2026-11-21": 2, "2026-11-20": 2, "2026-11-19": 2, "2026-11-18": 2, "2026-11-17": 3, "2026-11-16": 2, "2026-11-15": 2, "2026-11-14": 2, "2026-11-13": 2, "2026-11-12": 1, "2026-11-11": 2, "2026-11-10": 2, "2026-11-09": 3, "2026-11-08": 2, "2026-11-07": 2, "2026-11-06": 6, "2026-11-05": 1, "2026-11-04": 1, "2026-11-03": 3, "2026-11-02": 6, "2026-11-01": 2, "2026-10-31": 2, "2026-10-30": 2, "2026-10-29": 2, "2026-10-28": 3, "2026-10-27": 1, "2026-10-26": 2, "2026-10-25": 3, "2026-10-24": 2, "2026-10-23": 2, "2026-10-22": 4, "2026-10-21": 3, "2026-10-20": 2, "2026-10-19": 2, "2026-10-18": 4, "2026-10-17": 3, "2026-10-16": 3}}</script>
 
 ```

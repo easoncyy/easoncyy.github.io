@@ -1,0 +1,20 @@
+---
+title: "乘积积分中的原积分回代"
+category-path: ["MATH", "CALCULUS", "不定积分"]
+tags: ["分部积分", "三角恒等式"]
+source: "《吉米多维奇数学分析习题集》第 1821 题"
+draft: false
+---
+
+计算 $\int x\sin^2x\,dx$。
+
+<!-- answer -->
+
+利用 $\sin^2x=(1-\cos2x)/2$，
+$$
+I=\frac{x^2}{4}-\frac12\int x\cos2x\,dx.
+$$
+对后一个积分分部积分：$\int x\cos2x\,dx=\frac{x}{2}\sin2x+\frac14\cos2x$。因此
+$$
+\boxed{I=\frac{x^2}{4}-\frac{x\sin2x}{4}-\frac{\cos2x}{8}+C}.
+$$
