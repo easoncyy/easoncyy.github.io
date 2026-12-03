@@ -1,0 +1,272 @@
+---
+title: "FIP 第三次月考题目归档"
+description: "智能程序设计基础第三次月考（M3）六道真题、参考答案与解析。"
+date: "2026-12-03"
+category-path: ["AI", "FIP", "考试"]
+categories: ["真题", "月考"]
+execute: {"enabled": false}
+toc-depth: 3
+---
+
+考试时间 20 分钟，满分 100 分，形式为纸质闭卷。
+
+| 题型 | 分值 |
+|---|---|
+| 程序输出 | 每题20分，共40分 |
+| 程序填空 | 每题20分，共40分 |
+| 改写 | 10分 |
+| 手算 | 10分 |
+
+## 一、程序输出
+
+### 1. 循环队列（20分）
+
+写出程序的全部输出，每行一个数。
+
+```python
+class CircularQueue:
+    def __init__(self, capacity=5):
+        self.buf = [None] * capacity
+        self.capacity = capacity
+        self.read = self.write = 0
+        self.count = 0
+
+    def enqueue(self, x):
+        if self.count == self.capacity:
+            return  # 满
+        self.buf[self.write] = x
+        self.write = (self.write + 1) % self.capacity
+        self.count += 1
+
+    def dequeue(self):
+        if self.count == 0:
+            return None  # 空
+        x = self.buf[self.read]
+        self.read = (self.read + 1) % self.capacity
+        self.count -= 1
+        return x
+
+q = CircularQueue(3)
+q.enqueue(4)
+q.enqueue(7)
+q.enqueue(1)
+q.enqueue(9)
+print(q.dequeue())
+print(q.dequeue())
+q.enqueue(8)
+q.enqueue(2)
+print(q.dequeue())
+print(q.dequeue())
+print(q.dequeue())
+print(q.count)
+```
+
+### 2. 抽屉总重量（20分）
+
+标本柜的每个抽屉有重量，左右还可以再套抽屉。`total` 先称完左右，再打印这一格连同里面所有抽屉的总重量。写出全部输出。
+
+```python
+class Drawer:
+    def __init__(self, mass):
+        self.mass = mass
+        self.left = None
+        self.right = None
+
+def total(node):
+    if node is None:
+        return 0
+    left = total(node.left)
+    right = total(node.right)
+    s = left + right + node.mass
+    print(s)
+    return s
+
+root = Drawer(3)
+root.left = Drawer(1)
+root.right = Drawer(4)
+root.left.right = Drawer(2)
+print(total(root))
+```
+
+## 二、程序填空
+
+### 3. 哈夫曼树的WPL（20分）
+
+`huffman_wpl` 每次取出当前最小的两个数 `a、b`，放回 `a+b`，并把这次合并的重量加进 `wpl`。
+
+`huffman_wpl([5, 9, 12])` 为40，`huffman_wpl([50, 25, 25])` 为150。
+
+①填写多行代码，用循环自己比较，找出一个最小值的下标，从 `nodes` 里删掉并返回。调用 `min、index、sorted、heapq` 不符合要求。②只填表达式。
+
+```python
+def pop_min(nodes):
+    __①__
+
+def huffman_wpl(weights):
+    nodes = list(weights)
+    wpl = 0
+    while len(nodes) > 1:
+        a = pop_min(nodes)
+        b = pop_min(nodes)
+        nodes.append(a + b)
+        wpl = __②__
+    return wpl
+```
+
+### 4. 最近点的下标（20分）
+
+`nearest(points, q)` 返回离 `q` 最近的那个点的下标。每个点是 `(x, y)`，远近用坐标差的平方和衡量。距离相同留下更早出现的下标，每空一个表达式。
+
+三次调用的结果依次是2、0、1。
+
+```python
+nearest([(0, 0), (3, 4), (1, 1)], (2, 2))
+nearest([(0, 0), (2, 0)], (1, 0))
+nearest([(0, 0), (1, 1)], (2, 0))
+```
+
+```python
+def nearest(points, q):
+    best_i = 0
+    best_d = (points[0][0] - q[0]) ** 2 + (points[0][1] - q[1]) ** 2
+    for i in range(1, len(points)):
+        dx = points[i][0] - q[0]
+        dy = points[i][1] - q[1]
+        d = __①__
+        best_i = __②__
+        best_d = __③__
+    return best_i
+```
+
+## 三、改写（10分）
+
+### 5. 将递归改为循环
+
+把下面的函数改造成循环实现，不再调用自身。函数名和参数保持不变，改写后 `walk(3, 0)` 仍为5，`walk(0, 4)` 仍为4。
+
+```python
+def walk(i, total):
+    if i == 0:
+        return total
+    if i % 2:
+        return walk(i - 1, total + i // 2)
+    else:
+        return walk(i - 1, total + i * 2)
+```
+
+## 四、手算（10分）
+
+### 6. 建立最小堆
+
+用以下数据形成一个最小堆，写出完成后的最小堆的列表形式。
+
+```text
+[30, 20, 10, 40, 50, 5]
+```
+
+## 参考答案与解析
+
+### 1. 循环队列
+
+```text
+4
+7
+1
+8
+2
+0
+```
+
+容量为3，放入4、7、1后队列已满，9未入队。前两次出队取出4、7，随后8、2依次进入腾出的空间，逻辑顺序为1、8、2。全部取出后计数为0。
+
+### 2. 抽屉总重量
+
+```text
+2
+3
+4
+10
+10
+```
+
+按左、右、根的顺序返回。重量为2的叶子先打印2，其父抽屉打印 `1+2=3`，右侧叶子打印4，根打印 `3+4+3=10`。最外层 `print(total(root))` 再打印返回值10。
+
+### 3. 哈夫曼树的WPL
+
+①填写：
+
+```python
+min_i = 0
+for i in range(1, len(nodes)):
+    if nodes[i] < nodes[min_i]:
+        min_i = i
+return nodes.pop(min_i)
+```
+
+②填写 `wpl + a + b`。
+
+完整代码：
+
+```python
+def pop_min(nodes):
+    min_i = 0
+    for i in range(1, len(nodes)):
+        if nodes[i] < nodes[min_i]:
+            min_i = i
+    return nodes.pop(min_i)
+
+def huffman_wpl(weights):
+    nodes = list(weights)
+    wpl = 0
+    while len(nodes) > 1:
+        a = pop_min(nodes)
+        b = pop_min(nodes)
+        nodes.append(a + b)
+        wpl = wpl + a + b
+    return wpl
+```
+
+`[5,9,12]` 的合并重量为14、26，总和40。`[50,25,25]` 的合并重量为50、100，总和150。每次扫描当前列表找最小值，总时间为 $O(n^2)$，额外空间为 $O(n)$。
+
+### 4. 最近点的下标
+
+| 空位 | 表达式 |
+|---|---|
+| ① | `dx * dx + dy * dy` |
+| ② | `i if d < best_d else best_i` |
+| ③ | `d if d < best_d else best_d` |
+
+使用严格小于号，等距时保留原下标。`best_i` 的更新不改变 `best_d`，下一行仍可使用同一个比较条件。
+
+### 5. 循环实现
+
+```python
+def walk(i, total):
+    while i != 0:
+        if i % 2:
+            total += i // 2
+        else:
+            total += i * 2
+        i -= 1
+    return total
+```
+
+每轮先按当前 `i` 更新累计值，再令 `i` 减1。`walk(3,0)` 的累计值依次为1、5、5，最终返回5。`i=0` 时直接返回传入的累计值。
+
+### 6. 最小堆
+
+按自底向上下沉建堆，最后一个非叶子下标为 `6//2-1=2`。
+
+| 步骤 | 列表 |
+|---|---|
+| 初始 | `[30,20,10,40,50,5]` |
+| 下沉下标2，10与5交换 | `[30,20,5,40,50,10]` |
+| 下标1无需调整 | `[30,20,5,40,50,10]` |
+| 下沉根，30与5交换 | `[5,20,30,40,50,10]` |
+| 继续下沉，30与10交换 | `[5,20,10,40,50,30]` |
+
+得到：
+
+```text
+[5, 20, 10, 40, 50, 30]
+```
