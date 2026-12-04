@@ -1,0 +1,20 @@
+---
+title: "反正弦函数的分部积分"
+category-path: ["MATH", "CALCULUS", "不定积分"]
+tags: ["分部积分", "反三角函数"]
+source: "《吉米多维奇数学分析习题集》第 1803 题"
+draft: false
+---
+
+计算 $\int\arcsin x\,dx$（$|x|<1$）。
+
+<!-- answer -->
+
+取 $u=\arcsin x$，$dv=dx$，则
+$$
+\int\arcsin x\,dx=x\arcsin x-\int\frac{x}{\sqrt{1-x^2}}\,dx.
+$$
+令 $t=1-x^2$，后一个积分为 $-\sqrt{1-x^2}$。故
+$$
+\boxed{\int\arcsin x\,dx=x\arcsin x+\sqrt{1-x^2}+C}.
+$$

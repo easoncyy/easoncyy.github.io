@@ -1,0 +1,20 @@
+---
+title: "对数比值与多项式的积分"
+category-path: ["MATH", "CALCULUS", "不定积分"]
+tags: ["分部积分", "有理函数"]
+source: "《吉米多维奇数学分析习题集》第 1814 题"
+draft: false
+---
+
+计算 $\int x^2\ln\frac{1-x}{1+x}\,dx$（$-1<x<1$）。
+
+<!-- answer -->
+
+记 $L=\ln\frac{1-x}{1+x}$，则 $L'=-2/(1-x^2)$。分部积分得
+$$
+I=\frac{x^3}{3}L+\frac23\int\frac{x^3}{1-x^2}\,dx.
+$$
+由 $x^3/(1-x^2)=-x+x/(1-x^2)$，可得
+$$
+\boxed{I=\frac{x^3}{3}\ln\frac{1-x}{1+x}-\frac{x^2}{3}-\frac13\ln(1-x^2)+C}.
+$$

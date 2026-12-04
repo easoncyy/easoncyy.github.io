@@ -1,3 +1,99 @@
+::: {.problem-day data-date="2026-12-04"}
+
+## 2026-12-04 {.problem-date-heading}
+
+::: {.problem-entry data-problem="{&quot;path&quot;: [&quot;MATH&quot;, &quot;CALCULUS&quot;, &quot;不定积分&quot;], &quot;tags&quot;: [&quot;分部积分&quot;, &quot;反三角函数&quot;], &quot;title&quot;: &quot;反正弦函数的分部积分&quot;}"}
+
+```{=html}
+
+<div class="problem-meta">MATH / CALCULUS / 不定积分</div>
+
+<h3>01. 反正弦函数的分部积分</h3>
+
+<div class="entry-tags">#分部积分 · #反三角函数</div>
+
+```
+
+计算 $\int\arcsin x\,dx$（$|x|<1$）。
+
+```{=html}
+
+<details class="problem-answer"><summary>answer/ 展开答案</summary><div class="problem-solution">
+
+```
+
+取 $u=\arcsin x$，$dv=dx$，则
+$$
+\int\arcsin x\,dx=x\arcsin x-\int\frac{x}{\sqrt{1-x^2}}\,dx.
+$$
+令 $t=1-x^2$，后一个积分为 $-\sqrt{1-x^2}$。故
+$$
+\boxed{\int\arcsin x\,dx=x\arcsin x+\sqrt{1-x^2}+C}.
+$$
+
+```{=html}
+
+</div></details>
+
+<p class="problem-source">来源：《吉米多维奇数学分析习题集》第 1803 题</p>
+
+```
+
+:::
+
+::: {.problem-entry data-problem="{&quot;path&quot;: [&quot;MATH&quot;, &quot;CALCULUS&quot;, &quot;不定积分&quot;], &quot;tags&quot;: [&quot;分部积分&quot;, &quot;有理函数&quot;], &quot;title&quot;: &quot;对数比值与多项式的积分&quot;}"}
+
+```{=html}
+
+<div class="problem-meta">MATH / CALCULUS / 不定积分</div>
+
+<h3>02. 对数比值与多项式的积分</h3>
+
+<div class="entry-tags">#分部积分 · #有理函数</div>
+
+```
+
+计算 $\int x^2\ln\frac{1-x}{1+x}\,dx$（$-1<x<1$）。
+
+```{=html}
+
+<details class="problem-answer"><summary>answer/ 展开答案</summary><div class="problem-solution">
+
+```
+
+记 $L=\ln\frac{1-x}{1+x}$，则 $L'=-2/(1-x^2)$。分部积分得
+$$
+I=\frac{x^3}{3}L+\frac23\int\frac{x^3}{1-x^2}\,dx.
+$$
+由 $x^3/(1-x^2)=-x+x/(1-x^2)$，可得
+$$
+\boxed{I=\frac{x^3}{3}\ln\frac{1-x}{1+x}-\frac{x^2}{3}-\frac13\ln(1-x^2)+C}.
+$$
+
+```{=html}
+
+</div></details>
+
+<p class="problem-source">来源：《吉米多维奇数学分析习题集》第 1814 题</p>
+
+```
+
+:::
+
+```{=html}
+
+<details id="discussion-2026-12-04" class="log-comments problem-discussion" data-comment-term="/problems/2026-12-04/" data-comment-date="2026-12-04" data-comment-title="每日好题 · 2026-12-04">
+
+<summary>discussion/ <span>2026-12-04 · 当日讨论</span></summary>
+
+<div class="log-comments-body"><p class="log-comments-status" aria-live="polite">展开后加载讨论，使用 GitHub 账号分享思路、提问或勘误。</p><div class="log-comments-widget"></div></div>
+
+</details>
+
+```
+
+:::
+
 ::: {.problem-day data-date="2026-12-03"}
 
 ## 2026-12-03 {.problem-date-heading}
@@ -7390,6 +7486,6 @@ $$
 
 ```{=html}
 
-<script id="problem-index" type="application/json">{"builtDate": "2026-12-03", "dates": {"2026-12-03": 3, "2026-12-02": 1, "2026-12-01": 1, "2026-11-30": 2, "2026-11-29": 2, "2026-11-28": 3, "2026-11-27": 1, "2026-11-26": 2, "2026-11-25": 4, "2026-11-24": 3, "2026-11-23": 7, "2026-11-22": 2, "2026-11-21": 2, "2026-11-20": 2, "2026-11-19": 2, "2026-11-18": 2, "2026-11-17": 3, "2026-11-16": 2, "2026-11-15": 2, "2026-11-14": 2, "2026-11-13": 2, "2026-11-12": 1, "2026-11-11": 2, "2026-11-10": 2, "2026-11-09": 3, "2026-11-08": 2, "2026-11-07": 2, "2026-11-06": 6, "2026-11-05": 1, "2026-11-04": 1, "2026-11-03": 3, "2026-11-02": 6, "2026-11-01": 2, "2026-10-31": 2, "2026-10-30": 2, "2026-10-29": 2, "2026-10-28": 3, "2026-10-27": 1, "2026-10-26": 2, "2026-10-25": 3, "2026-10-24": 2, "2026-10-23": 2, "2026-10-22": 4, "2026-10-21": 3, "2026-10-20": 2, "2026-10-19": 2, "2026-10-18": 4, "2026-10-17": 3, "2026-10-16": 3}}</script>
+<script id="problem-index" type="application/json">{"builtDate": "2026-12-04", "dates": {"2026-12-04": 2, "2026-12-03": 3, "2026-12-02": 1, "2026-12-01": 1, "2026-11-30": 2, "2026-11-29": 2, "2026-11-28": 3, "2026-11-27": 1, "2026-11-26": 2, "2026-11-25": 4, "2026-11-24": 3, "2026-11-23": 7, "2026-11-22": 2, "2026-11-21": 2, "2026-11-20": 2, "2026-11-19": 2, "2026-11-18": 2, "2026-11-17": 3, "2026-11-16": 2, "2026-11-15": 2, "2026-11-14": 2, "2026-11-13": 2, "2026-11-12": 1, "2026-11-11": 2, "2026-11-10": 2, "2026-11-09": 3, "2026-11-08": 2, "2026-11-07": 2, "2026-11-06": 6, "2026-11-05": 1, "2026-11-04": 1, "2026-11-03": 3, "2026-11-02": 6, "2026-11-01": 2, "2026-10-31": 2, "2026-10-30": 2, "2026-10-29": 2, "2026-10-28": 3, "2026-10-27": 1, "2026-10-26": 2, "2026-10-25": 3, "2026-10-24": 2, "2026-10-23": 2, "2026-10-22": 4, "2026-10-21": 3, "2026-10-20": 2, "2026-10-19": 2, "2026-10-18": 4, "2026-10-17": 3, "2026-10-16": 3}}</script>
 
 ```
