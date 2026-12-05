@@ -1,3 +1,91 @@
+::: {.problem-day data-date="2026-12-05"}
+
+## 2026-12-05 {.problem-date-heading}
+
+::: {.problem-entry data-problem="{&quot;path&quot;: [&quot;MATH&quot;, &quot;LINEAR-ALGEBRA&quot;, &quot;线性空间&quot;], &quot;tags&quot;: [&quot;Krylov 子空间&quot;, &quot;矩阵多项式&quot;], &quot;title&quot;: &quot;Krylov 子空间的多项式表示&quot;}"}
+
+```{=html}
+
+<div class="problem-meta">MATH / LINEAR-ALGEBRA / 线性空间</div>
+
+<h3>01. Krylov 子空间的多项式表示</h3>
+
+<div class="entry-tags">#Krylov 子空间 · #矩阵多项式</div>
+
+```
+
+设 $A\in\mathbb F^{n\times n}$、$b\in\mathbb F^n$、$m\ge1$，定义 $\mathcal K_m(A,b)=\operatorname{span}\{b,Ab,\ldots,A^{m-1}b\}$。证明：$\mathcal K_m(A,b)=\{p(A)b:p\in\mathbb F[t],\deg p<m\}$，其中零多项式也计入右边。
+
+```{=html}
+
+<details class="problem-answer"><summary>answer/ 展开答案</summary><div class="problem-solution">
+
+```
+
+任取 $v\in\mathcal K_m(A,b)$，依张成的定义，存在 $c_0,\ldots,c_{m-1}\in\mathbb F$，使
+$$v=\sum_{k=0}^{m-1}c_kA^kb.$$
+令 $p(t)=\sum_{k=0}^{m-1}c_kt^k$，则 $\deg p<m$（零多项式按约定计入），且 $v=p(A)b$。这证明左边包含于右边。
+
+反之，对任一次数小于 $m$ 的 $p(t)$，写成 $p(t)=\sum_{k=0}^{m-1}c_kt^k$，便有 $p(A)b=\sum_{k=0}^{m-1}c_kA^kb\in\mathcal K_m(A,b)$。故两集合相等。
+
+```{=html}
+
+</div></details>
+
+<p class="problem-source">来源：今日关于 Krylov 子空间的提问 · 自编整理</p>
+
+```
+
+:::
+
+::: {.problem-entry data-problem="{&quot;path&quot;: [&quot;MATH&quot;, &quot;LINEAR-ALGEBRA&quot;, &quot;线性空间&quot;], &quot;tags&quot;: [&quot;Krylov 子空间&quot;, &quot;最小多项式&quot;, &quot;维数&quot;], &quot;title&quot;: &quot;Krylov 子空间何时停止增长&quot;}"}
+
+```{=html}
+
+<div class="problem-meta">MATH / LINEAR-ALGEBRA / 线性空间</div>
+
+<h3>02. Krylov 子空间何时停止增长</h3>
+
+<div class="entry-tags">#Krylov 子空间 · #最小多项式 · #维数</div>
+
+```
+
+设 $b\ne0$，令 $r$ 为使 $b,Ab,\ldots,A^rb$ 线性相关的最小正整数。证明对任意 $m\ge1$，$\dim\mathcal K_m(A,b)=\min(m,r)$，并说明 $\mathcal K_r(A,b)=\mathcal K_{r+1}(A,b)$。
+
+```{=html}
+
+<details class="problem-answer"><summary>answer/ 展开答案</summary><div class="problem-solution">
+
+```
+
+由 $r$ 的最小性，$b,Ab,\ldots,A^{r-1}b$ 线性无关，故 $m\le r$ 时维数为 $m$。又有
+$$A^rb=c_0b+c_1Ab+\cdots+c_{r-1}A^{r-1}b.$$
+对等式两边反复作用 $A$，归纳得所有 $A^kb$（$k\ge r$）均属于 $\operatorname{span}\{b,\ldots,A^{r-1}b\}$。因此 $m\ge r$ 时 Krylov 子空间始终等于这一 $r$ 维空间，特别有 $\mathcal K_r=\mathcal K_{r+1}$。两种情形合并即得结论。
+
+```{=html}
+
+</div></details>
+
+<p class="problem-source">来源：今日关于 Krylov 子空间的提问 · 自编延伸</p>
+
+```
+
+:::
+
+```{=html}
+
+<details id="discussion-2026-12-05" class="log-comments problem-discussion" data-comment-term="/problems/2026-12-05/" data-comment-date="2026-12-05" data-comment-title="每日好题 · 2026-12-05">
+
+<summary>discussion/ <span>2026-12-05 · 当日讨论</span></summary>
+
+<div class="log-comments-body"><p class="log-comments-status" aria-live="polite">展开后加载讨论，使用 GitHub 账号分享思路、提问或勘误。</p><div class="log-comments-widget"></div></div>
+
+</details>
+
+```
+
+:::
+
 ::: {.problem-day data-date="2026-12-04"}
 
 ## 2026-12-04 {.problem-date-heading}
@@ -7486,6 +7574,6 @@ $$
 
 ```{=html}
 
-<script id="problem-index" type="application/json">{"builtDate": "2026-12-04", "dates": {"2026-12-04": 2, "2026-12-03": 3, "2026-12-02": 1, "2026-12-01": 1, "2026-11-30": 2, "2026-11-29": 2, "2026-11-28": 3, "2026-11-27": 1, "2026-11-26": 2, "2026-11-25": 4, "2026-11-24": 3, "2026-11-23": 7, "2026-11-22": 2, "2026-11-21": 2, "2026-11-20": 2, "2026-11-19": 2, "2026-11-18": 2, "2026-11-17": 3, "2026-11-16": 2, "2026-11-15": 2, "2026-11-14": 2, "2026-11-13": 2, "2026-11-12": 1, "2026-11-11": 2, "2026-11-10": 2, "2026-11-09": 3, "2026-11-08": 2, "2026-11-07": 2, "2026-11-06": 6, "2026-11-05": 1, "2026-11-04": 1, "2026-11-03": 3, "2026-11-02": 6, "2026-11-01": 2, "2026-10-31": 2, "2026-10-30": 2, "2026-10-29": 2, "2026-10-28": 3, "2026-10-27": 1, "2026-10-26": 2, "2026-10-25": 3, "2026-10-24": 2, "2026-10-23": 2, "2026-10-22": 4, "2026-10-21": 3, "2026-10-20": 2, "2026-10-19": 2, "2026-10-18": 4, "2026-10-17": 3, "2026-10-16": 3}}</script>
+<script id="problem-index" type="application/json">{"builtDate": "2026-12-05", "dates": {"2026-12-05": 2, "2026-12-04": 2, "2026-12-03": 3, "2026-12-02": 1, "2026-12-01": 1, "2026-11-30": 2, "2026-11-29": 2, "2026-11-28": 3, "2026-11-27": 1, "2026-11-26": 2, "2026-11-25": 4, "2026-11-24": 3, "2026-11-23": 7, "2026-11-22": 2, "2026-11-21": 2, "2026-11-20": 2, "2026-11-19": 2, "2026-11-18": 2, "2026-11-17": 3, "2026-11-16": 2, "2026-11-15": 2, "2026-11-14": 2, "2026-11-13": 2, "2026-11-12": 1, "2026-11-11": 2, "2026-11-10": 2, "2026-11-09": 3, "2026-11-08": 2, "2026-11-07": 2, "2026-11-06": 6, "2026-11-05": 1, "2026-11-04": 1, "2026-11-03": 3, "2026-11-02": 6, "2026-11-01": 2, "2026-10-31": 2, "2026-10-30": 2, "2026-10-29": 2, "2026-10-28": 3, "2026-10-27": 1, "2026-10-26": 2, "2026-10-25": 3, "2026-10-24": 2, "2026-10-23": 2, "2026-10-22": 4, "2026-10-21": 3, "2026-10-20": 2, "2026-10-19": 2, "2026-10-18": 4, "2026-10-17": 3, "2026-10-16": 3}}</script>
 
 ```

@@ -1,0 +1,15 @@
+---
+title: "Krylov 子空间何时停止增长"
+category-path: ["MATH", "LINEAR-ALGEBRA", "线性空间"]
+tags: ["Krylov 子空间", "最小多项式", "维数"]
+source: "今日关于 Krylov 子空间的提问 · 自编延伸"
+draft: false
+---
+
+设 $b\ne0$，令 $r$ 为使 $b,Ab,\ldots,A^rb$ 线性相关的最小正整数。证明对任意 $m\ge1$，$\dim\mathcal K_m(A,b)=\min(m,r)$，并说明 $\mathcal K_r(A,b)=\mathcal K_{r+1}(A,b)$。
+
+<!-- answer -->
+
+由 $r$ 的最小性，$b,Ab,\ldots,A^{r-1}b$ 线性无关，故 $m\le r$ 时维数为 $m$。又有
+$$A^rb=c_0b+c_1Ab+\cdots+c_{r-1}A^{r-1}b.$$
+对等式两边反复作用 $A$，归纳得所有 $A^kb$（$k\ge r$）均属于 $\operatorname{span}\{b,\ldots,A^{r-1}b\}$。因此 $m\ge r$ 时 Krylov 子空间始终等于这一 $r$ 维空间，特别有 $\mathcal K_r=\mathcal K_{r+1}$。两种情形合并即得结论。

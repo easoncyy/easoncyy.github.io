@@ -1,0 +1,17 @@
+---
+title: "Krylov 子空间的多项式表示"
+category-path: ["MATH", "LINEAR-ALGEBRA", "线性空间"]
+tags: ["Krylov 子空间", "矩阵多项式"]
+source: "今日关于 Krylov 子空间的提问 · 自编整理"
+draft: false
+---
+
+设 $A\in\mathbb F^{n\times n}$、$b\in\mathbb F^n$、$m\ge1$，定义 $\mathcal K_m(A,b)=\operatorname{span}\{b,Ab,\ldots,A^{m-1}b\}$。证明：$\mathcal K_m(A,b)=\{p(A)b:p\in\mathbb F[t],\deg p<m\}$，其中零多项式也计入右边。
+
+<!-- answer -->
+
+任取 $v\in\mathcal K_m(A,b)$，依张成的定义，存在 $c_0,\ldots,c_{m-1}\in\mathbb F$，使
+$$v=\sum_{k=0}^{m-1}c_kA^kb.$$
+令 $p(t)=\sum_{k=0}^{m-1}c_kt^k$，则 $\deg p<m$（零多项式按约定计入），且 $v=p(A)b$。这证明左边包含于右边。
+
+反之，对任一次数小于 $m$ 的 $p(t)$，写成 $p(t)=\sum_{k=0}^{m-1}c_kt^k$，便有 $p(A)b=\sum_{k=0}^{m-1}c_kA^kb\in\mathcal K_m(A,b)$。故两集合相等。

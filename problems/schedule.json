@@ -221,5 +221,9 @@
   "2026-12-04": [
     "demidovich-1803-arcsin-integral",
     "demidovich-1814-x2-log-ratio"
+  ],
+  "2026-12-05": [
+    "linear-algebra-krylov-polynomial-representation",
+    "linear-algebra-krylov-minimal-polynomial-dimension"
   ]
 }
