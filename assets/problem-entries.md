@@ -1,3 +1,100 @@
+::: {.problem-day data-date="2026-12-06"}
+
+## 2026-12-06 {.problem-date-heading}
+
+::: {.problem-entry data-problem="{&quot;path&quot;: [&quot;MATH&quot;, &quot;CALCULUS&quot;, &quot;不定积分&quot;], &quot;tags&quot;: [&quot;分部积分&quot;, &quot;三角代换&quot;], &quot;title&quot;: &quot;三次幂乘反余弦的积分&quot;}"}
+
+```{=html}
+
+<div class="problem-meta">MATH / CALCULUS / 不定积分</div>
+
+<h3>01. 三次幂乘反余弦的积分</h3>
+
+<div class="entry-tags">#分部积分 · #三角代换</div>
+
+```
+
+计算 $\int x^3\arccos x\,dx$（$|x|<1$）。
+
+```{=html}
+
+<details class="problem-answer"><summary>answer/ 展开答案</summary><div class="problem-solution">
+
+```
+
+分部积分得
+$$
+I=\frac{x^4}{4}\arccos x+\frac14\int\frac{x^4}{\sqrt{1-x^2}}\,dx.
+$$
+令 $x=\sin t$，$t\in(-\pi/2,\pi/2)$，则后一积分成为 $\int\sin^4t\,dt$。由降幂公式
+$$
+\sin^4t=\frac{3-4\cos2t+\cos4t}{8},
+$$
+积分并代回 $t=\arcsin x$，得
+$$
+\boxed{I=\frac{x^4}{4}\arccos x+\frac{3}{32}\arcsin x-\frac{x(3+2x^2)\sqrt{1-x^2}}{32}+C}.
+$$
+
+```{=html}
+
+</div></details>
+
+<p class="problem-source">来源：《吉米多维奇数学分析习题集》第 1805 题</p>
+
+```
+
+:::
+
+::: {.problem-entry data-problem="{&quot;path&quot;: [&quot;MATH&quot;, &quot;LINEAR-ALGEBRA&quot;, &quot;矩阵多项式&quot;], &quot;tags&quot;: [&quot;Krylov 子空间&quot;, &quot;最小多项式&quot;, &quot;带余除法&quot;], &quot;title&quot;: &quot;向量最小多项式的整除性质&quot;}"}
+
+```{=html}
+
+<div class="problem-meta">MATH / LINEAR-ALGEBRA / 矩阵多项式</div>
+
+<h3>02. 向量最小多项式的整除性质</h3>
+
+<div class="entry-tags">#Krylov 子空间 · #最小多项式 · #带余除法</div>
+
+```
+
+设 $A\in\mathbb F^{n\times n}$，$b\ne0$。记 $p_b(t)$ 为满足 $p_b(A)b=0$ 的首一非零多项式中次数最低者。证明对任意 $q(t)\in\mathbb F[t]$，有 $q(A)b=0$ 当且仅当 $p_b(t)\mid q(t)$。
+
+```{=html}
+
+<details class="problem-answer"><summary>answer/ 展开答案</summary><div class="problem-solution">
+
+```
+
+若 $p_b\mid q$，写 $q=p_bh$，则 $q(A)b=h(A)p_b(A)b=0$。
+
+反过来，若 $q(A)b=0$，对 $q$ 用多项式带余除法写成
+$$q(t)=h(t)p_b(t)+r(t),\qquad r=0\ \text{或}\ \deg r<\deg p_b.$$
+代入 $A$ 并作用于 $b$，得到 $r(A)b=q(A)b-h(A)p_b(A)b=0$。若 $r\ne0$，将其除以首项系数，就得到次数低于 $p_b$ 的首一零化多项式，与最小性矛盾。因此 $r=0$，即 $p_b\mid q$。
+
+```{=html}
+
+</div></details>
+
+<p class="problem-source">来源：近期关于 Krylov 子空间与向量最小多项式的提问 · 自编整理</p>
+
+```
+
+:::
+
+```{=html}
+
+<details id="discussion-2026-12-06" class="log-comments problem-discussion" data-comment-term="/problems/2026-12-06/" data-comment-date="2026-12-06" data-comment-title="每日好题 · 2026-12-06">
+
+<summary>discussion/ <span>2026-12-06 · 当日讨论</span></summary>
+
+<div class="log-comments-body"><p class="log-comments-status" aria-live="polite">展开后加载讨论，使用 GitHub 账号分享思路、提问或勘误。</p><div class="log-comments-widget"></div></div>
+
+</details>
+
+```
+
+:::
+
 ::: {.problem-day data-date="2026-12-05"}
 
 ## 2026-12-05 {.problem-date-heading}
@@ -7574,6 +7671,6 @@ $$
 
 ```{=html}
 
-<script id="problem-index" type="application/json">{"builtDate": "2026-12-05", "dates": {"2026-12-05": 2, "2026-12-04": 2, "2026-12-03": 3, "2026-12-02": 1, "2026-12-01": 1, "2026-11-30": 2, "2026-11-29": 2, "2026-11-28": 3, "2026-11-27": 1, "2026-11-26": 2, "2026-11-25": 4, "2026-11-24": 3, "2026-11-23": 7, "2026-11-22": 2, "2026-11-21": 2, "2026-11-20": 2, "2026-11-19": 2, "2026-11-18": 2, "2026-11-17": 3, "2026-11-16": 2, "2026-11-15": 2, "2026-11-14": 2, "2026-11-13": 2, "2026-11-12": 1, "2026-11-11": 2, "2026-11-10": 2, "2026-11-09": 3, "2026-11-08": 2, "2026-11-07": 2, "2026-11-06": 6, "2026-11-05": 1, "2026-11-04": 1, "2026-11-03": 3, "2026-11-02": 6, "2026-11-01": 2, "2026-10-31": 2, "2026-10-30": 2, "2026-10-29": 2, "2026-10-28": 3, "2026-10-27": 1, "2026-10-26": 2, "2026-10-25": 3, "2026-10-24": 2, "2026-10-23": 2, "2026-10-22": 4, "2026-10-21": 3, "2026-10-20": 2, "2026-10-19": 2, "2026-10-18": 4, "2026-10-17": 3, "2026-10-16": 3}}</script>
+<script id="problem-index" type="application/json">{"builtDate": "2026-12-06", "dates": {"2026-12-06": 2, "2026-12-05": 2, "2026-12-04": 2, "2026-12-03": 3, "2026-12-02": 1, "2026-12-01": 1, "2026-11-30": 2, "2026-11-29": 2, "2026-11-28": 3, "2026-11-27": 1, "2026-11-26": 2, "2026-11-25": 4, "2026-11-24": 3, "2026-11-23": 7, "2026-11-22": 2, "2026-11-21": 2, "2026-11-20": 2, "2026-11-19": 2, "2026-11-18": 2, "2026-11-17": 3, "2026-11-16": 2, "2026-11-15": 2, "2026-11-14": 2, "2026-11-13": 2, "2026-11-12": 1, "2026-11-11": 2, "2026-11-10": 2, "2026-11-09": 3, "2026-11-08": 2, "2026-11-07": 2, "2026-11-06": 6, "2026-11-05": 1, "2026-11-04": 1, "2026-11-03": 3, "2026-11-02": 6, "2026-11-01": 2, "2026-10-31": 2, "2026-10-30": 2, "2026-10-29": 2, "2026-10-28": 3, "2026-10-27": 1, "2026-10-26": 2, "2026-10-25": 3, "2026-10-24": 2, "2026-10-23": 2, "2026-10-22": 4, "2026-10-21": 3, "2026-10-20": 2, "2026-10-19": 2, "2026-10-18": 4, "2026-10-17": 3, "2026-10-16": 3}}</script>
 
 ```

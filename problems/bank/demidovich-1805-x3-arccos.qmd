@@ -1,0 +1,24 @@
+---
+title: "三次幂乘反余弦的积分"
+category-path: ["MATH", "CALCULUS", "不定积分"]
+tags: ["分部积分", "三角代换"]
+source: "《吉米多维奇数学分析习题集》第 1805 题"
+draft: false
+---
+
+计算 $\int x^3\arccos x\,dx$（$|x|<1$）。
+
+<!-- answer -->
+
+分部积分得
+$$
+I=\frac{x^4}{4}\arccos x+\frac14\int\frac{x^4}{\sqrt{1-x^2}}\,dx.
+$$
+令 $x=\sin t$，$t\in(-\pi/2,\pi/2)$，则后一积分成为 $\int\sin^4t\,dt$。由降幂公式
+$$
+\sin^4t=\frac{3-4\cos2t+\cos4t}{8},
+$$
+积分并代回 $t=\arcsin x$，得
+$$
+\boxed{I=\frac{x^4}{4}\arccos x+\frac{3}{32}\arcsin x-\frac{x(3+2x^2)\sqrt{1-x^2}}{32}+C}.
+$$

@@ -1,0 +1,17 @@
+---
+title: "向量最小多项式的整除性质"
+category-path: ["MATH", "LINEAR-ALGEBRA", "矩阵多项式"]
+tags: ["Krylov 子空间", "最小多项式", "带余除法"]
+source: "近期关于 Krylov 子空间与向量最小多项式的提问 · 自编整理"
+draft: false
+---
+
+设 $A\in\mathbb F^{n\times n}$，$b\ne0$。记 $p_b(t)$ 为满足 $p_b(A)b=0$ 的首一非零多项式中次数最低者。证明对任意 $q(t)\in\mathbb F[t]$，有 $q(A)b=0$ 当且仅当 $p_b(t)\mid q(t)$。
+
+<!-- answer -->
+
+若 $p_b\mid q$，写 $q=p_bh$，则 $q(A)b=h(A)p_b(A)b=0$。
+
+反过来，若 $q(A)b=0$，对 $q$ 用多项式带余除法写成
+$$q(t)=h(t)p_b(t)+r(t),\qquad r=0\ \text{或}\ \deg r<\deg p_b.$$
+代入 $A$ 并作用于 $b$，得到 $r(A)b=q(A)b-h(A)p_b(A)b=0$。若 $r\ne0$，将其除以首项系数，就得到次数低于 $p_b$ 的首一零化多项式，与最小性矛盾。因此 $r=0$，即 $p_b\mid q$。

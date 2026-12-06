@@ -225,5 +225,9 @@
   "2026-12-05": [
     "linear-algebra-krylov-polynomial-representation",
     "linear-algebra-krylov-minimal-polynomial-dimension"
+  ],
+  "2026-12-06": [
+    "demidovich-1805-x3-arccos",
+    "linear-algebra-krylov-annihilator-divisibility"
   ]
 }
