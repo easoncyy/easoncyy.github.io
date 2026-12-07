@@ -229,5 +229,8 @@
   "2026-12-06": [
     "demidovich-1805-x3-arccos",
     "linear-algebra-krylov-annihilator-divisibility"
+  ],
+  "2026-12-07": [
+    "fip-heap-stream-top-three"
   ]
 }
