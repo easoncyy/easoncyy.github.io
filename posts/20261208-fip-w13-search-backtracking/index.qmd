@@ -1,0 +1,655 @@
+---
+title: "FIP W13 · 搜索与回溯"
+date: "2026-12-08"
+category-path: ["AI", "FIP", "学习笔记"]
+categories: ["学习笔记", "搜索", "回溯"]
+description: "DFS、BFS、路径恢复、全排列、N皇后、单词搜索与数独。"
+execute: {"enabled": false}
+toc-depth: 3
+---
+
+## 理论课内容
+
+
+课程材料：26FIP13 搜索与回溯.pdf
+
+### 看不见的树
+
+前几周内容中，我们往往在遍历一棵已知、给定的树，但现实生活中的问题往往并不直接抽象为一棵树的形态，也即**树不预先存在**，但是**解决问题的方法藏在树中**。
+
+因此我们需要解决的问题有：
+
+- 如何不遗漏、不重复地探索？
+- 如何保证找到最短的路？
+- 如何处理走错的情况？能提前看出死路吗？
+
+关键要素是：**状态**、**选择**
+
+### DFS
+
+#### 走迷宫
+
+考虑这样一个迷宫，`S`是起点，`E`是终点，`#`是墙，`.`是路
+
+```text
+S . # .
+# . # .
+# . . .
+# # . E
+```
+
+找到一条能够从起点到终点的通路就是一个**搜索**问题。
+
+#### 隐式搜索树
+
+想要刻画走迷宫的过程，我们不妨想象一棵树：把当前位置当作根结点，那么上下左右方向中，我们可以走的格子，就是根结点的子结点。
+我们在这棵树上做查找的过程，其实就是搜索路径的过程，因此我们把这棵树叫做**隐式搜索树**。按照刚才提及的两个关键要素分析：
+
+- **状态**：位置，当前处于哪个格子`(Row, Column)`
+- **选择**：上、下、左、右能走到哪
+
+#### 程序表达走迷宫
+
+```python
+# 通过状态转移元组表达“走四个方向”的操作
+op = ((1, 0), (-1, 0), (0, 1), (0, -1))
+
+# 迷宫存为矩阵
+m = [
+	['S', '.', '#', '.'],
+	['#', '.', '#', '.'],
+	['#', '.', '.', '.'],
+	['#', '#', '.', 'E'],
+]
+
+# 记录走过的路程，防止走回头路
+visited = set()
+visited.add((2, 1))
+r, c = 2, 2
+def find(r, c):
+	if m[r][c] == 'E': return True
+	for dr, dc in op:
+		pr, pc = r + dr, c + dc
+		if 0 <= pr < len(m) and 0 <= pc < len(m[0]) and \
+		(pr, pc) not in visited and m[pr][pc] != '#':# 防止撞墙
+			visited.add((pr, pc))
+			print(pr, pc)
+			if find(pr, pc): return True
+	return False
+```
+
+上述的代码及注释演示了如何使用代码刻画走迷宫的过程。把查找的过程形式化为代码，就得到了一个值得记忆的**DFS**的代码样例：
+
+```python
+def dfs_maze(maze, start, end):
+	visited = set()
+	
+	def dfs(r, c):
+		if (r, c) == end:
+			return True
+		visited.add((r, c))
+		for dr, dc in [(1, 0), (-1, 0), (0, 1), (0, -1)]:
+			nr, nc = r + dr, c + dc
+			if 0 <= nr < len(maze) and 0 <= nc < len(maze[0]) \
+				and maze[nr][nc] != '#' and (nr, nc) not in visited:
+				if dfs(nr, nc):
+					return True
+		return False
+	
+	return dfs(start[0], start[1])
+```
+
+
+约定迷宫为非空矩阵，起终点均在边界内且不是墙。边界是 `0 <= 下标 < 长度`，第0行、第0列也可以走；必须先检查边界，再访问数组。
+
+#### 递进与回归
+
+
+DFS（Depth-First Search，深度优先搜索）沿一个方向尽可能深入，走不通就返回上一层，继续试其他方向。
+
+| 代码 | 含义 |
+|---|---|
+| `visited.add((r,c))` | 标记进入过的格子，避免绕圈 |
+| `dfs(nr,nc)` | 向一个合法邻居深入 |
+| 子调用返回 `True` | 某条路到达终点，逐层返回成功 |
+| 子调用返回 `False` | 该分支未找到终点，继续下一个方向 |
+| 循环后 `return False` | 所有候选都失败，退回上一层 |
+
+ `return dfs(nr,nc)`是错误的！这会导致在第一个合法方向失败时就退出整个函数，漏试其他方向。`visited` 用集合，检查效率为 $O(1)$；若不标记，相邻格子可能反复互相递归。
+
+#### 保存找到的路径
+
+`visited` 记录探索过哪些格子，不是最终路线。另用 `path` 保存当前递归路径：进入时追加，失败返回前弹出；成功时直接返回，保留路线。
+
+```python
+DIRS = ((0, 1), (1, 0), (0, -1), (-1, 0))  # 右、下、左、上
+
+def dfs_path(maze, start, end):
+    visited, path = set(), []
+
+    def dfs(r, c):
+        visited.add((r, c))
+        path.append((r, c))
+        if (r, c) == end:
+            return True
+        for dr, dc in DIRS:
+            nr, nc = r + dr, c + dc
+            if (0 <= nr < len(maze) and 0 <= nc < len(maze[0])
+                    and maze[nr][nc] != '#' and (nr, nc) not in visited):
+                if dfs(nr, nc):
+                    return True
+        path.pop()
+        return False
+
+    return path if dfs(*start) else None
+```
+
+
+方向顺序会影响先找到哪条路。DFS只保证找到一条可行路，**不保证找到最短路径**；起点等于终点时，返回只含起点的路径，步数为0。
+
+#### Flood fill与连通区域统计
+
+
+Flood fill从一个格子出发，遍历同一连通区域。和走迷宫相比，没有“到终点立即成功”的出口，需要把整片区域走完。
+
+```python
+def flood_fill(grid, r, c, visited):
+    visited.add((r, c))
+    for dr, dc in DIRS:
+        nr, nc = r + dr, c + dc
+        if (0 <= nr < len(grid) and 0 <= nc < len(grid[0])
+                and grid[nr][nc] == 1 and (nr, nc) not in visited):
+            flood_fill(grid, nr, nc, visited)
+
+def count_regions(grid):
+    visited = set()
+    count = 0
+    for r in range(len(grid)):
+        for c in range(len(grid[0])):
+            if grid[r][c] == 1 and (r, c) not in visited:
+                flood_fill(grid, r, c, visited)
+                count += 1
+    return count
+```
+
+
+一次 `flood_fill` 标记一整片区域，区域数在外层加1；若在每次记录`visited`时加1，统计的是面积。求最大区域面积时，可让每个格子返回 `1 + 各未访问邻居的面积之和`，外层比较各次返回值，对面积取max。
+
+### BFS
+
+BFS（Breadth-First Search，广度优先搜索）对应树的层序遍历，用队列保存待探索的位置。先处理距离0，再处理距离1、2……在 **每步代价相同** 时，首次到达终点的距离最短。
+
+```python
+from collections import deque
+
+def bfs_shortest(maze, start, end):
+    visited = {start}
+    queue = deque([(start[0], start[1], 0)])
+    while queue:
+        r, c, d = queue.popleft()
+        if (r, c) == end:
+            return d
+        for dr, dc in DIRS:
+            nr, nc = r + dr, c + dc
+            if (0 <= nr < len(maze) and 0 <= nc < len(maze[0])
+                    and maze[nr][nc] != '#' and (nr, nc) not in visited):
+                visited.add((nr, nc))
+                queue.append((nr, nc, d + 1))
+    return -1
+```
+
+
+先入队的状态先出队，距离为 $d$ 的状态全部处理完，才轮到距离 $d+1$。新格子 **入队时就标记**，否则多个前驱可能重复加入同一格。
+
+#### BFS还原最短路径
+
+
+入队时记录前驱，找到终点后沿前驱回到起点，再反转：
+
+```python
+def bfs_path(maze, start, end):
+    parent = {start: None}       # 同时作为已发现集合
+    queue = deque([start])
+    while queue:
+        r, c = queue.popleft()
+        if (r, c) == end:
+            path, cur = [], end
+            while cur is not None:
+                path.append(cur)
+                cur = parent[cur]
+            return path[::-1]
+        for dr, dc in DIRS:
+            nxt = (r + dr, c + dc)
+            nr, nc = nxt
+            if (0 <= nr < len(maze) and 0 <= nc < len(maze[0])
+                    and maze[nr][nc] != '#' and nxt not in parent):
+                parent[nxt] = (r, c)
+                queue.append(nxt)
+    return None
+```
+
+
+路径含起终点，步数为 `len(path)-1`。也可不把步数放进队列：用距离字典，或每轮先记录 `len(queue)`，处理这一批结点后层数加1。
+
+#### DFS与BFS对照
+
+
+| 对比 | DFS | BFS |
+|---|---|---|
+| 工具 | 递归调用栈 / 显式栈 | `deque` 队列 |
+| 顺序 | 一条路深入后再回退 | 按距离分层扩展 |
+| 适合 | 连通性、任意路、穷举与回溯 | 等权最少步数 |
+| 最短保证 | 第一个解不保证最短 | 等权情况下首次发现即最短 |
+| 主要状态 | 已访问集合、递归路径 | 已发现集合、队列、距离或前驱 |
+
+对 $R\times C$ 网格，每格最多处理一次、每次检查4个方向，时间为 $O(RC)$。两者的已访问集合最坏均为 $O(RC)$；DFS另占递归深度空间，BFS另占队列空间，最坏也可达 $O(RC)$。深网格递归DFS可能触发 `RecursionError`，可改显式栈。
+
+#### 十个数字填加法
+
+
+![](images/W13-digit-addition.png)
+
+0到9各用一次，填写两个三位数与一个四位数的加法等式。状态是已填前缀和已用数字，下一步选择尚未使用的数字。
+
+直接十层各试10个数字有 $10^{10}$ 种候选；先排除重复后至多 $10!$ 种排列。两个加数百位不能为0，和的千位只能为1；还可按个位、十位、百位逐列检查进位，提前剪掉不满足等式的分支。
+
+例如 `246 + 789 = 1035`。计入两个加数交换共有96个等式，不计交换为48个。完整答案深度都相同，BFS的最短层性质没有优势，反而要保存大量中间状态；此题重点是约束和剪枝。
+
+#### 建模：先填加数，和直接算
+
+
+不必真的搜索十个位置。记算式为 `abc + def = ghij`，先选两个加数的6个数字，再通过加法确定和的4个数字。
+
+| 要素   | 表示                             |
+| ---- | ------------------------------ |
+| 状态   | `path` 保存已填的加数数字，`used` 保存已用数字 |
+| 选择   | 下一个位置填尚未使用的0到9                 |
+| 提前排除 | 加数百位不能为0；数字1留给和的千位，不能出现在加数中    |
+| 完整候选 | 填完6位，计算和，检查是否为四位数且十个数字恰好各用一次   |
+| 撤销   | 弹出本位数字，从已用集合删除它                |
+
+#### DFS实现
+
+
+```python
+def digit_additions():
+    result, path, used = [], [], set()
+
+    def dfs():
+        if len(path) == 6:
+            a = 100 * path[0] + 10 * path[1] + path[2]
+            b = 100 * path[3] + 10 * path[4] + path[5]
+            total = a + b
+            digits = path + [int(ch) for ch in str(total)]
+            if total >= 1000 and len(set(digits)) == 10:
+                result.append((a, b, total))
+            return
+        for x in range(10):
+            if x == 1 or x in used: # 为千位保留1
+                continue
+            if len(path) in (0, 3) and x == 0: # 百位不能为0
+                continue
+            used.add(x)
+            path.append(x)
+            dfs()
+            path.pop()
+            used.remove(x)
+
+    dfs()
+    return result
+
+answers = digit_additions()
+print(len(answers))                         # 96
+print(sum(a < b for a, b, total in answers)) # 48
+```
+
+
+### 回溯：选择、深入、撤销
+
+
+全排列不是遍历已有的结点，而是按位置逐步选择，构造一棵决策树。每条根到叶子的路径对应一个完整方案。
+
+![](images/W13-permutation-tree.png)
+
+```python
+def permute(nums):
+    result = []
+
+    def dfs(path):
+        if len(path) == len(nums):
+            result.append(path[:])
+            return
+        for x in nums:
+            if x in path:
+                continue
+            path.append(x)       # 选择
+            dfs(path)            # 深入
+            path.pop()           # 撤销
+
+    dfs([])
+    return result
+```
+
+
+这里约定 `nums` 中元素互不相同。若有重复值，不能用 `x in path` 判断某个位置是否使用过。
+
+#### 为什么必须撤销与复制
+
+
+`path` 是各层递归共享的列表，不会因为函数返回就自动恢复。走完 `[1,2,3]` 后，逐层 `pop()` 才能回到 `[1]`，尝试 `[1,3]`。一条分支结束时，应恢复到进入该分支前的状态。
+
+`result.append(path)` 存的是同一个列表的引用，之后撤销会影响所有答案，最终可能全为空列表。`path[:]` 或 `path.copy()` 通过切片保存当前快照；路径元素本身若是可变对象，还要考虑浅拷贝的共享问题。
+
+共有 $n!$ 个排列，光保存全部答案就需要 $O(n\cdot n!)$ 时间和空间；回溯并不能消除输出本身的规模。本模板用列表成员查找，还会带来额外检查开销。
+
+#### 闭包与`nonlocal`
+
+
+嵌套的 `dfs` 可以读取外层函数的 `nums`、`result` 等绑定。内层函数与它捕获的外层环境构成闭包。
+
+| 内层操作 | 是否需要 `nonlocal` |
+|---|---|
+| `result.append(...)`、`path.pop()` | 不需要，只修改对象内容 |
+| `result = result + [...]` | 需要，重新绑定外层名字 |
+| 外层计数器 `count += 1` | 需要，相当于重新赋值 |
+| 只读取 `nums` | 不需要 |
+
+`nonlocal` 指向最近的外层函数绑定，`global` 指向模块级绑定。多个共享对象都要撤销时，通常按修改的逆序恢复，例如先 `used.add(x)`、再 `path.append(x)`，返回后先 `path.pop()`、再 `used.remove(x)`。
+
+### 剪枝与N皇后
+
+
+剪枝是在深入前识别不可能成功的选择，省掉以该选择为根的 **整棵子树**。它不会改变DFS的访问原则，只减少需要展开的分支。
+
+N皇后在 $n\times n$ 棋盘上每行放一个皇后，要求不同列、不同对角线。用 `queens[r]` 记录第 $r$ 行皇后的列号，无需保存整个矩阵。
+
+![](images/W13-queen-diagonals.png)
+
+| 冲突 | 新皇后 `(r,c)` 与旧皇后 `(pr,pc)` |
+|---|---|
+| 同列 | `pc == c` |
+| 同主对角线 | `pr-pc == r-c` |
+| 同副对角线 | `pr+pc == r+c` |
+
+也可把两种对角线合写为 `abs(pr-r) == abs(pc-c)`，即行差与列差的绝对值相等。
+
+```python
+def solve_n_queens(n):
+    result, queens = [], []
+
+    def valid(r, c):
+        for pr, pc in enumerate(queens):
+            if pc == c or abs(pr - r) == abs(pc - c):
+                return False
+        return True
+
+    def dfs(r):
+        if r == n:
+            result.append(queens[:])
+            return
+        for c in range(n):
+            if not valid(r, c):
+                continue
+            queens.append(c)
+            dfs(r + 1)
+            queens.pop()
+
+    dfs(0)
+    return result
+```
+
+
+递归层数对应行号，当前路径长度为 `r`，因此只需检查先前行。冲突时跳过该列，整行没有可选列则自然返回上一行，上一层接着尝试下一列。
+
+#### 4皇后手推
+
+
+按列号从小到大尝试：
+
+| 当前列序列 | 后续情况 |
+|---|---|
+| `[0,2]` | 第2行无合法位置，退回 |
+| `[0,3,1]` | 第3行无合法位置，逐层退回；第0行放0的分支无解 |
+| `[1,3,0,2]` | 第一个完整解 |
+| `[2,0,3,1]` | 第二个完整解 |
+
+4皇后共2解，8皇后共92解。逐行任意放置有 $n^n$ 种候选；列约束与对角线剪枝大幅减少搜索，但不意味着一般问题都能变成多项式时间。
+
+#### 固定数组版为什么可以不`pop`
+
+
+若 `queens=[0]*n`，每次直接 `queens[r]=c`，回到同层尝试下一列时覆盖即可。关键是合法性检查只读取已确定的 `queens[:r]`，不能检查后面残留的旧值。
+
+```python
+def valid_prefix(queens, r, c):
+    for pr in range(r):
+        pc = queens[pr]
+        if pc == c or abs(pr - r) == abs(pc - c):
+            return False
+    return True
+```
+
+
+不是“回溯无需恢复”，而是下一分支不读取无效后缀，并在使用前覆盖它。完整解仍需复制。
+
+#### 非递归版本：自己保存返回位置
+
+
+```python
+def queens_iterative(n):
+    solutions, queens = [], []
+    row = col = 0
+    while row < n:
+        while col < n:
+            if valid_prefix(queens, row, col):
+                queens.append(col)
+                if row == n - 1:
+                    solutions.append(queens[:])
+                    queens.pop()
+                else:
+                    row, col = row + 1, 0
+                    break
+            col += 1
+        else:
+            if not queens:
+                break
+            row, col = row - 1, queens.pop() + 1
+    return solutions
+```
+
+
+约定 `n>=1`。找到合法位置后进入下一行，从第0列重新尝试；某行试完所有列，弹出上一行的选择，回到上一行的下一列。内层循环因 `break` 结束时不执行 `else`；自然穷尽时才回退。
+
+## 阅读材料补充
+
+
+课程材料：13 搜索与回溯.pdf
+
+### 三种模板与标记含义
+
+
+| 场景 | 状态表示 | 返回 / 保存 | 退回后如何处理 |
+|---|---|---|---|
+| 普通迷宫可达性 | 格子+全局 `visited` | 是否可达 | 已访问标记保留 |
+| Flood fill | 格子+全局 `visited` | 整片标记 / 面积 | 标记保留，避免重复区域 |
+| BFS最短步数 | 格子+队列+距离 | 等权最短距离 | 入队即标记 |
+| 全排列、皇后 | 当前方案+下一步选择 | 完整方案的副本 | 撤销或覆盖本分支选择 |
+| 单词路径 | 位置、字符进度、已用格子 | 是否匹配单词 | 当前路径的已用标记必须撤销 |
+
+是否撤销取决于 **状态的含义**。普通迷宫里，同一格子的后续可达性不因来路改变；单词搜索里，同一格子在不同字符进度、不同已用格子集合下是不同状态，不能仅用全局位置集合去重。
+
+DFS也可以枚举全部简单路径，此时路径内标记要撤销；回溯也可找到一个解后提前结束。不能单凭“找一个/全部”判断是否撤销。
+
+## 研讨课内容
+
+
+课程材料：13 搜索与回溯-研讨课.pdf
+
+### 迷宫DFS与BFS手推
+
+
+```text
+S . . #
+# # . .
+. . . #
+# # . E
+```
+
+
+方向优先级为右、下、左、上，找到终点即返回。DFS访问顺序：
+
+```text
+(0,0) → (0,1) → (0,2) → (1,2) → (1,3)
+                                   ↩ 返回(1,2)
+                              → (2,2) → (3,2) → (3,3)
+```
+
+
+`(1,3)` 是死路，虽然访问过，但不在最终路径里；左下的 `(2,0)`、`(2,1)` 在本次提前结束的DFS中没有被访问。
+
+BFS到各可达格子的最短距离：
+
+```text
+0 1 2 #
+# # 3 4
+6 5 4 #
+# # 5 6
+```
+
+
+最短路线为 `(0,0),(0,1),(0,2),(1,2),(2,2),(3,2),(3,3)`，6步、7个格子。本例DFS最终路线恰好也为6步，但探索过8个格子；探索次数不能当路径长度。
+
+### 单词搜索：路径标记要撤销
+
+
+```python
+def word_exists(board, word):
+    if not word:
+        return True
+    if not board or not board[0]:
+        return False
+    used = set()
+
+    def dfs(r, c, i):
+        if (not (0 <= r < len(board) and 0 <= c < len(board[0]))
+                or (r, c) in used or board[r][c] != word[i]):
+            return False
+        if i == len(word) - 1:
+            return True
+        used.add((r, c))
+        found = any(dfs(r + dr, c + dc, i + 1) for dr, dc in DIRS)
+        used.remove((r, c))
+        return found
+
+    return any(dfs(r, c, 0) for r in range(len(board))
+               for c in range(len(board[0])))
+```
+
+
+`used` 只表示当前路径已使用的格子，换一条路径后允许再次使用。对 `ABCE / SFCS / ADEE`，`ABCCED` 与 `SEE` 存在，`ABCB` 不存在，因为不能重复使用同一个B格子。
+
+### 数独：放入、递归、归零
+
+
+```python
+def solve_sudoku(board):
+    def valid(r, c, x):
+        if x in board[r] or any(board[i][c] == x for i in range(9)):
+            return False
+        br, bc = (r // 3) * 3, (c // 3) * 3
+        return all(board[i][j] != x
+                   for i in range(br, br + 3) for j in range(bc, bc + 3))
+
+    def dfs():
+        for r in range(9):
+            for c in range(9):
+                if board[r][c] != 0:
+                    continue
+                for x in range(1, 10):
+                    if valid(r, c, x):
+                        board[r][c] = x
+                        if dfs():
+                            return True
+                        board[r][c] = 0
+                return False
+        return True
+
+    return dfs()
+```
+
+
+约定输入为9×9、给定非零数字之间无冲突，0表示空格。找第一个空格，逐个尝试1到9，检查行、列、3×3宫；该空格所有候选失败就返回，不能跳过它继续填其他空格。找到一个完整解后直接返回，保留解而不归零。
+
+验证既要检查每行、列、宫均为1到9，也要检查原题非零数字没有改变。保存原题需复制各行或深拷贝，`board[:]` 仍共享内层列表。
+
+### bash与bat：把终端命令存为脚本
+
+
+脚本负责启动和参数选择，DFS、BFS仍写在Python文件中。`.sh` 由bash运行；`.bat/.cmd` 由Windows的cmd运行，PowerShell语法不是bat语法。
+
+| 项目 | bash | bat |
+|---|---|---|
+| 注释 | `#` | `rem` |
+| 赋值 | `algo=dfs`，等号两侧无空格 | `set "algo=dfs"` |
+| 取变量 | `$algo` / `${algo}` | `%algo%` |
+| 第1、2参数 | `$1`、`$2` | `%1`、`%2`，`%~1` 去外围引号 |
+| 全部参数 | `"$@"` | `%*` |
+| 参数个数 | `$#` | 常检查首个参数是否为空 |
+| 失败退出 | `exit 1` | `exit /b 1` |
+
+#### `run_search.sh`
+
+
+```bash
+#!/bin/bash
+algo="$1"
+if [ "$algo" = "dfs" ]; then
+    echo "running dfs"
+elif [ "$algo" = "bfs" ]; then
+    echo "running bfs"
+else
+    echo "usage: $0 dfs|bfs"
+    exit 1
+fi
+python -c "import sys; print('ok', sys.argv[1])" "$algo"
+```
+
+
+`[` 后、`]` 前有空格，变量引用加双引号。`bash run_search.sh dfs` 可运行；使用 `./run_search.sh dfs` 前通常先 `chmod +x run_search.sh`。
+
+#### `run_search.bat`
+
+
+```bat
+@echo off
+set "algo=%~1"
+if "%algo%"=="dfs" (
+    echo running dfs
+) else if "%algo%"=="bfs" (
+    echo running bfs
+) else (
+    echo usage: %~nx0 dfs^|bfs
+    exit /b 1
+)
+python -c "import sys; print('ok', sys.argv[1])" "%algo%"
+```
+
+
+在cmd中运行 `run_search.bat bfs`；PowerShell中可写 `.\run_search.bat bfs`。`@echo off` 隐藏命令本身，`^|` 防止竖线被当成管道。路径或参数含空格时要保留引号。
+
+参数先由终端传给脚本，再由脚本传给Python。运行 `python maze.py dfs maze.txt` 时，`sys.argv[0]` 为脚本名，`sys.argv[1]` 为 `dfs`，`sys.argv[2]` 为 `maze.txt`；没有传参就访问对应下标会报错。
+
+脚本验收：合法参数输出 `running dfs/bfs` 和 `ok dfs/bfs`；缺参数或非法参数输出用法并非零退出。双击bat窗口一闪，可改为在终端运行以读取错误信息。
+
+### 代码检查
+
+
+| 检查点  | 重点                   |
+| ---- | -------------------- |
+| 搜索目标 | 任意路、最短路、全部解是否分清      |
+| 边界   | 允许0，不允许等于长度；先判边界后索引  |
+| 标记   | DFS进入即标记，BFS入队即标记    |
+| 回溯   | 修改与恢复配对，结果保存副本       |
+| 皇后   | 列、两类对角线条件齐全          |
+| 数独   | 原题不改，失败归零，找到完整解才成功   |
+| 脚本   | shell参数与Python参数分别检查 |
