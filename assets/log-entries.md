@@ -1,5 +1,39 @@
 ::: {.log-stream}
 
+::: {#20261209-232127-entry .log-entry}
+
+```{=html}
+
+<div class="log-stamp"><time datetime="2026-12-09T23:21:27+08:00">2026-12-09 23:21:27 +0800</time></div>
+
+```
+
+::: {.log-payload}
+
+```{=html}
+
+<p class="log-entry-title">忘记拍照</p>
+
+```
+
+忙碌又焦虑。
+
+```{=html}
+
+<details id="comments-20261209-232127-entry" class="log-comments" data-comment-term="/logs/20261209-232127-entry/">
+
+<summary>comments/ <span>评论</span></summary>
+
+<div class="log-comments-body"><p class="log-comments-status" aria-live="polite">展开后加载评论，使用 GitHub 账号参与讨论。</p><div class="log-comments-widget"></div></div>
+
+</details>
+
+```
+
+:::
+
+:::
+
 ::: {#20261208-230407-entry .log-entry}
 
 ```{=html}

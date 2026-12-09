@@ -1,0 +1,53 @@
+---
+title: "两端为零的函数与导数最大值的积分估计"
+category-path: ["MATH", "CALCULUS", "积分不等式"]
+tags: ["微积分基本定理", "积分估计", "绝对值"]
+source: "微积分笔记第14题"
+draft: false
+---
+
+设 $a<b$，函数 $f$ 在 $[a,b]$ 上有连续导数，且 $f(a)=f(b)=0$。证明
+$$
+\max_{a\le x\le b}|f'(x)|
+\ge \frac{4}{(b-a)^2}\int_a^b|f(x)|\,dx.
+$$
+
+<!-- answer -->
+
+令
+$$
+M=\max_{a\le x\le b}|f'(x)|.
+$$
+由 $f(a)=0$ 和微积分基本定理，对任意 $x\in[a,b]$，
+$$
+|f(x)|=\left|\int_a^x f'(t)\,dt\right|
+\le\int_a^x|f'(t)|\,dt
+\le M(x-a).
+$$
+同理由 $f(b)=0$，
+$$
+|f(x)|=\left|-\int_x^b f'(t)\,dt\right|
+\le\int_x^b|f'(t)|\,dt
+\le M(b-x).
+$$
+故
+$$
+|f(x)|\le M\min\{x-a,b-x\}.
+$$
+令 $c=(a+b)/2$，在中点处分段积分，得到
+$$
+\begin{aligned}
+\int_a^b|f(x)|\,dx
+&\le M\int_a^c(x-a)\,dx
+ +M\int_c^b(b-x)\,dx\\
+&=\frac{M(b-a)^2}{8}+\frac{M(b-a)^2}{8}\\
+&=\frac{M(b-a)^2}{4}.
+\end{aligned}
+$$
+移项即得
+$$
+\boxed{\max_{a\le x\le b}|f'(x)|
+\ge\frac{4}{(b-a)^2}\int_a^b|f(x)|\,dx}.
+$$
+
+两个端点条件分别控制左、右两侧，取较小的上界后，积分区域对应底为 $b-a$、高为 $M(b-a)/2$ 的三角形，其面积为 $M(b-a)^2/4$。
