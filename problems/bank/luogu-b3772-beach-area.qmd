@@ -1,0 +1,78 @@
+---
+title: "洛谷 B3772 · 沙滩面积"
+category-path: ["AI", "FIP", "搜索"]
+tags: ["多源BFS", "网格", "边界扩展"]
+source: "洛谷 B3772 [信息与未来 2022] 沙滩面积"
+draft: false
+---
+
+给定 $n$ 行 $m$ 列网格，`#` 为水域，`.` 为陆地。与任意水域的曼哈顿距离不超过 $k$ 的陆地均属于沙滩，求沙滩格子总数。照片外全部为陆地，也要计入答案。
+
+输入首行为 $n,m,k$，随后为网格。输出沙滩格子数。数据范围为 $1\le n,m\le100$、$1\le k\le10$。
+
+[查看原题](https://www.luogu.com.cn/problem/B3772)
+
+<!-- answer -->
+
+### 多源BFS
+
+把所有水域同时作为距离0的起点入队，向四个方向扩展。一个格子首次被发现时，其距离就是到最近水域的最少步数。只扩展到距离 $k$，每个新发现的陆地计数一次。
+
+照片外也可能形成沙滩，因此上下左右各补 $k$ 层陆地，原格子坐标整体平移 $k$。更远的位置与所有原水域的距离都超过 $k$，无需继续扩展。
+
+所有水域预先标记为0，因此后续首次发现的格子全部是陆地。入队即标记，重叠沙滩只计一次；水域本身不计入。
+
+### Python实现
+
+```python
+from collections import deque
+import sys
+
+def beach_area(grid, k):
+    n, m = len(grid), len(grid[0])
+    rows, cols = n + 2 * k, m + 2 * k
+    distance = [[-1] * cols for _ in range(rows)]
+    queue = deque()
+    for r in range(n):
+        for c in range(m):
+            if grid[r][c] == "#":
+                nr, nc = r + k, c + k
+                distance[nr][nc] = 0
+                queue.append((nr, nc))
+    answer = 0
+    while queue:
+        r, c = queue.popleft()
+        if distance[r][c] == k:
+            continue
+        for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            nr, nc = r + dr, c + dc
+            if (0 <= nr < rows and 0 <= nc < cols
+                    and distance[nr][nc] == -1):
+                distance[nr][nc] = distance[r][c] + 1
+                answer += 1
+                queue.append((nr, nc))
+    return answer
+
+def main():
+    n, m, k = map(int, sys.stdin.buffer.readline().split())
+    grid = [sys.stdin.buffer.readline().decode().strip() for _ in range(n)]
+    print(beach_area(grid, k))
+
+if __name__ == "__main__":
+    main()
+```
+
+设扩展后共有 $N=(n+2k)(m+2k)$ 个格子，建表和BFS的时间为 $O(N)$，额外空间为 $O(N)$。
+
+### 自测
+
+```text
+输入
+1 1 2
+#
+
+输出
+12
+```
+
+中心水域不计，距离1有4格，距离2有8格，共12格。若只在照片内部搜索，会漏掉全部沙滩。
