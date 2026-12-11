@@ -17,15 +17,158 @@ toc-depth: 3
 
 [下载原卷](originals/2025秋冬_zzy班_试题.pdf)
 
-![](images/paper-1-1.png)
+各题分值依次为20、30、20、15、15分，应写出必要的解答过程。
+
+#### 1. 计算极限（20分）
+
+（1）计算
+$$
+\lim_{y\to+\infty}\frac{\displaystyle\int_1^{y^2}\ln\left(1+\frac1{\sqrt x}\right)\,dx}{y}.
+$$
+
+（2）计算
+$$
+\lim_{n\to\infty}\left(\frac1{n+1}+\frac1{n+2}+\cdots+\frac1{n+n}\right).
+$$
+
+#### 2. 数列极限与定积分（30分）
+
+（1）设 $\delta_n=e-\left(1+\frac1n\right)^n$，其中 $e$ 是自然对数的底数，求
+$$
+\lim_{n\to\infty}(4052\,n\delta_n).
+$$
+
+（2）计算
+$$
+\int_{-8}^{8}\frac{1+\sin x}{1+\sqrt[3]{x^2}}\,dx.
+$$
+
+#### 3. 不定积分（20分）
+
+计算 $\displaystyle\int\frac1{1+x^4}\,dx$。
+
+提示：先计算 $\displaystyle\int\frac{1+x^2}{1+x^4}\,dx$ 和 $\displaystyle\int\frac{1-x^2}{1+x^4}\,dx$。
+
+#### 4. 二阶导数估计（15分）
+
+设函数 $f$ 在 $[a,b]$ 上二阶可导，$f'(a)=f'(b)=0$。证明存在一点 $\xi\in(a,b)$，使得
+$$
+|f''(\xi)|\ge\frac4{(b-a)^2}|f(b)-f(a)|.
+$$
+
+#### 5. 积分不等式（15分）
+
+设 $f(x)$ 在 $[0,1]$ 上可微，$f(0)=0$，且当 $x\in(0,1)$ 时，$0<f'(x)<1$。证明
+$$
+\left(\int_0^1 f(x)\,dx\right)^2>\int_0^1 f^3(x)\,dx.
+$$
 
 ### 薛儒英班
 
 [下载原卷](originals/2025秋冬_薛儒英班_试题.pdf)
 
-![](images/paper-2-1.png)
+考试时间45分钟，总分100分。不定项选择题，每题10分，多选、漏选、错选均不给分。
 
-![](images/paper-2-2.png)
+#### 1. 斜渐近线
+
+曲线 $y=x\ln\left(e^2+\frac1{x-2}\right)$ 的斜渐近线为（　）。
+
+- A. $y=2x-\frac1e$
+- B. $y=2x+\frac1e$
+- C. $y=2x-\frac1{e^2}$
+- D. $y=2x+\frac1{e^2}$
+
+#### 2. 等价无穷小
+
+当 $x\to1-0$ 时，$\arccos x$ 与 $A(1-x)^\alpha$ 为等价无穷小量（$A,\alpha$ 为常数），则 $(A,\alpha)=$（　）。
+
+- A. $\left(\frac12,-\sqrt2\right)$
+- B. $\left(\frac12,\sqrt2\right)$
+- C. $\left(\sqrt2,\frac12\right)$
+- D. $\left(-\sqrt2,\frac12\right)$
+
+#### 3. 导数与极限
+
+已知函数 $f(x)$ 在 $x=0$ 的某邻域 $U(0,\delta)$（$\delta>0$）内有定义，$\displaystyle\lim_{x\to0}\frac{f(x)}x$ 存在，且满足
+$$
+3f(x)=10x+2\sin\frac x2\lim_{x\to0}\frac{f(x)}x,
+$$
+则 $f'(0)=$（　）。
+
+- A. $9$
+- B. $5$
+- C. $3$
+- D. $-9$
+
+#### 4. 高阶导数
+
+设 $f(x)=x^4\ln(1+x)$，则 $f^{(10)}(0)=$（　）。
+
+- A. $9!$
+- B. $-9!$
+- C. $\frac{10!}{6}$
+- D. $-\frac{10!}{6}$
+
+#### 5. 求函数表达式
+
+设函数 $f(x)$ 可导，且 $f'(\ln x)=2x^2+x$，$f(0)=3$，则 $f(x)=$（　）。
+
+- A. $e^{2x}+e^x+1$
+- B. $e^{2x}+2e^x$
+- C. $2e^{2x}+e^x$
+- D. $\frac{x^3}{3}+\frac{x^2}{2}+3$
+
+#### 6. 极坐标曲线的法线
+
+极坐标系下的曲线 $C:r=2\cos\theta$ 在 $\theta=\frac\pi3$ 处的法线方程为（　）。
+
+- A. $r-1=2\left(\theta-\frac\pi3\right)$
+- B. $\sqrt3x+y+\sqrt3=0$
+- C. $\sqrt3x+y-\sqrt3=0$
+- D. $\sqrt3x-y-\sqrt3=0$
+
+#### 7. 二阶导数的性质
+
+已知函数 $f(x)$ 在 $\mathbb R$ 上二阶可导，则下列叙述正确的是（　）。
+
+- A. 若对 $\forall x\in\mathbb R$ 有 $f''(x)\ne0$，且 $f''(x_1)<0$，则 $f(x)$ 为 $\mathbb R$ 上的上凸函数。
+- B. 若对 $\forall x\in\mathbb R$ 有 $f''(x)\ne0$，则 $f(x)$ 最多只有两个零点。
+- C. 若 $f(x)$ 在 $\mathbb R$ 上有界，则 $\exists\xi\in\mathbb R$ 使得 $f''(\xi)=0$。
+- D. 若 $f''(x)$ 在 $\mathbb R$ 上有界，则 $\exists\xi\in\mathbb R$ 使得 $f''(\xi)=0$。
+
+#### 8. 二阶导数与拐点、极值
+
+已知函数 $f(x)$ 在 $\mathbb R$ 上有二阶连续导数，则下列叙述正确的是（　）。
+
+- A. 若对 $\forall x\in\mathbb R$ 满足 $xf''(x)+2x^2f'(x)=e^{-2x}-1$，则点 $(0,f(0))$ 是曲线 $y=f(x)$ 的拐点。
+- B. 若对 $\forall x\in\mathbb R$ 满足 $xf''(x)+2x^2f'(x)=e^{-2x}-1$，则点 $(0,f(0))$ 不是曲线 $y=f(x)$ 的拐点。
+- C. 若对 $\forall x\in\mathbb R$ 满足 $xf''(x)+2x^2f'(x)=e^x-1$，且 $f'(x_0)=0$（$x_0\ne0$），则 $f(x)$ 在 $x_0$ 处取极大值。
+- D. 若对 $\forall x\in\mathbb R$ 满足 $xf''(x)+2x^2f'(x)=e^x-1$，且 $f'(x_0)=0$（$x_0\ne0$），则 $f(x)$ 在 $x_0$ 处取极小值。
+
+#### 9. 判断错误叙述
+
+下列陈述错误的是（　）。
+
+- A. 不存在单点（只有一个点）可导的函数。
+- B. 若 $f'(0)>0$，则 $\exists\delta>0$，对 $\forall x\in(0,\delta)$，有 $f(x)>f(0)$。
+- C. 若 $f'(0)>0$，则 $\exists\delta>0$，使得 $f(x)$ 在 $(0,\delta)$ 内单调递增。
+- D. 函数
+  $$
+  f(x)=\begin{cases}e^x-1,&x<0,\\2x,&x\ge0\end{cases}
+  $$
+  的原函数为
+  $$
+  F(x)=\begin{cases}e^x-x+C,&x<0,\\x^2+C,&x\ge0.\end{cases}
+  $$
+
+#### 10. 反正切极限
+
+极限 $\displaystyle\lim_{x\to+\infty}\frac{\pi-4\arctan\frac{x}{x+1}}{\pi-2\arctan x}=$（　）。
+
+- A. $1$
+- B. $2$
+- C. $\frac12$
+- D. $\frac14$
 
 ## 第二部分：答案与解析 {#solutions}
 
