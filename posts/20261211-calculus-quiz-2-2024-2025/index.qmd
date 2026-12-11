@@ -1,0 +1,92 @@
+---
+title: "2024–2025 学年秋冬《微积分》第二次小测归档"
+description: "第二次小测题目、答案解析与知识点总结。"
+date: "2026-12-11"
+author: "easoncyy（整理）"
+category-path: ["MATH", "CALCULUS", "历年卷"]
+categories: ["历年卷", "小测", "秋冬"]
+execute: {"enabled": false}
+toc-depth: 3
+---
+
+资料来源 [原帖1](https://www.cc98.org/topic/6092493)。
+
+## 第一部分：题目 {#questions}
+
+### zzy班
+
+[下载原卷](originals/2024秋冬_zzy班_试题.docx)
+
+### 题目清单
+
+1. 求 $\displaystyle\lim_{x\to0}\frac{\ln(1+\sin^2x)+6(\sqrt[3]{\cos x}-1)}{x^4}$。
+2. 求 $\displaystyle\lim_{n\to\infty}\frac1n\sum_{j=1}^n\left(\frac{2j-1}{2n}\right)^4$。
+3. 求 $\displaystyle\int\frac{dx}{x\cos^3(\ln x)}$。
+4. 求 $\displaystyle\int\frac{dx}{(x+1)\sqrt{x^2-2x-8}}$。第3、4题不要求把原函数变量全部换回 $x$。
+5. 求 $\displaystyle\int_{-a}^a x^2\ln\sqrt{\frac{1+x}{1-x}}\,dx+\int_0^{\pi/2}\frac{dx}{1+\tan^kx}$，其中 $0<a<1$。
+6. 设 $f\in C^2[a,b]$，$f((a+b)/2)=0$，证明存在 $\xi\in[a,b]$，使 $\displaystyle f''(\xi)=\frac{24}{(b-a)^3}\int_a^b f(x)\,dx$。
+
+## 第二部分：答案与解析 {#solutions}
+
+### 1. 四阶展开
+
+由
+$$
+\ln(1+\sin^2x)=x^2-\frac56x^4+o(x^4),\qquad
+6((\cos x)^{1/3}-1)=-x^2-\frac1{12}x^4+o(x^4),
+$$
+相加后极限为 $\boxed{-11/12}$。
+
+### 2. 中点黎曼和
+
+各点 $(2j-1)/(2n)$ 是 $[0,1]$ 的等分小区间中点，因此极限为
+$$
+\boxed{\int_0^1t^4\,dt=\frac15}.
+$$
+
+### 3. 对数换元与正割积分
+
+令 $t=\ln x$，则原积分为 $\int\sec^3t\,dt$。分部积分得
+$$
+\boxed{\frac12\left[\sec t\tan t+\ln|\sec t+\tan t|\right]+C},\qquad t=\ln x.
+$$
+
+### 4. 根式有理化
+
+令 $u=(x-1+\sqrt{x^2-2x-8})/3$。由 $x-1=\frac32(u+u^{-1})$ 和 $dx/\sqrt{x^2-2x-8}=du/u$，原积分化为
+$$
+\int\frac{2\,du}{3u^2+4u+3}
+=\boxed{\frac2{\sqrt5}\arctan\frac{3u+2}{\sqrt5}+C}.
+$$
+此式分别适用于 $x>4$ 和 $x<-2$ 的定义区间。
+
+### 5. 奇偶性与区间对称
+
+第一个被积函数为奇函数，积分为0。对第二个积分记为 $I$，用 $x\mapsto\pi/2-x$ 得
+$$
+I=\int_0^{\pi/2}\frac{\tan^kx}{1+\tan^kx}\,dx.
+$$
+两式相加 $2I=\pi/2$，故总结果为 $\boxed{\pi/4}$。
+
+### 6. 中点泰勒展开
+
+记 $c=(a+b)/2$，$m=\min f''$、$M=\max f''$。泰勒定理给出
+$$
+\frac m2(x-c)^2\le f(x)-f'(c)(x-c)\le\frac M2(x-c)^2.
+$$
+在 $[a,b]$ 积分，线性项积分为0，且 $\int_a^b(x-c)^2dx=(b-a)^3/12$，所以
+$$
+m\le\frac{24}{(b-a)^3}\int_a^bf(x)\,dx\le M.
+$$
+由 $f''$ 的连续性及介值定理得到所求 $\xi$。
+
+## 第三部分：知识点总结 {#summary}
+
+| 题目 | 方法 |
+|---|---|
+| 1 | 二阶项相消后继续保留四阶项 |
+| 2 | 中点黎曼和 |
+| 3 | 对数换元、分部积分 |
+| 4 | 二次根式有理化 |
+| 5 | 奇函数积分、互补角代换 |
+| 6 | 中点展开、线性项积分抵消 |
