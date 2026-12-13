@@ -1,0 +1,38 @@
+---
+title: "四次分母积分：拆成两个换元"
+category-path: ["MATH", "CALCULUS", "不定积分"]
+tags: ["换元积分", "有理函数"]
+source: "2025–2026 学年秋冬微积分甲 I 第二次小测，zzy班第3题"
+draft: false
+---
+
+计算
+$$
+\int\frac{dx}{1+x^4}.
+$$
+提示：分别考虑分子为 $1+x^2$ 和 $1-x^2$ 的两个积分。
+
+<!-- answer -->
+
+记原积分为 $I$，利用 $2=(1+x^2)+(1-x^2)$，得
+$$
+2I=\int\frac{1+x^2}{1+x^4}\,dx+\int\frac{1-x^2}{1+x^4}\,dx.
+$$
+当 $x\ne0$ 时，分别令 $u=x-1/x$、$v=x+1/x$，得到
+$$
+\int\frac{1+x^2}{1+x^4}\,dx=\int\frac{du}{u^2+2},\qquad
+\int\frac{1-x^2}{1+x^4}\,dx=-\int\frac{dv}{v^2-2}.
+$$
+因此在不跨越零点的区间上可得
+$$
+I=\frac1{2\sqrt2}\arctan\frac{x-1/x}{\sqrt2}
++\frac1{4\sqrt2}\ln\frac{x^2+\sqrt2x+1}{x^2-\sqrt2x+1}+C.
+$$
+将反正切项改写成在整个实轴连续的形式，得到
+$$
+\boxed{\begin{aligned}
+I={}&\frac1{4\sqrt2}\ln\frac{x^2+\sqrt2x+1}{x^2-\sqrt2x+1}\\
+&+\frac1{2\sqrt2}\left[\arctan(\sqrt2x+1)+\arctan(\sqrt2x-1)\right]+C.
+\end{aligned}}
+$$
+两个二次式恒正，最后的表达式在整个实轴有定义。直接求导即可验证其导数为 $1/(1+x^4)$。
