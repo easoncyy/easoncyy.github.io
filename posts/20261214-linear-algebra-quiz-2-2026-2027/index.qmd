@@ -1,0 +1,51 @@
+---
+title: "2026–2027 学年秋冬《线性代数》第二次小测归档（hzd班）"
+description: "第二次小测文字题面、逐题解析与知识点总结。"
+date: "2026-12-14"
+author: "easoncyy（整理）"
+category-path: ["MATH", "LINEAR-ALGEBRA", "历年题"]
+categories: ["历年题", "小测", "秋冬"]
+execute: {"enabled": false}
+toc-depth: 3
+---
+
+资料来源：[原帖1](https://www.cc98.org/topic/6734386)。
+
+## 第一部分：题目 {#questions}
+
+### hzd 周三班
+
+#### 1. 矩阵组的线性相关性
+判断下列五个矩阵是否线性相关：
+$$
+\begin{pmatrix}1&3\\1&2\end{pmatrix},\quad
+\begin{pmatrix}2&5\\-3&3\end{pmatrix},\quad
+\begin{pmatrix}8&20\\a&-12\end{pmatrix},\quad
+\begin{pmatrix}2&7\\9&14\end{pmatrix},\quad
+\begin{pmatrix}2&5\\1&b\end{pmatrix}.
+$$
+
+#### 2. 极大线性无关组
+设向量组 $\beta_1,\ldots,\beta_r$ 与 $\alpha_1,\ldots,\alpha_s$ 等价，后者的秩为 $r$，且 $\beta_1,\ldots,\beta_r$ 是后者的部分组。证明 $\beta_1,\ldots,\beta_r$ 是 $\alpha_1,\ldots,\alpha_s$ 的一个极大线性无关组。
+
+第2题已按来源勘误补上“部分组”条件。
+
+## 第二部分：答案与解析 {#solutions}
+
+#### 1. 维数直接判定
+$2\times2$ 实矩阵空间的维数为4，任取5个矩阵必线性相关。因此无论 $a,b$ 取何值，答案均为线性相关。
+
+#### 2. 等价向量组的秩
+等价向量组张成相同子空间，故 $r(\beta_1,\ldots,\beta_r)=r$。$r$ 个向量的秩为 $r$，因此线性无关；等价性又保证它们能表示全部 $\alpha_i$。结合部分组条件，正是极大线性无关组的定义。
+
+## 第三部分：知识点总结 {#summary}
+
+| 主题 | 判断方法 |
+|---|---|
+| 矩阵线性相关 | 先数空间维数，避免无效消元 |
+| 向量组等价 | 张成空间相同、秩相同 |
+| 极大无关组 | 部分组、无关性、生成性三项条件 |
+
+### 原始材料
+
+[2026秋冬_hzd周三班_试题.pdf](originals/2026秋冬_hzd周三班_试题.pdf)

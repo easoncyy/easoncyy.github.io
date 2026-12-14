@@ -1,0 +1,94 @@
+---
+title: "2025 年春夏《线性代数》第二次小测参考归档"
+description: "第二次小测文字题面、逐题解析与知识点总结。"
+date: "2026-12-14"
+author: "easoncyy（整理）"
+category-path: ["MATH", "LINEAR-ALGEBRA", "历年题"]
+categories: ["历年题", "小测", "春夏"]
+execute: {"enabled": false}
+toc-depth: 3
+---
+
+资料来源：[原帖1](https://www.cc98.org/topic/6192652)。
+
+## 第一部分：题目 {#questions}
+
+### 汪国军班：多项式内积与基础解系
+
+#### 1. 基与度量矩阵
+在次数不超过3的实多项式空间 $\mathbb R[x]_4$ 中定义 $(f,g)=\int_{-1}^1f(x)g(x)\,dx$。设
+$$
+\alpha_1=1+x,\quad\alpha_2=2x,\quad\alpha_3=x^2+x^3,\quad\alpha_4=x^3.
+$$
+它们是否是一组基？若是，求这组基对应的度量矩阵。
+
+#### 2. 代数余子式与基础解系
+设 $n$ 元齐次线性方程组的系数矩阵为 $A$，$\det A=0$，且元素 $(k,l)$ 的代数余子式 $A_{kl}\ne0$。证明
+$$
+\eta=(A_{k1},A_{k2},\ldots,A_{kn})^T
+$$
+构成该齐次方程组的一个基础解系。
+
+### 汪国军班第9节
+
+#### 1. 矩阵空间中的 Schmidt 正交化
+已知下列矩阵为 $\mathbb R^{2\times2}$ 的一组基，用 Schmidt 方法将其变为标准正交基：
+$$
+\alpha_1=\begin{pmatrix}1&0\\0&1\end{pmatrix},\quad
+\alpha_2=\begin{pmatrix}0&2\\1&-1\end{pmatrix},\quad
+\alpha_3=\begin{pmatrix}0&3\\0&1\end{pmatrix},\quad
+\alpha_4=\begin{pmatrix}0&0\\0&1\end{pmatrix}.
+$$
+内积取 $(X,Y)=\operatorname{tr}(XY^T)$。
+
+#### 2. 幂向量组的线性无关性
+设 $1\le s\le n$，$a\ne0$，且对整数 $0<r<n$ 均有 $a^r\ne1$。令
+$$
+\alpha_i=(1,a^i,a^{2i},\ldots,a^{i(n-1)}),\quad i=1,\ldots,s.
+$$
+证明 $\alpha_1,\ldots,\alpha_s$ 线性无关。
+
+## 第二部分：答案与解析 {#solutions}
+
+### 多项式内积与基础解系
+
+#### 1. 基与度量矩阵
+四个多项式在 $1,x,x^2,x^3$ 下的坐标矩阵为上三角矩阵，对角元为 $1,2,1,1$，故行列式为2，是一组基。由 $g_{ij}=\int_{-1}^1\alpha_i\alpha_j\,dx$ 得
+
+$$
+G = \left[\begin{matrix}\frac{8}{3} & \frac{4}{3} & \frac{16}{15} & \frac{2}{5}\\\frac{4}{3} & \frac{8}{3} & \frac{4}{5} & \frac{4}{5}\\\frac{16}{15} & \frac{4}{5} & \frac{24}{35} & \frac{2}{7}\\\frac{2}{5} & \frac{4}{5} & \frac{2}{7} & \frac{2}{7}\end{matrix}\right]
+$$
+
+#### 2. 基础解系
+$A_{kl}\ne0$ 保证 $r(A)\ge n-1$，而 $\det A=0$ 保证 $r(A)<n$，故 $r(A)=n-1$，核空间维数为1。$\eta$ 是伴随矩阵 $\operatorname{adj}(A)$ 的第 $k$ 列，由 $A\operatorname{adj}(A)=0$ 得 $A\eta=0$，且 $\eta\ne0$，所以单个向量 $\eta$ 构成基础解系。
+
+### 第9节
+
+#### 1. 矩阵正交化
+按行展开矩阵为四维向量，Frobenius 内积就变为普通点积。按原顺序正交化并单位化，得到以下标准正交基（每个四维向量按行还原为 $2\times2$ 矩阵）：
+
+$$
+\left[\begin{matrix}\frac{\sqrt{2}}{2} & 0\\0 & \frac{\sqrt{2}}{2}\end{matrix}\right],\qquad \left[\begin{matrix}\frac{\sqrt{22}}{22} & \frac{2 \sqrt{22}}{11}\\\frac{\sqrt{22}}{11} & - \frac{\sqrt{22}}{22}\end{matrix}\right],\qquad \left[\begin{matrix}- \frac{1}{2} & \frac{1}{2}\\- \frac{1}{2} & \frac{1}{2}\end{matrix}\right],\qquad \left[\begin{matrix}- \frac{3 \sqrt{11}}{22} & - \frac{\sqrt{11}}{22}\\\frac{5 \sqrt{11}}{22} & \frac{3 \sqrt{11}}{22}\end{matrix}\right] .
+$$
+
+#### 2. 范德蒙德子式
+取每个向量的前 $s$ 个分量，组成行矩阵。其行列式为
+$$
+\prod_{1\le i<j\le s}(a^j-a^i).
+$$
+因为 $a^j-a^i=a^i(a^{j-i}-1)\ne0$，该行列式非零，故截短后的向量线性无关，原向量也线性无关。
+
+## 第三部分：知识点总结 {#summary}
+
+| 主题 | 核心关系 |
+|---|---|
+| 度量矩阵 | $G=((\alpha_i,\alpha_j))$ |
+| 伴随矩阵 | $A\operatorname{adj}(A)=\det(A)I$ |
+| 矩阵内积 | $\operatorname{tr}(XY^T)=\sum x_{ij}y_{ij}$ |
+| 幂向量 | 用非零范德蒙德子式判秩 |
+
+### 原始材料
+
+[2025春夏_试题.webp](originals/2025春夏_试题.webp)
+
+[2025春夏_第9节_试题.webp](originals/2025春夏_第9节_试题.webp)

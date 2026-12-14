@@ -1,0 +1,68 @@
+---
+title: "2026 年春夏《线性代数》第二次小测参考归档"
+description: "第二次小测文字题面、逐题解析与知识点总结。"
+date: "2026-12-14"
+author: "easoncyy（整理）"
+category-path: ["MATH", "LINEAR-ALGEBRA", "历年题"]
+categories: ["历年题", "小测", "春夏"]
+execute: {"enabled": false}
+toc-depth: 3
+---
+
+资料来源：[原帖1](https://www.cc98.org/topic/6519097)。
+
+## 第一部分：题目 {#questions}
+
+### 汪国军班周二、周三班
+
+#### 1. Gram 矩阵与极大线性无关组
+设 $A$ 为 $n$ 阶实矩阵。证明：$A$ 的前 $r$ 个列向量是其列向量组的一个极大线性无关组，当且仅当 $A^TA$ 的前 $r$ 个列向量是其列向量组的一个极大线性无关组。
+
+#### 2. 正交补的标准正交基
+设 $W=\operatorname{span}\{\alpha_1,\alpha_2,\alpha_3\}$，其中
+$$
+\alpha_1=(1,0,2,1)^T,\quad\alpha_2=(2,1,2,4)^T,\quad\alpha_3=(0,1,-2,2)^T.
+$$
+求 $W^\perp$ 的一组标准正交基。
+
+## 第二部分：答案与解析 {#solutions}
+
+#### 1. 相同的线性关系
+对任意 $x$，有
+$$
+A^TAx=0\iff x^TA^TAx=\|Ax\|^2=0\iff Ax=0.
+$$
+因此两矩阵各列之间的线性关系完全相同。特别地，前 $r$ 列的线性无关性相同；任意其余列是否可由前 $r$ 列线性表示也相同，两方向均成立。
+
+#### 2. 求核空间再正交化
+正交补为 $\ker(\alpha_1,\alpha_2,\alpha_3)^T$。注意 $\alpha_3=\alpha_2-2\alpha_1$，所以只需解前两个正交方程。
+
+解得核空间的一组基为
+$$
+\left[\begin{matrix}-2 & -1\\2 & -2\\1 & 0\\0 & 1\end{matrix}\right]
+$$
+（取矩阵的两个列向量）。
+
+将核空间基按 Schmidt 方法正交化并单位化，得到
+
+$$
+\left[\begin{matrix}- \frac{2}{3} & - \frac{13 \sqrt{2}}{30}\\\frac{2}{3} & - \frac{7 \sqrt{2}}{15}\\\frac{1}{3} & \frac{\sqrt{2}}{15}\\0 & \frac{3 \sqrt{2}}{10}\end{matrix}\right]
+$$
+取上式的两个列向量即可。
+
+这两个向量模长均为1，内积为0，且均与各 $\alpha_i$ 正交。
+
+## 第三部分：知识点总结 {#summary}
+
+| 主题 | 核心方法 |
+|---|---|
+| Gram 矩阵 | $\ker(A^TA)=\ker A$，不仅是秩相等 |
+| 极大无关组 | 线性无关且能表示其余向量 |
+| 正交补 | $W^\perp=\ker A^T$ |
+| 标准正交基 | 齐次方程求基后再正交化 |
+
+### 原始材料
+
+[2026春夏_周二周三班_试题.webp](originals/2026春夏_周二周三班_试题.webp)
+
+[2026春夏_第一题解法.webp](originals/2026春夏_第一题解法.webp)

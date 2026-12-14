@@ -1,0 +1,158 @@
+---
+title: "2024–2025 学年秋冬《线性代数》第二次小测归档"
+description: "第二次小测文字题面、逐题解析与知识点总结。"
+date: "2026-12-14"
+author: "easoncyy（整理）"
+category-path: ["MATH", "LINEAR-ALGEBRA", "历年题"]
+categories: ["历年题", "小测", "秋冬"]
+execute: {"enabled": false}
+toc-depth: 3
+---
+
+资料来源：[原帖1](https://www.cc98.org/topic/6088645)、[原帖2](https://www.cc98.org/topic/6091679)。
+
+## 第一部分：题目 {#questions}
+
+### 汪国军班周二第9节
+
+#### 1. 平移幂基
+设 $V$ 为次数不高于 $n-1$ 的多项式空间，证明 $1,x-a,(x-a)^2,\ldots,(x-a)^{n-1}$ 是 $V$ 的一组基。
+
+#### 2. 线性表示
+设 $\beta=(1,1,1,-1)$，$\alpha_1=(-1,2,-1,-1)$，$\alpha_2=(4,0,1,-1)$，$\alpha_3=(3,2,0,0)$。判断 $\beta$ 能否由 $\alpha_i$ 线性表示；若能，写出表达式。
+
+#### 3. 可逆变换与线性无关性
+设 $\alpha_1,\ldots,\alpha_s$ 是线性无关的 $n$ 维列向量，$A$ 为 $n$ 阶可逆矩阵，证明 $A\alpha_1,\ldots,A\alpha_s$ 线性无关。
+
+#### 4. 标准正交化
+将下列基变为一组标准正交基：
+$$
+e_1=(1,0,0,1),\quad e_2=(0,0,1,-1),\quad e_3=(2,1,0,3),\quad e_4=(-1,0,1,2).
+$$
+
+#### 5. 钝角向量组
+设 $\alpha_1,\ldots,\alpha_{n+1}$ 是 $n$ 维欧氏空间中两两夹角大于直角的向量。证明其中任意一个向量必为其余向量的负线性组合，即组合系数均严格小于0。
+
+### 汪国军班周一第9节
+
+本套题按原帖勘误去掉第2题的 $\beta_4$，并将第5题条件改为 $\alpha^T\alpha=1$。
+
+#### 1. 奇数阶正交矩阵
+若 $A$ 为 $n$ 阶正交矩阵，$\det A=1$，且 $n$ 为奇数，证明 $\det(I_n-A)=0$。
+
+#### 2. 向量组的线性表示
+设
+$$
+\begin{aligned}
+\alpha_1&=(2,1,1)^T,&\alpha_2&=(0,1,1)^T,&\alpha_3&=(1,0,1)^T,\\
+\beta_1&=(1,2,-1)^T,&\beta_2&=(2,2,-1)^T,&\beta_3&=(3,4,-5)^T.
+\end{aligned}
+$$
+问 $\alpha_1,\alpha_2,\alpha_3$ 能否由 $\beta_1,\beta_2,\beta_3$ 线性表示？说明理由；若能，写出表达式。
+
+#### 3. 非齐次方程组
+设 $A\in\mathbb P^{5\times3}$，$b\in\mathbb P^5$，$r(A)=2$，且 $Ax=b$ 有两个线性无关的解 $\beta_1,\beta_2$。
+
+1. 求 $Ax=0$ 的解空间维数。
+2. 能否由这些条件写出 $Ax=b$ 的通解？若能，写出并说明理由。
+
+#### 4. Schmidt 正交化与 QR 分解
+设 $\alpha_1=(1,1,1)^T$，$\alpha_2=(1,0,2)^T$，$\alpha_3=(1,1,0)^T$。
+
+1. 证明它们是 $\mathbb R^3$ 的一组基。
+2. 用 Schmidt 方法将其变为一组正交基。
+3. 将上述正交基单位化。
+4. 将 $A=(\alpha_1,\alpha_2,\alpha_3)$ 分解为正交矩阵 $T$ 与对角元为正数的上三角矩阵的乘积。
+
+#### 5. 秩一投影
+令 $A=I_n-\alpha\alpha^T$，其中 $\alpha$ 为非零实列向量。
+
+1. 证明 $A^2=A$ 当且仅当 $\alpha^T\alpha=1$。
+2. 证明若 $\alpha^T\alpha=1$，则 $A$ 不可逆。
+
+## 第二部分：答案与解析 {#solutions}
+
+### 周二第9节
+
+#### 1. 平移幂基
+若 $\sum_{k=0}^{n-1}c_k(x-a)^k=0$，令 $t=x-a$，便有恒等式 $\sum c_kt^k=0$，故所有 $c_k=0$。这 $n$ 个多项式线性无关，而 $\dim V=n$，所以构成一组基。
+
+#### 2. 线性表示
+若 $c_1\alpha_1+c_2\alpha_2+c_3\alpha_3=\beta$，第3、4个分量分别给出 $-c_1+c_2=1$、$-c_1-c_2=-1$，故 $c_1=0,c_2=1$。第2个分量给出 $c_3=1/2$，但第1个分量此时为 $4+3/2=11/2\ne1$，矛盾。因此不能线性表示。
+
+#### 3. 可逆变换
+由 $\sum c_iA\alpha_i=0$，左乘 $A^{-1}$ 得 $\sum c_i\alpha_i=0$，故 $c_i=0$。
+
+#### 4. 标准正交化
+按顺序作 $u_j=e_j-\sum_{i<j}(e_j,u_i)u_i/(u_i,u_i)$，再令 $q_j=u_j/\|u_j\|$。计算所得标准正交基见下式：
+
+$$
+Q = \left[\begin{matrix}\frac{\sqrt{2}}{2} & \frac{\sqrt{6}}{6} & - \frac{\sqrt{3}}{6} & - \frac{1}{2}\\0 & 0 & \frac{\sqrt{3}}{2} & - \frac{1}{2}\\0 & \frac{\sqrt{6}}{3} & \frac{\sqrt{3}}{6} & \frac{1}{2}\\\frac{\sqrt{2}}{2} & - \frac{\sqrt{6}}{6} & \frac{\sqrt{3}}{6} & \frac{1}{2}\end{matrix}\right]
+$$
+
+$Q$ 的四个列向量即所求基。
+
+各列两两内积为0，模长为1；每个 $e_j$ 位于前 $j$ 个新向量张成的空间内。
+
+#### 5. 钝角向量组
+$n+1$ 个向量线性相关，取非平凡关系 $\sum c_i\alpha_i=0$。系数不能同时有正有负：否则把正项、负项移到两边，记共同向量为 $v$，则
+$$
+\|v\|^2=\left(\sum_{c_i>0}c_i\alpha_i,\sum_{c_j<0}(-c_j)\alpha_j\right)<0,
+$$
+矛盾。调整整体符号后可设所有系数非负。若某个 $c_j=0$，与 $\alpha_j$ 取内积，得到 $\sum_{i\ne j}c_i(\alpha_i,\alpha_j)<0$，仍矛盾。因此所有 $c_i>0$，对任意 $j$ 都有 $\alpha_j=-\sum_{i\ne j}(c_i/c_j)\alpha_i$。
+
+### 周一第9节
+
+#### 1. 正交矩阵
+利用 $A^{-1}=A^T$，
+$$
+\det(I-A)=\det A\det(A^T-I)=\det(A-I)=(-1)^n\det(I-A).
+$$
+$n$ 为奇数，故该行列式为0。
+
+#### 2. 线性表示
+记 $B=(\beta_1,\beta_2,\beta_3)$。其行列式非零，解 $BC=(\alpha_1,\alpha_2,\alpha_3)$ 得
+
+$$
+C = \left[\begin{matrix}- \frac{1}{2} & \frac{3}{2} & - \frac{2}{3}\\2 & 0 & \frac{4}{3}\\- \frac{1}{2} & - \frac{1}{2} & - \frac{1}{3}\end{matrix}\right]
+$$
+
+$C$ 的第 $j$ 列即 $\alpha_j$ 关于 $\beta_1,\beta_2,\beta_3$ 的系数。
+
+#### 3. 非齐次方程组
+齐次解空间维数为 $3-r(A)=1$。$\beta_2-\beta_1$ 为非零齐次解，所以通解为
+$$
+\boxed{x=\beta_1+t(\beta_2-\beta_1),\quad t\in\mathbb P}.
+$$
+
+#### 4. QR 分解
+矩阵 $A$ 的行列式非零，故三列是一组基。Schmidt 正交化可取 $u_1=\alpha_1$、$u_2=\alpha_2-\alpha_1$，以及 $u_3=\alpha_3-\frac23u_1+\frac12u_2$。单位化得到
+
+$$
+A=TR,\qquad T=\left[\begin{matrix}\frac{\sqrt{3}}{3} & 0 & \frac{\sqrt{6}}{3}\\\frac{\sqrt{3}}{3} & - \frac{\sqrt{2}}{2} & - \frac{\sqrt{6}}{6}\\\frac{\sqrt{3}}{3} & \frac{\sqrt{2}}{2} & - \frac{\sqrt{6}}{6}\end{matrix}\right],\qquad R=\left[\begin{matrix}\sqrt{3} & \sqrt{3} & \frac{2 \sqrt{3}}{3}\\0 & \sqrt{2} & - \frac{\sqrt{2}}{2}\\0 & 0 & \frac{\sqrt{6}}{6}\end{matrix}\right].
+$$
+
+其中 $T$ 的列构成标准正交基，右侧上三角矩阵的对角元均为正。
+
+#### 5. 秩一投影
+记 $s=\alpha^T\alpha$，则
+$$
+A^2-A=(s-1)\alpha\alpha^T.
+$$
+$\alpha\ne0$，故 $\alpha\alpha^T\ne0$，从而幂等条件等价于 $s=1$。此时 $A\alpha=(1-s)\alpha=0$，存在非零核向量，因此不可逆。
+
+## 第三部分：知识点总结 {#summary}
+
+| 主题 | 方法 |
+|---|---|
+| 基与线性表示 | 多项式恒等式、系数方程、维数 |
+| 正交化 | 逐项减去投影，再单位化 |
+| 非齐次解集 | 特解加齐次通解 |
+| 正交矩阵 | $A^{-1}=A^T$ 与行列式 |
+| 秩一矩阵 | $(\alpha\alpha^T)^2=(\alpha^T\alpha)\alpha\alpha^T$ |
+
+### 原始材料
+
+[2024-2025秋冬_周二第9节_试题.pdf](originals/2024-2025秋冬_周二第9节_试题.pdf)
+
+[2024-2025秋冬_周一第9节_已修正印刷错误.webp](originals/2024-2025秋冬_周一第9节_已修正印刷错误.webp)

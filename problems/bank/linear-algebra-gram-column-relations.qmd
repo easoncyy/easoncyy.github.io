@@ -1,0 +1,32 @@
+---
+title: "Gram 矩阵保留列向量的线性关系"
+category-path: ["MATH", "LINEAR-ALGEBRA", "向量组"]
+tags: ["Gram矩阵", "核空间", "极大线性无关组"]
+source: "2026 年春夏线性代数第二次小测，汪国军班周二、周三班第1题"
+draft: false
+---
+
+设 $A$ 为 $n$ 阶实矩阵。证明：$A$ 的前 $r$ 列是其列向量组的一个极大线性无关组，当且仅当 $A^TA$ 的前 $r$ 列是其列向量组的一个极大线性无关组。
+
+<!-- answer -->
+
+记 $A=(\alpha_1,\ldots,\alpha_n)$，$A^TA=(\beta_1,\ldots,\beta_n)$。
+
+先证明两矩阵有相同的核空间。若 $Ax=0$，显然 $A^TAx=0$；反之，若 $A^TAx=0$，则
+$$
+0=x^TA^TAx=\|Ax\|^2,
+$$
+从而 $Ax=0$。所以对任意系数 $c_1,\ldots,c_n$，
+$$
+\sum_{i=1}^n c_i\alpha_i=0
+\quad\Longleftrightarrow\quad
+\sum_{i=1}^n c_i\beta_i=0.
+$$
+因此两组列向量的线性关系完全相同。
+
+1. 令 $c_{r+1}=\cdots=c_n=0$，可知前 $r$ 个 $\alpha_i$ 线性无关，当且仅当前 $r$ 个 $\beta_i$ 线性无关。
+2. 对每个 $j>r$，关系 $\alpha_j=\sum_{i=1}^r d_i\alpha_i$ 等价于 $\beta_j=\sum_{i=1}^r d_i\beta_i$，且可以使用同一组系数。
+
+于是前 $r$ 列的无关性和对其余各列的生成性同时保留，命题得证。
+
+关键是证明 $\ker(A^TA)=\ker A$；单独使用 $r(A^TA)=r(A)$，不足以直接确定指定的前 $r$ 列是否是极大线性无关组。

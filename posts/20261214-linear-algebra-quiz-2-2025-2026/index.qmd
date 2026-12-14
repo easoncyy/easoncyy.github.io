@@ -1,0 +1,127 @@
+---
+title: "2025–2026 学年秋冬《线性代数》第二次小测归档"
+description: "第二次小测文字题面、逐题解析与知识点总结。"
+date: "2026-12-14"
+author: "easoncyy（整理）"
+category-path: ["MATH", "LINEAR-ALGEBRA", "历年题"]
+categories: ["历年题", "小测", "秋冬"]
+execute: {"enabled": false}
+toc-depth: 3
+---
+
+资料来源：[原帖1](https://www.cc98.org/topic/6367446)、[原帖2](https://www.cc98.org/topic/6369237)。
+
+## 第一部分：题目 {#questions}
+
+### 汪国军班周一第10节
+
+#### 1. 交换子张成的空间
+设
+$$
+S=\operatorname{span}\{XY-YX:X,Y\in\mathbb R^{n\times n}\},\qquad
+H=\{A\in\mathbb R^{n\times n}:\operatorname{tr}A=0\}.
+$$
+分别求 $\dim S$ 与 $\dim H$。提示：试证 $H\subseteq S$。
+
+#### 2. 正规矩阵的可交换性
+设 $A,B$ 为 $n$ 阶实矩阵，$AA^T=A^TA$，且 $AB=BA$。证明 $AB^T=B^TA$。
+
+### 汪国军班12月11日 A 卷
+
+#### 1. 微分方程与正交性
+在 $C[-1,1]$ 中定义内积 $(f,g)=\int_{-1}^1f(x)g(x)\,dx$。设多项式 $f_n$ 满足
+$$
+(1-x^2)f_n''(x)-2xf_n'(x)+n(n+1)f_n(x)=0,\quad n\ge0.
+$$
+证明多项式序列 $\{f_n\}_{n\ge0}$ 在该内积下两两正交。
+
+#### 2. 等长向量与正交变换
+设 $\alpha,\beta\in\mathbb R^n$，$\|\alpha\|=\|\beta\|\ne0$。证明存在正交矩阵 $A$ 使 $\beta=A\alpha$。
+
+### B 卷第2题补充
+
+设 $\alpha_1,\ldots,\alpha_k$ 是 $n$ 维欧氏空间中两两正交的单位向量，$a_i=(\alpha,\alpha_i)$。证明
+$$
+\sum_{i=1}^k a_i^2\le\|\alpha\|^2.
+$$
+本题由原帖回复中的解答截图整理。
+
+## 第二部分：答案与解析 {#solutions}
+
+### 周一第10节
+
+#### 1. 交换子空间
+由 $\operatorname{tr}(XY)=\operatorname{tr}(YX)$，$S\subseteq H$。$H$ 有一组基
+$$
+\{E_{ij}:i\ne j\}\cup\{E_{11}-E_{kk}:2\le k\le n\},
+$$
+其中 $E_{ij}$ 为矩阵单位。这组向量线性无关且张成所有零迹矩阵，共 $n(n-1)+(n-1)=n^2-1$ 个。又
+$$
+E_{ij}=E_{ii}E_{ij}-E_{ij}E_{ii}\ (i\ne j),\qquad
+E_{11}-E_{kk}=E_{1k}E_{k1}-E_{k1}E_{1k},
+$$
+故这些基向量都在 $S$ 中，于是 $H=S$，$\boxed{\dim H=\dim S=n^2-1}$。
+
+#### 2. Frobenius 范数证明
+先证明 $A^TB=BA^T$，转置后即得结论。对任意实矩阵 $X$，利用迹的循环性和 $A^TA=AA^T$，展开可得
+$$
+\|AX-XA\|_F^2=\|A^TX-XA^T\|_F^2.
+$$
+具体地，两式的纯平方项之差为
+$$
+\operatorname{tr}\bigl(X^T(A^TA-AA^T)X\bigr)
++\operatorname{tr}\bigl(X^TX(AA^T-A^TA)\bigr)=0,
+$$
+交叉项也相等，因为
+$$
+\operatorname{tr}(X^TA^TXA)=\operatorname{tr}((X^TA^TXA)^T)
+=\operatorname{tr}(X^TAXA^T).
+$$
+取 $X=B$，左侧为0，故右侧为0，得到 $A^TB=BA^T$。
+
+### A 卷
+
+#### 1. 自伴形式与分部积分
+方程写为 $[(1-x^2)f_n']'+n(n+1)f_n=0$。对 $m\ne n$，分别乘 $f_m,f_n$ 后相减并积分，得
+$$
+\bigl(n(n+1)-m(m+1)\bigr)\int_{-1}^1f_nf_m\,dx
+=-\left[(1-x^2)(f_n'f_m-f_m'f_n)\right]_{-1}^1=0.
+$$
+边界项为0是因为它含 $1-x^2$，各函数及导数为多项式。特征参数不同，故积分为0。
+
+#### 2. Householder 构造
+若 $\alpha=\beta$，取 $A=I$。否则令 $u=(\alpha-\beta)/\|\alpha-\beta\|$，取 $A=I-2uu^T$。由 $u^Tu=1$ 得 $A^TA=I$。又
+$$
+\|\alpha-\beta\|^2=2(\|\alpha\|^2-\alpha^T\beta),
+$$
+所以 $2u(u^T\alpha)=\alpha-\beta$，即 $A\alpha=\beta$。
+
+### B 卷补充：Bessel 不等式
+令 $p=\sum a_i\alpha_i$，则 $(\alpha-p,\alpha_j)=0$。因此
+$$
+\|\alpha\|^2=\|p\|^2+\|\alpha-p\|^2
+=\sum a_i^2+\|\alpha-p\|^2\ge\sum a_i^2.
+$$
+等号当且仅当 $\alpha\in\operatorname{span}\{\alpha_1,\ldots,\alpha_k\}$。
+
+## 第三部分：知识点总结 {#summary}
+
+| 主题 | 方法 |
+|---|---|
+| 矩阵空间 | 矩阵单位、迹与维数 |
+| 可交换性 | 将目标差的 Frobenius 范数平方化为0 |
+| 函数正交 | 自伴微分方程、分部积分消去边界项 |
+| 正交变换 | Householder 反射 |
+| Bessel 不等式 | 正交投影与勾股分解 |
+
+### 原始材料
+
+[2025秋冬_周一班第10节_题目.txt](originals/2025秋冬_周一班第10节_题目.txt)
+
+[2025秋冬_周一班第10节_参考答案1.webp](originals/2025秋冬_周一班第10节_参考答案1.webp)
+
+[2025秋冬_周一班第10节_参考答案2.webp](originals/2025秋冬_周一班第10节_参考答案2.webp)
+
+[2025秋冬_12月11日_试题.webp](originals/2025秋冬_12月11日_试题.webp)
+
+[2025秋冬_B卷第二题_回复补充.webp](originals/2025秋冬_B卷第二题_回复补充.webp)
