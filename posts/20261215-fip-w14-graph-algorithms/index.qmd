@@ -1,0 +1,436 @@
+---
+title: "FIP W14 · 图算法"
+date: "2026-12-15"
+category-path: ["AI", "FIP", "学习笔记"]
+categories: ["学习笔记", "图算法"]
+description: "邻接表与邻接矩阵、DFS/BFS、连通分量、Prim最小生成树与Dijkstra最短路径。"
+execute: {"enabled": false}
+toc-depth: 3
+---
+
+## 理论课内容
+
+上节课的图使用网格存储，本节课将进一步学习**邻接表**、**邻接矩阵**及其对应的BFS, DFS, Prim, Dijkstra算法。
+### 抽象的图
+1735年，欧拉提出并解决哥尼斯堡七桥问题，图论由此诞生。
+图论诞生最重要的特质就是，人们开始把实际的图抽象为由**顶点(Vertex)** 和 **边(Edge)** 构成的抽象图进行研究。
+![抽象的图](images/抽象的图.png)
+
+
+### 图的术语
+
+| 术语      | 含义                                       |
+| ------- | ---------------------------------------- |
+| 无向图     | 边无方向，`A—B` 表示双方相连                        |
+| 有向图     | 边有方向，`A→B`  `B→A`是单向关系                   |
+| 加权图     | 每条边带一个定义的权重的图                            |
+| 度       | 与顶点关联的边数                                 |
+| 入度 / 出度 | 有向图中指向该点 / 从该点出发的边数                      |
+| 路径与长度   | 沿边连接的顶点序列；无权长度按边数，加权长度按权重和               |
+| 环       | 回到起点的闭合路径                                |
+| 连通      | 无向图中任意两点之间存在路径                           |
+| 连通分量    | 不能再扩大的连通子图，孤立顶点也自成一片                     |
+| DAG     | (Directed Acyclic Graph)有向无环图，可表示先修、任务依赖 |
+| 生成树     | 包含原图全部顶点的树，连通且无环                         |
+
+- 有 $n$ 个顶点的树恰有 $n-1$ 条边
+- 由于每个方向的边都被储存，无向图各点度数之和为 $2|E|$；有向图入度之和、出度之和都为 $|E|$
+
+### 图的存储
+
+#### 邻接表
+所谓邻接表，就是每个顶点储存自己的邻居来表达图的一种数据结构。
+外层字典的`key`代表顶点，内层`value`保存邻居。字典内的`value`，无权图可用列表或集合，加权图可以用“邻居→权重”的字典来表达边的权重。
+
+```python
+friends = {
+    'A': {'B', 'C'},
+    'B': {'A', 'C'},
+    'C': {'A', 'B'},
+    'D': set(),
+}
+
+roads = {
+    'A': {'B': 2, 'C': 3},
+    'B': {'A': 2, 'C': 1},
+    'C': {'A': 3, 'B': 1},
+}
+```
+
+- 无向图和有向图完全可以存储在同一个数据结构里，只要两个顶点间，一方没有储存和另一方的关系，就相当于是一种有向图。
+```python
+friends = {
+    'A': {'B', 'C'},
+    'B': {'A', 'C'},
+    'C': {'A', 'B'},
+    'D': set(),
+}
+neighbors = friends[u]  # 列出邻居 O(deg)
+has = v in friends[u]   # 判断邻接 O(1)
+friends['A'].add('F')   # 单向加边
+```
+
+#### 邻接矩阵
+
+我们可以用矩阵来表达顶点间的关系。$n$ 个顶点用 $n\times n$ 矩阵存储，`mat[i][j]` 表示边。
+- 无权图可用1表示有边、0表示无边
+- 加权图可用无穷大表示无边，保留权重为0的边。
+
+```python
+inf = float('inf')
+mat = [
+    [0,   2,   3],
+    [2,   0,   1],
+    [3,   1,   0],
+]
+```
+
+无向图的邻接矩阵对称。对于无自环的无权图，0–1 邻接矩阵每行（或每列）的和是对应顶点的度；加权矩阵的行和通常是权重和。
+
+#### 对比与选型
+
+| 对比          | 邻接表                                | 邻接矩阵                  |
+| ----------- | ---------------------------------- | --------------------- |
+| 空间          | $O(\lvert V\rvert+\lvert E\rvert)$ | $O(\lvert V\rvert^2)$ |
+| `neighbors` | $O(\deg(u))$                       | $O(\lvert V\rvert)$   |
+| `has_edge`  | $O(1)$                             | $O(1)$                |
+| 适合          | 稀疏图（边远少于$V^2$）                     | 稠密图、固定编号              |
+但是由于GPU对访存敏感，邻接矩阵往往更加并行友好。
+
+### DFS与BFS
+#### DFS
+
+```python
+def dfs(graph, start):
+    visited = set()
+    def _dfs(u):
+        visited.add(u)
+        print(u, end=' ')
+        for v in graph[u]:
+            if v not in visited:
+                _dfs(v)
+    _dfs(start)
+    return visited
+```
+
+从上周的网格DFS迁移到图，只需把“四个方向”换成 `graph[u]` 中的邻居。进入顶点后先标记、打印，然后递归尚未访问的邻居。
+
+`print` 输出访问顺序，函数最后返回的是 **已访问顶点集合**。`_dfs` 是内部递归函数，共享外层的 `visited`；每次调用 外层的`dfs` 都会新建集合。
+
+#### 显式栈DFS
+
+```python
+def dfs_graph_iter(graph, start):
+    visited = set()
+    stack = [start]
+    while stack:
+        u = stack.pop()
+        if u in visited:
+            continue
+        visited.add(u)
+        for v in graph[u]:
+            if v not in visited:
+                stack.append(v)
+    return visited
+```
+
+阅读材料用显式栈替代递归调用栈。弹出后标记，把尚未访问的邻居压入栈，最后返回已访问集合。栈中可能有同一顶点的多份记录，弹出时通过 `if u in visited` 跳过。
+
+后压入的邻居先处理，具体顺序取决于邻接表的遍历顺序。
+
+#### BFS与最少跳数
+
+```python
+from collections import deque
+
+def bfs(graph, start):
+    visited = {start}
+    queue = deque([(start, 0)])     # (顶点, 手数)
+    order = []
+    while queue:
+        u, d = queue.popleft()
+        order.append((u, d))
+        for v in graph[u]:
+            if v not in visited:
+                visited.add(v)
+                queue.append((v, d + 1))
+    return order
+```
+
+队列中保存 `(顶点,手数)`，起点为第0手。每次从队头取出 `(u,d)`，记入 `order`；未访问邻居以 `(v,d+1)` 入队，并立即标记。
+
+返回的 `order` 是 **按出队顺序排列的 `(顶点,手数)` 列表**。手数等于从起点到该点经过的最少边数。
+
+从一个起点开始搜索只覆盖它能到达的点。邻接表下，DFS、BFS完整遍历的时间为 $O(|V|+|E|)$；邻接矩阵需要逐行扫描，为 $O(|V|^2)$。
+
+#### 连通与连通分量
+
+```python
+def count_components(graph):
+    visited = set()
+    count = 0
+    for u in graph:
+        if u in visited:
+            continue
+        count += 1
+        visited.add(u)
+        stack = [u]
+        while stack:
+            x = stack.pop()
+            for v in graph[x]:
+                if v not in visited:
+                    visited.add(v)
+                    stack.append(v)
+    return count
+```
+
+无向图中，每次从尚未访问的点启动搜索，区域数按启动次数累加，内部可用DFS或BFS实现。
+
+### Prim算法与最小生成树
+
+很多问题里，我们需要这样一种最小生成树（MST）在连通加权无向图中，选择 $|V|-1$ 条边连通全部顶点，使 **所选边的总权重最小**。在连通无权图中，任意生成树都恰有 $|V|-1$ 条边。
+
+![W14-prim](images/W14-prim.png)
+
+#### 每次选择跨越边界的最小边
+
+把顶点分成“已加入树”和“尚未加入树”两组。每次从跨越两组的边中选权重最小的一条，加入它及其树外端点，再更新候选边。
+
+```python
+import heapq
+
+def prim(graph, start):
+    visited = {start}
+    mst, total = [], 0
+    heap = [(w, start, v) for v, w in graph[start].items()]
+    heapq.heapify(heap)
+    while heap and len(visited) < len(graph):
+        w, u, v = heapq.heappop(heap)
+        if v in visited:
+            continue
+        visited.add(v)
+        mst.append((u, v, w))
+        total += w
+        for nv, nw in graph[v].items():
+            if nv not in visited:
+                heapq.heappush(heap, (nw, v, nv))
+    return mst, total
+```
+
+堆项 `(w, u, v)` 保存两端与边权。入堆时`v`在树外，但等待期间它可能经别的边入树，因此弹出时检查 `v in visited`，跳过已失效的候选。这就是懒删除。
+
+#### 为什么贪心选择成立
+
+切割性质：把图分成两组，跨越分界的最小权边可以属于某棵MST。若已有MST不含这条边，加入后形成环，环上还有另一条跨界边；替换掉它，树仍连通，总权重不增加。
+
+Prim只比较跨界边权，可以处理负权边。
+
+### Dijkstra：非负权单源最短路
+
+对于一个有非负权的图，我们如何找到一条路径权重和最小的路？
+例如 `S→A→T` 只有2条边、权重9；`S→A→B→C→T` 有4条边、权重8。BFS可以得到边数最少的路，带权后要按累计代价选择下一点。
+
+![W14-dijkstra](images/W14-dijkstra.png)
+
+#### 距离、松弛与定案
+
+| 状态          | 含义                       |
+| ----------- | ------------------------ |
+| `dist[u]`   | 当前找到的源点到u的最小代价，是可改进的上界   |
+| `parent[v]` | 当前最优路线到v之前的顶点            |
+| `heap`      | `(累计距离,顶点)`，优先扩展当前距离最小的点 |
+| `done`      | 已定案的顶点，其最短距离不再改变         |
+
+松弛：若经u到v更短，即 $dist[u]+w(u,v)<dist[v]$，更新v的距离和前驱，并把新的距离记录入堆。
+
+```python
+def dijkstra(graph, start):
+    dist = {u: float('inf') for u in graph}
+    dist[start] = 0
+    parent = {start: None}
+    heap = [(0, start)]
+    done = set()
+    while heap:
+        d, u = heapq.heappop(heap)
+        if u in done:
+            continue
+        done.add(u)
+        for v, w in graph[u].items():
+            nd = d + w
+            if nd < dist[v]:
+                dist[v] = nd
+                parent[v] = u
+                heapq.heappush(heap, (nd, v))
+    return dist, parent
+```
+
+#### 出队即定案
+
+第一次发现一个点，只代表找到一条路线，后来还可能找到更短路线。每次取未定案点中距离最小者u，非负边权保证经其他更远顶点绕行不会把u的距离变小，因此此时才可定案。
+
+`dist` 改变不会自动修改堆。每次松弛都放入新条目，旧条目留在堆中；较短条目先弹出使顶点定案，旧条目随后由 `done` 跳过。另一种写法用 `if d > dist[u]: continue` 识别过时距离。
+
+例如B先以距离4入堆，后改为3，堆中同时有 `(4,'B')`、`(3,'B')`。后者先弹出，前者已过时。`done` 不能像BFS的访问标记那样在首次入堆时设置。
+
+#### 手推距离表
+
+边为 `SA:1, SB:4, AB:2, AC:6, AT:8, BC:3, CT:2`，均为无向边：
+
+| 定案后完成松弛 | S | A | B | C | T |
+|---|---|---|---|---|---|
+| 初始 | 0 | $\infty$ | $\infty$ | $\infty$ | $\infty$ |
+| S，0 | 0 | 1 | 4 | $\infty$ | $\infty$ |
+| A，1 | 0 | 1 | 3 | 7 | 9 |
+| B，3 | 0 | 1 | 3 | 6 | 9 |
+| C，6 | 0 | 1 | 3 | 6 | 8 |
+| T，8 | 0 | 1 | 3 | 6 | 8 |
+
+前驱链为 `T←C←B←A←S`，反转得到 `S→A→B→C→T`，总权重8。
+
+```python
+def restore_path(parent, end):
+    if end not in parent:
+        return None
+    path = []
+    while end is not None:
+        path.append(end)
+        end = parent[end]
+    return path[::-1]
+```
+
+不可达点距离保留无穷大，没有前驱；起点到自身路线仅包含起点。只求指定终点时，可在终点首次合法出队时结束。
+
+### Prim与Dijkstra对照
+
+| 对比 | Prim | Dijkstra |
+|---|---|---|
+| 问题 | 最小生成树 | 单源最短路径 |
+| 图 | 加权无向图 | 非负权有向或无向图 |
+| 堆键 | 单条跨界边权 | 从源点出发的累计距离 |
+| 更新 | 加入新点的候选边 | 找到更短路线时松弛 |
+| 输出 | 所选边与总权重 | 各点距离与前驱 |
+| 权重要求 | 允许负权 | 非负权 |
+
+两者都用优先队列、逐步扩展和懒删除，但优化目标不同。最短路径树不一定是MST，MST中的源点到各点路线也不一定最短。
+
+## 阅读材料补充
+
+[14 图算法.pdf](originals/14 图算法.pdf)
+
+### 堆实现与复杂度
+
+| 算法 / 实现 | 时间 | 辅助状态 |
+|---|---|---|
+| 邻接表DFS、BFS | $O(\lvert V\rvert+\lvert E\rvert)$ | 标记、队列或栈 |
+| 本文懒删除Prim、Dijkstra | $O(\lvert V\rvert+\lvert E\rvert\log(\lvert E\rvert+1))$ | 堆最坏 $O(\lvert E\rvert)$，点状态 $O(\lvert V\rvert)$ |
+| 可改键二叉堆Dijkstra | $O((\lvert V\rvert+\lvert E\rvert)\log \lvert V\rvert)$ | 每点至多一条堆记录 |
+| 线性扫描最小距离 | $O(\lvert V\rvert^2)$ | 距离数组 |
+
+简单连通图中，懒删除堆实现常简写为 $O(|E|\log |V|)$。稀疏图适合邻接表加堆；稠密图可考虑矩阵与扫描版。
+
+lazy版每次距离减小直接再入堆；eager版维护顶点在堆中的位置，用 `decrease-key` 改优先级。`heapq` 本周使用前一种方式。
+
+### 最短路结果的核对
+
+所有可达边应满足 $dist[v]\le dist[u]+w(u,v)$，表示已不存在能继续改进的边。仅检查这个不等式还不够：把全部距离错设为0也可能通过。
+
+完整核对还包括源点距离0、前驱链到达源点、链上的边真实存在、沿前驱边累计得到对应距离。前驱链证明该距离能达到，边不等式证明没有更短路线。
+
+## 研讨课内容
+
+[14 图算法-研讨课.pdf](originals/14 图算法-研讨课.pdf)
+
+### 课程先修表
+
+顶点为课程，箭头从先修课指向后续课：
+
+```python
+courses = {
+    'P': {'D', 'DB'},
+    'D': {'A', 'OS'},
+    'A': {'N'},
+    'DB': set(),
+    'OS': {'N'},
+    'N': set(),
+}
+```
+
+P、D出度均为2，并列最大；N入度2，先修要求最多。依赖图应为DAG；若出现环，就形成互相等待的先修要求。没有后续课程用 `set()`，不是空字典 `{}`。
+
+### 好友网：遍历与二度人脉
+
+```python
+friends = {
+    'A': {'B', 'C', 'E'},
+    'B': {'A', 'D', 'F'},
+    'C': {'A', 'D', 'G'},
+    'D': {'B', 'C', 'H'},
+    'E': {'A', 'F'},
+    'F': {'B', 'E', 'H'},
+    'G': {'C', 'H'},
+    'H': {'D', 'F', 'G'},
+}
+```
+
+8个顶点，度数和22，因此11条无向边。邻居按字母序，DFS从A访问 `A B D C G H F E`。
+
+| BFS距离 | 顶点 |
+|---|---|
+| 0 | A |
+| 1 | B、C、E |
+| 2 | D、F、G |
+| 3 | H |
+
+消息3手传遍全网。朋友的朋友，再去掉本人和直接好友：
+
+```python
+def second_degree(graph, u):
+    candidates = set()
+    for friend in graph[u]:
+        candidates.update(graph[friend])
+    return candidates - {u} - set(graph[u])
+```
+
+`second_degree(friends,'A')` 为 `{'D','F','G'}`。研讨课连通分量例为 `{A,B,C,D}`、`{E,F,G,H}`、`{I,J}`、`{K}`，共4个；孤立点K单独计数。
+
+### 六栋楼的Prim模拟
+
+边：`AB:4, AC:2, AD:6, BC:3, BE:5, CD:1, CF:8, DE:4, DF:7, EF:6`。
+
+| 已入树 | 选边 | 累计 |
+|---|---|---|
+| A | AC，2 | 2 |
+| A、C | CD，1 | 3 |
+| A、C、D | CB，3 | 6 |
+| A、C、D、B | DE，4 | 10 |
+| A、C、D、B、E | EF，6 | 16 |
+
+选中5条边，总权重16。本周字符串堆项按元组比较，途中弹出并跳过 `AB:4`、`BE:5`、`AD:6`；选完全部顶点后不再清空堆。
+
+### 交通网的Dijkstra模拟
+
+边：`SA:2, SB:6, AB:3, AC:4, AD:9, BC:1, BE:7, CD:2, CE:5, DT:3, ET:2`，按无向存储。
+
+| 定案并松弛 | S | A | B | C | D | E | T |
+|---|---|---|---|---|---|---|---|
+| 初始 | 0 | $\infty$ | $\infty$ | $\infty$ | $\infty$ | $\infty$ | $\infty$ |
+| S，0 | 0 | 2 | 6 | $\infty$ | $\infty$ | $\infty$ | $\infty$ |
+| A，2 | 0 | 2 | 5 | 6 | 11 | $\infty$ | $\infty$ |
+| B，5 | 0 | 2 | 5 | 6 | 11 | 12 | $\infty$ |
+| C，6 | 0 | 2 | 5 | 6 | 8 | 11 | $\infty$ |
+| D，8 | 0 | 2 | 5 | 6 | 8 | 11 | 11 |
+| E，11 | 0 | 2 | 5 | 6 | 8 | 11 | 11 |
+| T，11 | 0 | 2 | 5 | 6 | 8 | 11 | 11 |
+
+最短路线之一是 `S→A→C→D→T`，权重11；`S→A→B→C→D→T` 也为11。代码只在严格变短时更新前驱，因此同长路线不会覆盖先记录的路线。
+
+### 算法选择
+
+| 需求 | 方法 |
+|---|---|
+| 可达、遍历、无向连通分量 | DFS或BFS |
+| 无权最少跳数 | BFS |
+| 非负带权最小累计代价 | Dijkstra |
+| 连通所有点且总边权最小 | Prim |
+
+先确定顶点、边、方向和权重，再确定要求的量。手推时，Prim记录每轮跨界候选边，Dijkstra记录每轮距离和前驱变化。
