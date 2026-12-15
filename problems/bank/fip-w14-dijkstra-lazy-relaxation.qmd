@@ -1,0 +1,60 @@
+---
+title: "Dijkstra：首次入堆为何不能定案"
+category-path: ["AI", "FIP", "图算法"]
+tags: ["Dijkstra", "松弛", "懒删除"]
+source: "根据 FIP W14 图算法自编"
+draft: false
+---
+
+给定非负权有向图，邻接表为：
+```python
+graph = {
+    'S': {'A': 8, 'B': 2},
+    'A': {'T': 1},
+    'B': {'A': 1, 'T': 10},
+    'T': {},
+}
+```
+1. 从 `S` 出发执行 Dijkstra，写出各顶点定案顺序、最终距离及到 `T` 的最短路径。
+2. 有人把顶点在第一次入堆时就标记为已访问，并拒绝后续更新。这样会得到什么错误结果？
+3. 使用 `heapq` 编写允许重复入堆、跳过过时条目的最短路函数。
+
+<!-- answer -->
+
+初始只有 `S` 的距离为0。逐轮松弛如下：
+
+| 弹出的有效条目 | A | B | T |
+|---|---|---|---|
+| `(0, 'S')` | 8 | 2 | $\infty$ |
+| `(2, 'B')` | 3 | 2 | 12 |
+| `(3, 'A')` | 3 | 2 | 4 |
+| `(4, 'T')` | 3 | 2 | 4 |
+
+定案顺序为 `S、B、A、T`；最终距离为 `S:0、B:2、A:3、T:4`。最短路径为 `S→B→A→T`，总权重 $2+1+1=4$。
+
+首次入堆时，`A` 的暂定距离是8，但 `B` 随后能将其改进为3。如果第一次入堆就禁止更新，`A` 会被错误地固定为8；`T` 又会在处理 `B` 时被固定为12，后续的改进也被拒绝，最终错误返回12。
+
+```python
+import heapq
+
+def shortest_paths(graph, start):
+    dist = {u: float('inf') for u in graph}
+    dist[start] = 0
+    parent = {start: None}
+    heap = [(0, start)]
+    while heap:
+        d, u = heapq.heappop(heap)
+        if d != dist[u]:
+            continue
+        for v, w in graph[u].items():
+            nd = d + w
+            if nd < dist[v]:
+                dist[v] = nd
+                parent[v] = u
+                heapq.heappush(heap, (nd, v))
+    return dist, parent
+```
+
+更新距离时直接加入新记录，堆里旧的 `(8, 'A')` 和 `(12, 'T')` 不必立即删除；它们弹出时与最新 `dist` 不符，会被跳过。非负边权保证有效最小距离条目弹出时，该距离已是最短距离。
+
+邻接表和懒删除堆实现的时间复杂度可写为 $O(|V|+|E|\log(|E|+1))$，额外空间为 $O(|V|+|E|)$。

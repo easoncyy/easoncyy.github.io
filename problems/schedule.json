@@ -253,5 +253,8 @@
   ],
   "2026-12-14": [
     "linear-algebra-gram-column-relations"
+  ],
+  "2026-12-15": [
+    "fip-w14-dijkstra-lazy-relaxation"
   ]
 }
