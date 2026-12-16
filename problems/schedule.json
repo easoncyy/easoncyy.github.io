@@ -256,5 +256,8 @@
   ],
   "2026-12-15": [
     "fip-w14-dijkstra-lazy-relaxation"
+  ],
+  "2026-12-16": [
+    "fip-w14-mst-versus-shortest-path-tree"
   ]
 }
