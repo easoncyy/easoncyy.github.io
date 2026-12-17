@@ -1,3 +1,219 @@
+::: {.problem-day data-date="2026-12-17"}
+
+## 2026-12-17 {.problem-date-heading}
+
+::: {.problem-entry data-problem="{&quot;path&quot;: [&quot;MATH&quot;, &quot;LINEAR-ALGEBRA&quot;, &quot;小测&quot;], &quot;tags&quot;: [&quot;线性方程组&quot;], &quot;title&quot;: &quot;含参向量的线性表示&quot;}"}
+
+```{=html}
+
+<div class="problem-meta">MATH / LINEAR-ALGEBRA / 小测</div>
+
+<h3>01. 含参向量的线性表示</h3>
+
+<div class="entry-tags">#线性方程组</div>
+
+```
+
+设 $\alpha_1=(1,2,0,3)$，$\alpha_2=(2,5,1,7)$，$\alpha_3=(0,1,1,a)$，$\beta=(3,8,b,11)$。
+
+1. $a,b$ 取何值时，$\beta$ 不能被 $\alpha_1,\alpha_2,\alpha_3$ 线性表示？
+2. $a,b$ 取何值时可以表示？写出表达式。
+
+```{=html}
+
+<details class="problem-answer"><summary>answer/ 展开答案</summary><div class="problem-solution">
+
+```
+
+设 $\beta=x\alpha_1+y\alpha_2+z\alpha_3$，比较四个分量：
+$$
+\begin{cases}x+2y=3,\\2x+5y+z=8,\\y+z=b,\\3x+7y+az=11.\end{cases}
+$$
+前两式给 $x=3-2y$、$z=2-y$，所以必须 $b=2$。末式化为 $(1-a)(y-2)=0$。
+
+- 若 $b\ne2$，无论 $a$ 为何值，都不能表示。
+- 若 $b=2,a\ne1$，唯一解为 $(x,y,z)=(-1,2,0)$，因此 $\boxed{\beta=-\alpha_1+2\alpha_2}$。
+- 若 $b=2,a=1$，所有表示为
+  $$
+  \boxed{\beta=(3-2t)\alpha_1+t\alpha_2+(2-t)\alpha_3,\quad t\in\mathbb R}.
+  $$
+
+所以能否表示只取决于 $b=2$，而 $a$ 决定表示是否唯一。
+
+```{=html}
+
+</div></details>
+
+<p class="problem-source">来源：2026–2027 秋冬线性代数周二班第二次小测，第九节第1题</p>
+
+```
+
+:::
+
+::: {.problem-entry data-problem="{&quot;path&quot;: [&quot;MATH&quot;, &quot;LINEAR-ALGEBRA&quot;, &quot;小测&quot;], &quot;tags&quot;: [&quot;线性无关&quot;], &quot;title&quot;: &quot;标准正交基的小扰动&quot;}"}
+
+```{=html}
+
+<div class="problem-meta">MATH / LINEAR-ALGEBRA / 小测</div>
+
+<h3>02. 标准正交基的小扰动</h3>
+
+<div class="entry-tags">#线性无关</div>
+
+```
+
+设 $V$ 为 $n$ 维欧氏空间，$\varepsilon_1,\ldots,\varepsilon_n$ 为标准正交基，且向量 $\alpha_1,\ldots,\alpha_n$ 满足
+$$
+\|\varepsilon_i-\alpha_i\|<\frac1{\sqrt n},\quad i=1,\ldots,n.
+$$
+证明 $\alpha_1,\ldots,\alpha_n$ 线性无关。
+
+```{=html}
+
+<details class="problem-answer"><summary>answer/ 展开答案</summary><div class="problem-solution">
+
+```
+
+反设存在不全为0的实数 $c_i$，使 $\sum c_i\alpha_i=0$。由标准正交性，
+$$
+\left\|\sum c_i\varepsilon_i\right\|=\sqrt{\sum c_i^2}.
+$$
+另一方面，
+$$
+\begin{aligned}
+\sqrt{\sum c_i^2}
+&=\left\|\sum c_i(\varepsilon_i-\alpha_i)\right\|\\
+&\le\sum |c_i|\|\varepsilon_i-\alpha_i\|\\
+&<\frac1{\sqrt n}\sum |c_i|\\
+&\le\frac1{\sqrt n}\sqrt n\sqrt{\sum c_i^2}
+=\sqrt{\sum c_i^2}.
+\end{aligned}
+$$
+最后一步使用 Cauchy–Schwarz 不等式，矛盾。故这些向量线性无关。
+
+严格小于不能直接改成小于等于：令 $u=\sum\varepsilon_i$，取 $\alpha_i=\varepsilon_i-u/n$，则各扰动模长恰为 $1/\sqrt n$，但 $\sum\alpha_i=0$。
+
+```{=html}
+
+</div></details>
+
+<p class="problem-source">来源：2026–2027 秋冬线性代数周二班第二次小测，第九节第2题</p>
+
+```
+
+:::
+
+::: {.problem-entry data-problem="{&quot;path&quot;: [&quot;MATH&quot;, &quot;LINEAR-ALGEBRA&quot;, &quot;小测&quot;], &quot;tags&quot;: [&quot;线性方程组&quot;], &quot;title&quot;: &quot;从极大无关组反构方程组&quot;}"}
+
+```{=html}
+
+<div class="problem-meta">MATH / LINEAR-ALGEBRA / 小测</div>
+
+<h3>03. 从极大无关组反构方程组</h3>
+
+<div class="entry-tags">#线性方程组</div>
+
+```
+
+设
+$$
+\begin{aligned}
+\alpha_1&=(1,2,0,1,2),&\alpha_2&=(2,4,0,2,4),\\
+\alpha_3&=(2,0,1,-2,1),&\alpha_4&=(0,3,1,3,4).
+\end{aligned}
+$$
+1. 求一个极大线性无关组，并将其他向量用它线性表示。
+2. 求一个以该极大线性无关组为基础解系的齐次线性方程组。
+
+```{=html}
+
+<details class="problem-answer"><summary>answer/ 展开答案</summary><div class="problem-solution">
+
+```
+
+将向量作为列排成矩阵，其行最简形为
+$$
+\begin{pmatrix}1&2&0&0\\0&0&1&0\\0&0&0&1\\0&0&0&0\\0&0&0&0\end{pmatrix}.
+$$
+主元列是第1、3、4列，故可取 $\boxed{\alpha_1,\alpha_3,\alpha_4}$，且 $\alpha_2=2\alpha_1$。
+
+设系数行向量为 $r$，需要 $r\alpha_1^T=r\alpha_3^T=r\alpha_4^T=0$。解得这类行向量的一组基为 $(1,-1,0,1,0)$、$(0,-1,-1,0,1)$。因此可取方程组
+$$
+\boxed{\begin{cases}x_1-x_2+x_4=0,\\-x_2-x_3+x_5=0.\end{cases}}
+$$
+系数矩阵两行线性无关，秩为2，解空间维数为 $5-2=3$。三个选定向量的转置均为解且线性无关，故恰好构成基础解系。
+
+```{=html}
+
+</div></details>
+
+<p class="problem-source">来源：2026–2027 秋冬线性代数周二班第二次小测，第十节第1题</p>
+
+```
+
+:::
+
+::: {.problem-entry data-problem="{&quot;path&quot;: [&quot;MATH&quot;, &quot;LINEAR-ALGEBRA&quot;, &quot;小测&quot;], &quot;tags&quot;: [&quot;线性无关&quot;], &quot;title&quot;: &quot;非正互内积与线性无关性&quot;}"}
+
+```{=html}
+
+<div class="problem-meta">MATH / LINEAR-ALGEBRA / 小测</div>
+
+<h3>04. 非正互内积与线性无关性</h3>
+
+<div class="entry-tags">#线性无关</div>
+
+```
+
+设 $\alpha\ne0$ 为 $n$ 维欧氏空间中的向量，$\alpha_1,\ldots,\alpha_n$ 满足
+$$
+(\alpha_i,\alpha)>0\quad(1\le i\le n),\qquad
+(\alpha_i,\alpha_j)\le0\quad(i\ne j).
+$$
+证明 $\alpha_1,\ldots,\alpha_n$ 线性无关。
+
+```{=html}
+
+<details class="problem-answer"><summary>answer/ 展开答案</summary><div class="problem-solution">
+
+```
+
+假设 $\sum c_i\alpha_i=0$ 为非平凡线性关系。若非零系数同号，与 $\alpha$ 取内积便得到非零同号数之和为0，矛盾。因此系数必同时有正有负。
+
+令 $P=\{i:c_i>0\}$、$N=\{j:c_j<0\}$，移项得
+$$
+v=\sum_{i\in P}c_i\alpha_i=\sum_{j\in N}(-c_j)\alpha_j.
+$$
+两边交叉取内积，由 $i\ne j$ 时内积非正，得到
+$$
+\|v\|^2=\sum_{i\in P,j\in N}c_i(-c_j)(\alpha_i,\alpha_j)\le0.
+$$
+所以 $v=0$。但 $(v,\alpha)=\sum_{i\in P}c_i(\alpha_i,\alpha)>0$，矛盾。故不存在非平凡线性关系，向量组线性无关。
+
+```{=html}
+
+</div></details>
+
+<p class="problem-source">来源：2026–2027 秋冬线性代数周二班第二次小测，第十节第2题</p>
+
+```
+
+:::
+
+```{=html}
+
+<details id="discussion-2026-12-17" class="log-comments problem-discussion" data-comment-term="/problems/2026-12-17/" data-comment-date="2026-12-17" data-comment-title="每日好题 · 2026-12-17">
+
+<summary>discussion/ <span>2026-12-17 · 当日讨论</span></summary>
+
+<div class="log-comments-body"><p class="log-comments-status" aria-live="polite">展开后加载讨论，使用 GitHub 账号分享思路、提问或勘误。</p><div class="log-comments-widget"></div></div>
+
+</details>
+
+```
+
+:::
+
 ::: {.problem-day data-date="2026-12-16"}
 
 ## 2026-12-16 {.problem-date-heading}
@@ -8541,6 +8757,6 @@ $$
 
 ```{=html}
 
-<script id="problem-index" type="application/json">{"builtDate": "2026-12-16", "dates": {"2026-12-16": 1, "2026-12-15": 1, "2026-12-14": 1, "2026-12-13": 1, "2026-12-12": 1, "2026-12-11": 1, "2026-12-10": 1, "2026-12-09": 1, "2026-12-08": 1, "2026-12-07": 1, "2026-12-06": 2, "2026-12-05": 2, "2026-12-04": 2, "2026-12-03": 3, "2026-12-02": 1, "2026-12-01": 1, "2026-11-30": 2, "2026-11-29": 2, "2026-11-28": 3, "2026-11-27": 1, "2026-11-26": 2, "2026-11-25": 4, "2026-11-24": 3, "2026-11-23": 7, "2026-11-22": 2, "2026-11-21": 2, "2026-11-20": 2, "2026-11-19": 2, "2026-11-18": 2, "2026-11-17": 3, "2026-11-16": 2, "2026-11-15": 2, "2026-11-14": 2, "2026-11-13": 2, "2026-11-12": 1, "2026-11-11": 2, "2026-11-10": 2, "2026-11-09": 3, "2026-11-08": 2, "2026-11-07": 2, "2026-11-06": 6, "2026-11-05": 1, "2026-11-04": 1, "2026-11-03": 3, "2026-11-02": 6, "2026-11-01": 2, "2026-10-31": 2, "2026-10-30": 2, "2026-10-29": 2, "2026-10-28": 3, "2026-10-27": 1, "2026-10-26": 2, "2026-10-25": 3, "2026-10-24": 2, "2026-10-23": 2, "2026-10-22": 4, "2026-10-21": 3, "2026-10-20": 2, "2026-10-19": 2, "2026-10-18": 4, "2026-10-17": 3, "2026-10-16": 3}}</script>
+<script id="problem-index" type="application/json">{"builtDate": "2026-12-17", "dates": {"2026-12-17": 4, "2026-12-16": 1, "2026-12-15": 1, "2026-12-14": 1, "2026-12-13": 1, "2026-12-12": 1, "2026-12-11": 1, "2026-12-10": 1, "2026-12-09": 1, "2026-12-08": 1, "2026-12-07": 1, "2026-12-06": 2, "2026-12-05": 2, "2026-12-04": 2, "2026-12-03": 3, "2026-12-02": 1, "2026-12-01": 1, "2026-11-30": 2, "2026-11-29": 2, "2026-11-28": 3, "2026-11-27": 1, "2026-11-26": 2, "2026-11-25": 4, "2026-11-24": 3, "2026-11-23": 7, "2026-11-22": 2, "2026-11-21": 2, "2026-11-20": 2, "2026-11-19": 2, "2026-11-18": 2, "2026-11-17": 3, "2026-11-16": 2, "2026-11-15": 2, "2026-11-14": 2, "2026-11-13": 2, "2026-11-12": 1, "2026-11-11": 2, "2026-11-10": 2, "2026-11-09": 3, "2026-11-08": 2, "2026-11-07": 2, "2026-11-06": 6, "2026-11-05": 1, "2026-11-04": 1, "2026-11-03": 3, "2026-11-02": 6, "2026-11-01": 2, "2026-10-31": 2, "2026-10-30": 2, "2026-10-29": 2, "2026-10-28": 3, "2026-10-27": 1, "2026-10-26": 2, "2026-10-25": 3, "2026-10-24": 2, "2026-10-23": 2, "2026-10-22": 4, "2026-10-21": 3, "2026-10-20": 2, "2026-10-19": 2, "2026-10-18": 4, "2026-10-17": 3, "2026-10-16": 3}}</script>
 
 ```

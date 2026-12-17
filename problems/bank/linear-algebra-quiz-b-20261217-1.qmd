@@ -1,0 +1,29 @@
+---
+title: "含参向量的线性表示"
+category-path: ["MATH", "LINEAR-ALGEBRA", "小测"]
+tags: ["线性方程组"]
+source: "2026–2027 秋冬线性代数周二班第二次小测，第九节第1题"
+draft: false
+---
+
+设 $\alpha_1=(1,2,0,3)$，$\alpha_2=(2,5,1,7)$，$\alpha_3=(0,1,1,a)$，$\beta=(3,8,b,11)$。
+
+1. $a,b$ 取何值时，$\beta$ 不能被 $\alpha_1,\alpha_2,\alpha_3$ 线性表示？
+2. $a,b$ 取何值时可以表示？写出表达式。
+
+<!-- answer -->
+
+设 $\beta=x\alpha_1+y\alpha_2+z\alpha_3$，比较四个分量：
+$$
+\begin{cases}x+2y=3,\\2x+5y+z=8,\\y+z=b,\\3x+7y+az=11.\end{cases}
+$$
+前两式给 $x=3-2y$、$z=2-y$，所以必须 $b=2$。末式化为 $(1-a)(y-2)=0$。
+
+- 若 $b\ne2$，无论 $a$ 为何值，都不能表示。
+- 若 $b=2,a\ne1$，唯一解为 $(x,y,z)=(-1,2,0)$，因此 $\boxed{\beta=-\alpha_1+2\alpha_2}$。
+- 若 $b=2,a=1$，所有表示为
+  $$
+  \boxed{\beta=(3-2t)\alpha_1+t\alpha_2+(2-t)\alpha_3,\quad t\in\mathbb R}.
+  $$
+
+所以能否表示只取决于 $b=2$，而 $a$ 决定表示是否唯一。

@@ -1,0 +1,34 @@
+---
+title: "标准正交基的小扰动"
+category-path: ["MATH", "LINEAR-ALGEBRA", "小测"]
+tags: ["线性无关"]
+source: "2026–2027 秋冬线性代数周二班第二次小测，第九节第2题"
+draft: false
+---
+
+设 $V$ 为 $n$ 维欧氏空间，$\varepsilon_1,\ldots,\varepsilon_n$ 为标准正交基，且向量 $\alpha_1,\ldots,\alpha_n$ 满足
+$$
+\|\varepsilon_i-\alpha_i\|<\frac1{\sqrt n},\quad i=1,\ldots,n.
+$$
+证明 $\alpha_1,\ldots,\alpha_n$ 线性无关。
+
+<!-- answer -->
+
+反设存在不全为0的实数 $c_i$，使 $\sum c_i\alpha_i=0$。由标准正交性，
+$$
+\left\|\sum c_i\varepsilon_i\right\|=\sqrt{\sum c_i^2}.
+$$
+另一方面，
+$$
+\begin{aligned}
+\sqrt{\sum c_i^2}
+&=\left\|\sum c_i(\varepsilon_i-\alpha_i)\right\|\\
+&\le\sum |c_i|\|\varepsilon_i-\alpha_i\|\\
+&<\frac1{\sqrt n}\sum |c_i|\\
+&\le\frac1{\sqrt n}\sqrt n\sqrt{\sum c_i^2}
+=\sqrt{\sum c_i^2}.
+\end{aligned}
+$$
+最后一步使用 Cauchy–Schwarz 不等式，矛盾。故这些向量线性无关。
+
+严格小于不能直接改成小于等于：令 $u=\sum\varepsilon_i$，取 $\alpha_i=\varepsilon_i-u/n$，则各扰动模长恰为 $1/\sqrt n$，但 $\sum\alpha_i=0$。

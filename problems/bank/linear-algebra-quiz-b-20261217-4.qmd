@@ -1,0 +1,28 @@
+---
+title: "非正互内积与线性无关性"
+category-path: ["MATH", "LINEAR-ALGEBRA", "小测"]
+tags: ["线性无关"]
+source: "2026–2027 秋冬线性代数周二班第二次小测，第十节第2题"
+draft: false
+---
+
+设 $\alpha\ne0$ 为 $n$ 维欧氏空间中的向量，$\alpha_1,\ldots,\alpha_n$ 满足
+$$
+(\alpha_i,\alpha)>0\quad(1\le i\le n),\qquad
+(\alpha_i,\alpha_j)\le0\quad(i\ne j).
+$$
+证明 $\alpha_1,\ldots,\alpha_n$ 线性无关。
+
+<!-- answer -->
+
+假设 $\sum c_i\alpha_i=0$ 为非平凡线性关系。若非零系数同号，与 $\alpha$ 取内积便得到非零同号数之和为0，矛盾。因此系数必同时有正有负。
+
+令 $P=\{i:c_i>0\}$、$N=\{j:c_j<0\}$，移项得
+$$
+v=\sum_{i\in P}c_i\alpha_i=\sum_{j\in N}(-c_j)\alpha_j.
+$$
+两边交叉取内积，由 $i\ne j$ 时内积非正，得到
+$$
+\|v\|^2=\sum_{i\in P,j\in N}c_i(-c_j)(\alpha_i,\alpha_j)\le0.
+$$
+所以 $v=0$。但 $(v,\alpha)=\sum_{i\in P}c_i(\alpha_i,\alpha)>0$，矛盾。故不存在非平凡线性关系，向量组线性无关。
