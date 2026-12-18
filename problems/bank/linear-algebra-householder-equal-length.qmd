@@ -1,0 +1,44 @@
+---
+title: "等长向量之间的正交变换"
+category-path: ["MATH", "LINEAR-ALGEBRA", "正交变换"]
+tags: ["Householder反射", "内积"]
+source: "2025–2026 秋冬线性代数第二次小测，汪国军班12月11日A卷第2题"
+draft: false
+---
+
+设 $\alpha,\beta\in\mathbb R^n$，且 $\|\alpha\|=\|\beta\|\ne0$。证明存在正交矩阵 $Q$，使得 $Q\alpha=\beta$，并给出一个显式构造。
+
+<!-- answer -->
+
+若 $\alpha=\beta$，取 $Q=I$ 即可。以下设 $\alpha\ne\beta$，令
+$$
+v=\alpha-\beta,\qquad P=\frac{vv^T}{v^Tv},\qquad Q=I-2P.
+$$
+由于 $P^T=P$ 且
+$$
+P^2=\frac{v(v^Tv)v^T}{(v^Tv)^2}=P,
+$$
+所以
+$$
+Q^TQ=(I-2P)^2=I-4P+4P^2=I.
+$$
+因此 $Q$ 是正交矩阵。
+
+再利用等长条件，得到
+$$
+v^T\alpha=\|\alpha\|^2-\beta^T\alpha,\qquad
+v^Tv=2(\|\alpha\|^2-\beta^T\alpha)=2v^T\alpha.
+$$
+于是
+$$
+Q\alpha=\alpha-2v\frac{v^T\alpha}{v^Tv}
+=\alpha-v=\beta.
+$$
+故所求构造为
+$$
+\boxed{Q=I-2\frac{(\alpha-\beta)(\alpha-\beta)^T}{\|\alpha-\beta\|^2}}.
+$$
+
+几何上，$P$ 是到直线 $\operatorname{span}\{v\}$ 的正交投影。$Q$ 将沿 $v$ 的分量反向，保持 $v^\perp$ 内的分量不变，即关于超平面 $v^\perp$ 的反射。
+
+例如 $\alpha=(1,0)^T$、$\beta=(0,1)^T$，上式给出 $Q=\begin{pmatrix}0&1\\1&0\end{pmatrix}$，恰好交换两个坐标。
