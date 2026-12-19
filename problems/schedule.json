@@ -268,5 +268,8 @@
   ],
   "2026-12-18": [
     "linear-algebra-householder-equal-length"
+  ],
+  "2026-12-19": [
+    "linear-algebra-bessel-projection-equality"
   ]
 }

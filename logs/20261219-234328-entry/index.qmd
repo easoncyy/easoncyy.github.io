@@ -1,0 +1,29 @@
+---
+title: ""
+date: "2026-12-19T23:43:28+08:00"
+entry-signature: "7f4febb5ce44fbc9f0e91c66b90295a4ab4dd32c5713d3dedaacfd8fcbf4ea51"
+---
+
+::: {.log-photo-grid}
+
+![](/assets/log/20261219-234328-entry/photo-01.jpg)
+
+![](/assets/log/20261219-234328-entry/photo-02.jpg)
+
+![](/assets/log/20261219-234328-entry/photo-03.jpg)
+
+![](/assets/log/20261219-234328-entry/photo-04.jpg)
+
+![](/assets/log/20261219-234328-entry/photo-05.jpg)
+
+![](/assets/log/20261219-234328-entry/photo-06.jpg)
+
+![](/assets/log/20261219-234328-entry/photo-07.jpg)
+
+![](/assets/log/20261219-234328-entry/photo-08.jpg)
+
+![](/assets/log/20261219-234328-entry/photo-09.jpg)
+
+![](/assets/log/20261219-234328-entry/photo-10.jpg)
+
+:::
