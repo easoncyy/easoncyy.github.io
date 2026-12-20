@@ -1,0 +1,46 @@
+---
+title: "交换子张成的矩阵空间"
+category-path: ["MATH", "LINEAR-ALGEBRA", "线性空间"]
+tags: ["迹", "矩阵单位", "维数"]
+source: "2025–2026 秋冬线性代数第二次小测，汪国军班周一第10节第1题"
+draft: false
+---
+
+设
+$$
+S=\operatorname{span}\{XY-YX:X,Y\in\mathbb R^{n\times n}\},\qquad
+H=\{A\in\mathbb R^{n\times n}:\operatorname{tr}A=0\}.
+$$
+证明 $S=H$，并求它们的维数。
+
+<!-- answer -->
+
+首先，由迹的循环性质，
+$$
+\operatorname{tr}(XY-YX)=\operatorname{tr}(XY)-\operatorname{tr}(YX)=0.
+$$
+迹是线性函数，故这些交换子的任意线性组合仍为零迹矩阵，因此 $S\subseteq H$。
+
+记 $E_{ij}$ 为第 $(i,j)$ 个元素为1、其余为0的矩阵。$H$ 的一组基为
+$$
+\mathcal B=\{E_{ij}:i\ne j\}\cup\{E_{11}-E_{kk}:2\le k\le n\}.
+$$
+非对角元素可由第一组表示；若 $A=(a_{ij})$ 的迹为0，其对角部分等于
+$$
+-\sum_{k=2}^n a_{kk}(E_{11}-E_{kk}),
+$$
+因为 $a_{11}=-\sum_{k=2}^na_{kk}$。所以这组矩阵张成 $H$。若它们的线性组合为0，比较非对角元素以及第 $k$ 个对角元素，所有系数都必须为0，故线性无关。因此
+$$
+\dim H=n(n-1)+(n-1)=n^2-1.
+$$
+接着使用矩阵单位的乘法公式 $E_{ij}E_{kl}=\delta_{jk}E_{il}$。当 $i\ne j$ 时，
+$$
+E_{ij}=E_{ii}E_{ij}-E_{ij}E_{ii};
+$$
+而当 $k\ge2$ 时，
+$$
+E_{11}-E_{kk}=E_{1k}E_{k1}-E_{k1}E_{1k}.
+$$
+所以 $\mathcal B$ 中每一个基向量都是交换子，均属于 $S$，从而 $H\subseteq S$。
+
+综上，$\boxed{S=H,\quad\dim S=\dim H=n^2-1}$。当 $n=1$ 时，两空间都只有零矩阵，维数为0，也符合公式。

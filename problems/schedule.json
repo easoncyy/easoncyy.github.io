@@ -271,5 +271,8 @@
   ],
   "2026-12-19": [
     "linear-algebra-bessel-projection-equality"
+  ],
+  "2026-12-20": [
+    "linear-algebra-commutator-span-trace-zero"
   ]
 }
