@@ -1,0 +1,35 @@
+---
+title: "对称换元：消去指数分母"
+category-path: ["MATH", "CALCULUS", "定积分"]
+tags: ["对称性", "定积分", "换元积分"]
+source: "微积分第十二次作业（W14），习题 5-3 第 2（2）题"
+draft: false
+---
+
+计算定积分
+$$
+I=\int_{-\pi/4}^{\pi/4}\frac{\cos x}{1+e^{-x}}\,\mathrm dx.
+$$
+
+<!-- answer -->
+
+令 $x=-t$，利用 $\cos(-t)=\cos t$，得
+$$
+I=\int_{-\pi/4}^{\pi/4}\frac{\cos t}{1+e^t}\,\mathrm dt.
+$$
+注意到
+$$
+\frac1{1+e^{-x}}+\frac1{1+e^x}=1,
+$$
+将两式相加，得到
+$$
+2I=\int_{-\pi/4}^{\pi/4}\cos x\,\mathrm dx
+=\sin\frac\pi4-\sin\left(-\frac\pi4\right)=\sqrt2.
+$$
+因此
+$$
+\boxed{I=\frac{\sqrt2}{2}}.
+$$
+对称区间上的换元 $x\mapsto -x$，让原本复杂的分母在相加后消去。
+
+[查看第十二次作业归档](/posts/20261216-calculus-assignment-12-homework/)
