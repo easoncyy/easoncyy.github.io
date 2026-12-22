@@ -1,0 +1,392 @@
+---
+title: "FIP W15 · 函数式与并行"
+date: "2026-12-22"
+category-path: ["AI", "FIP", "学习笔记"]
+categories: ["学习笔记", "函数式编程", "并行计算"]
+description: "纯函数与高阶函数、推导式与惰性迭代、生成器流水线、进程池、Amdahl 定律及 GIL 下的并发选型。"
+execute: {"enabled": false}
+toc-depth: 3
+---
+
+## 理论课内容
+### 函数式编程
+> 数据不应该随便被修改，函数和普通数据没有高低之分
+> 这就是**函数式编程(Functional Programming)**
+
+函数式编程的特征包含：
+- 函数
+- 高阶
+- 生成
+- 流水
+
+#### 不可变与纯数据
+Python语言中事实上所有变量存储的都是指向对象的指针。赋值操作其实是在修改变量指针。
+- **不可变数据**：创建后不可修改，“改”其实是创造一个新的替代品
+- **纯函数**：同样输入永远同样输出，** 无副作用**（不修改全局、不修改参数、不偷偷打印）
+
+例如：
+```python
+a = 10
+def f(x):
+	global a
+	return x + a
+```
+这不是一个纯函数，因为输出不只依赖于输入。
+
+编程中的“函数”一般有两种作用：
+- **返回值**：和数学中的函数差不多，想要的是值，比如`max()`
+- **副作用**：产生除了值之外的效果，想要的是副作用，比如`print()`
+
+可以大致用两条标准判断**纯函数**：
+- 不使用全局变量，不修改全局变量
+- 不产生副作用
+
+纯函数有**三大红利**：
+- **可推理**：看签名知影响范围
+- **可测试**：给输入断言输出
+- **可并行**：数据间没有前后依赖
+
+#### 高阶：函数是数据
+```python
+def double(x):
+	return x * 2
+f = double                     # 把函数赋值给变量
+funcs = [double, abs, str]     # 把函数放进列表
+print(f(21))                   # 调用函数
+```
+函数、变量等等都只是namespace里地位相等的名字，函数也是一种数据。
+
+**高阶函数** 就是参数或返回值是**函数** 的函数
+```python
+def apply_twice(f, x):
+	return f(f(x))
+```
+
+#### 多范式
+```python
+a = [3, 1, 2]
+a.sort()
+b = sorted(a)
+```
+Python是多范式编程语言，**范式是工具箱，不是教条**
+
+### 推导式与`map`/`filter`/`reduce`
+#### 列表推导式
+```python
+result = [x * x for x in range(20) if x % 2 == 0]
+```
+列表推导式事实上就是`for`循环的一种语法糖，结构为：
+```text
+[表达式 for 变量 in 序列 if 条件]
+```
+
+#### 集合、字典与嵌套推导式
+
+| 写法 | 结果 |
+|---|---|
+| `{x*x for x in nums}` | 集合，自动去重 |
+| `{name:i for i,name in enumerate(names)}` | 字典，名字映射到下标 |
+| `[[0]*cols for _ in range(rows)]` | 每行独立的二维表 |
+| `[(i,j) for i in range(m) for j in range(n)]` | 两层循环，i在外、j在内 |
+
+`_` 表示本次循环的值不需要使用。只需执行动作，如果不需要列表存储就直接写循环。
+
+### map、filter与reduce
+
+#### `map`函数
+`map`函数将函数`f`作用在可枚举量上，并且将返回结果组成`map`对象作为一个迭代器。
+
+#### `filter`函数
+`filter(p, xs)`的作用是以`p`为标准保留序列中的元素。返回的也是一个迭代器。
+
+| 函数                  | 功能        | 对照                        |
+| ------------------- | --------- | ------------------------- |
+| `map(f,xs)`         | 每项交给f变换   | `[f(x) for x in xs]`      |
+| `filter(p,xs)`      | 保留p判断为真的项 | `[x for x in xs if p(x)]` |
+| `reduce(f,xs,init)` | 从左到右累积合并  | 反复更新累积值                   |
+
+```python
+from functools import reduce
+
+xs = range(20)
+mapped = map(lambda x: x * x, xs)
+evens = filter(lambda x: x % 2 == 0, mapped)
+total = reduce(lambda a, b: a + b, evens, 0)  # 1140
+```
+
+Python 3中，`map`、`filter` 返回迭代器，需要结果时才计算。`list(...)` 收集为列表，迭代器消费后不会自动重来。
+
+```python
+g = map(lambda x: x + 1, [1, 2, 3])
+list(g)     # [2,3,4]
+list(g)     # []
+
+reduce(lambda a, b: a - b, [1, 2, 3], 0)
+# ((0-1)-2)-3 == -6
+```
+
+没有初值时，从第一个元素开始累积；空序列又没有初值会报 `TypeError`。求和、最值、逻辑归约直接用 `sum`、`max`、`min`、`any`、`all`。
+
+`map`/`filter`中的各项若相互独立，可拆成多个任务。`reduce`若要改成树形并行合并，合并运算应满足结合律；减法不能任意重新分组，浮点加法也可能因分组变化产生舍入差异。
+
+### yield与流式计算
+
+#### 生成器表达式
+
+```python
+squares = (x * x for x in range(20) if x % 2 == 0)
+```
+
+圆括号生成迭代器，不一次计算并存储全部结果；方括号立即构造列表。惰性求值指的就是 **要用到时才计算**，能减少同时保留的数据。
+
+`range` 是可重复遍历的惰性序列，不是生成器；生成器则保存消费位置，耗尽后需要重新创建。
+
+#### `yield`暂停与恢复
+
+```python
+def count_up(n):
+    i = 1
+    while i <= n:
+        yield i
+        i += 1
+```
+
+`yield`可以把我们的函数变成一个生成器。
+调用 `count_up(5)` 得到生成器；`next` 执行到 `yield`，产出值并保留现场，下次从后面继续。`return` 结束生成器，`for` 自动处理耗尽。`yield from` 逐个转交另一可迭代对象的值。
+
+#### 无限斐波那契
+
+```python
+def fib_gen():
+    a, b = 0, 1
+    while True:
+        yield a
+        a, b = b, a + b
+
+from itertools import islice
+
+list(islice(fib_gen(), 10))
+# [0,1,1,2,3,5,8,13,21,34]
+```
+
+`islice(g,k)` 从g当前位置取至多k项，仍返回迭代器。无限生成器不能直接全部转为列表，应限制消费数量。
+
+```python
+g = fib_gen()
+list(islice(g, 5))    # [0,1,1,2,3]
+list(islice(g, 5))    # [5,8,13,21,34]
+```
+
+### 流式管道与with
+
+大文件按行读取，将清理、过滤、统计接成管道。课件访问日志用 `e.split()[4]` 取得第5字段；字段位置由实际日志格式决定。
+
+```python
+counts = {}
+with open('access.log', encoding='utf-8') as f:
+    lines = (line.strip() for line in f)
+    errors = (line for line in lines if 'ERROR' in line)
+    for e in errors:
+        key = e.split()[4]
+        counts[key] = counts.get(key, 0) + 1
+```
+
+生成器逐行传递数据，不保存全部日志。内存主要来自当前行与计数字典：若有k类错误、最大行长为L，约为 $O(k+L)$。管道中若加入全量排序，就需要积累数据或采用外部排序。
+
+#### 上下文管理器
+
+`with` 进入时获取资源，离开时释放，异常退出也会执行清理。
+
+| 写法 | 获取与释放 |
+|---|---|
+| `with open(...) as f` | 打开文件，退出时关闭 |
+| `with Pool(4) as p` | 创建进程池，退出时终止池并清理 |
+
+文件生成器延迟读取，消费应放在 `with` 内；移到外面时文件已经关闭，会报 `ValueError`。
+
+```python
+with open('out.txt', 'w', encoding='utf-8') as f:
+    f.write('hello\n')
+```
+
+`r` 读取，`w` 覆盖写入，`a` 追加。相对路径从当前工作目录查找。
+
+### 多进程：Pool.map
+
+每个数据项可以独立计算时，可将普通map换成进程池map。
+
+```python
+from multiprocessing import Pool
+
+def is_prime(n):
+    if n < 2:
+        return False
+    for i in range(2, int(n ** 0.5) + 1):
+        if n % i == 0:
+            return False
+    return True
+
+if __name__ == '__main__':
+    nums = range(10**6, 10** 6 + 20000)
+    with Pool(4) as p:
+        print(sum(p.map(is_prime, nums)))
+```
+
+`Pool(4)` 使用4个工作进程；`p.map` 返回列表，结果顺序与输入顺序一致，完成后再返回。每项是布尔值，`sum` 将True按1累加，得到素数个数。
+
+Windows启动子进程时重新导入主模块，创建进程池的入口放在 `if __name__ == '__main__':` 下；工作函数定义在模块顶层，供子进程导入。
+
+进程拥有独立内存，工作函数修改自己的全局变量不会直接更新主进程。通过返回值收集结果，再由主进程汇总。
+
+#### 加速比与粒度
+
+加速比 $S=T_{serial}/T_{parallel}$。并行还有启动、数据序列化、进程间通信和汇总开销，任务太小可能反而变慢。
+
+若可并行比例为p，使用N个处理单元，理想加速比满足Amdahl定律：
+
+$$S(N)\le\frac{1}{(1-p)+p/N}$$
+
+串行部分限制上限。即使进程继续增加，也无法缩短必须顺序执行的部分；任务间有先后依赖时，不能直接把循环换成 `Pool.map`。
+
+### GIL与并发选型
+
+在本课采用的 **启用GIL的CPython** 中，同一时刻只有一个线程执行Python字节码。纯Python的CPU密集循环，增加线程通常不能利用多核同时计算；I/O等待和 `sleep` 会释放GIL，可以重叠等待时间。
+
+| 任务 | 示例 | 常用方式 |
+|---|---|---|
+| CPU密集 | 素数计数、独立纯Python计算 | 多进程 |
+| I/O密集 | 网络请求、等待磁盘 | 多线程 |
+| 大量并发I/O | 高并发连接 | `asyncio` 协程 |
+
+线程共享进程内存，进程之间内存独立。GIL不等于业务操作自动加锁，共享状态的复合修改仍需同步。部分底层数值库会释放GIL，其性能要结合具体库判断。
+
+协程通过暂停、恢复在一个线程中协作执行；生成器的 `value = yield ...` 与 `send` 可双向传值，`async/await` 用于异步协程。并发是任务交替推进，并行是任务在多个执行单元同时运行。
+
+## 阅读材料补充
+
+课件：15《函数式与并行》。
+
+### 写法对照
+
+| 需求 | 写法 |
+|---|---|
+| 新建排序结果 | `sorted(xs)` |
+| 原地排序 | `xs.sort()`，返回None |
+| 筛选并变换 | `[f(x) for x in xs if p(x)]` |
+| 按需处理 | `(f(x) for x in xs if p(x))` |
+| 缓存重复调用 | `@lru_cache(maxsize=None)`，参数可哈希 |
+| 大文件 | `with open` 内按行消费 |
+| 独立CPU任务 | `with Pool(...) as p: p.map(f,xs)` |
+
+缓存适合输入决定输出、结果可以复用的函数。默认参数 `memo={}` 跨调用保留是共享状态；`memo=None` 后新建字典则每次顶层调用独立。
+
+## 研讨课内容
+
+研讨课材料：15《函数式与并行》。
+
+### 循环、推导式与map/filter互译
+
+```python
+result = [x + 10 for x in range(30) if x % 3 == 0]
+result = list(map(lambda x: x + 10,
+                  filter(lambda x: x % 3 == 0, range(30))))
+# [10,13,16,19,22,25,28,31,34,37]
+```
+
+显式循环、列表推导式、外包 `list` 的map/filter结果都是列表；去掉 `list` 后为迭代器。
+
+```python
+edges = [('A','B',3), ('A','C',1), ('B','C',4),
+         ('B','D',2), ('C','D',1), ('A','D',4)]
+chosen = [f'{u}-{v}' for u, v, w in edges if w >= 2]
+# ['A-B','B-C','B-D','A-D']
+```
+
+### 生成器手推
+
+`fib_gen` 前6次产出时 `(a,b)` 依次为 `(0,1)`、`(1,1)`、`(1,2)`、`(2,3)`、`(3,5)`、`(5,8)`。每次暂停在 `yield a`，下次才执行更新。
+
+```python
+def primes():
+    n = 2
+    while True:
+        if is_prime(n):
+            yield n
+        n += 1
+
+list(islice(primes(), 10))
+# [2,3,5,7,11,13,17,19,23,29]
+```
+
+### StringIO日志统计
+
+`StringIO` 把字符串作为内存中的文本流，支持按行遍历，方便直接观察管道结果。
+
+```python
+import io
+
+log = io.StringIO("""INFO user-login
+ERROR db-timeout
+INFO page-view
+ERROR auth-failed
+INFO user-logout
+ERROR db-timeout
+ERROR db-timeout
+INFO page-view
+ERROR auth-failed
+""")
+lines = (line.strip() for line in log)
+errors = (line for line in lines if 'ERROR' in line)
+counts = {}
+for e in errors:
+    key = e.split()[1]
+    counts[key] = counts.get(key, 0) + 1
+# {'db-timeout':3, 'auth-failed':2}
+```
+
+这里每行只有“级别、错误名”两个字段，所以取下标1；课件访问日志的下标4对应另一种格式。流读到末尾后，重新读取可先 `log.seek(0)`。
+
+### 纯函数判断
+
+| 函数 | 结论 |
+|---|---|
+| `f1(x,y): return x+y` | 数值输入下是纯函数 |
+| `f2` 修改全局total | 有副作用 |
+| `f3(xs): xs.sort(); return xs` | 修改参数，不纯 |
+| `f4(xs): return sorted(xs)` | 普通数值列表下是纯函数 |
+| `f5(): return input()` | 外部输入，不纯 |
+
+### 并行实验
+
+保持工作量相同，比较单进程、2进程、4进程的耗时，先核对素数总数一致，再计算加速比。`os.cpu_count()` 查看逻辑处理器数，`time.perf_counter()` 记录时间间隔。
+
+```python
+import threading
+import time
+
+def count(n):
+    while n > 0:
+        n -= 1
+
+if __name__ == '__main__':
+    N = 10**7
+    t = time.perf_counter()
+    count(N)
+    count(N)
+    print(time.perf_counter() - t)
+
+    t1 = threading.Thread(target=count, args=(N,))
+    t2 = threading.Thread(target=count, args=(N,))
+    t = time.perf_counter()
+    t1.start()
+    t2.start()
+    t1.join()
+    t2.join()
+    print(time.perf_counter() - t)
+```
+
+先启动所有线程，再等待全部结束，才能重叠执行；若启动一个就立即 `join`，会依次等待。CPU循环在GIL下通常不因双线程加速，改为两个 `multiprocessing.Process` 可利用多个核心。
+
+4次 `sleep(1)` 串行约4秒；4线程先全部 `start` 再全部 `join`，总耗时约1秒加启动开销。相同的线程数量，对“计算”和“等待”的作用不同。
+
+把素数任务从20000项缩成200项时，启动和通信开销占比增大，多进程可能更慢。实验结果记录实际耗时，不把核数直接当作加速倍数。
