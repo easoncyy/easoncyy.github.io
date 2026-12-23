@@ -1,0 +1,48 @@
+---
+title: "从黎曼和出发：正弦与余弦的定积分"
+category-path: ["MATH", "CALCULUS", "定积分"]
+tags: ["黎曼积分", "三角函数", "裂项求和"]
+source: "按用户指定主题整理"
+draft: false
+---
+
+设 $a<b$。仅从黎曼积分定义出发，计算
+$$
+\int_a^b\sin x\,\mathrm dx,\qquad \int_a^b\cos x\,\mathrm dx.
+$$
+要求写出等分区间的黎曼和，利用三角恒等式求和并取极限，不使用原函数或牛顿—莱布尼茨公式。
+
+<!-- answer -->
+
+正弦与余弦在闭区间上连续，故黎曼可积。令 $h=(b-a)/n$，取各小区间的右端点 $x_k=a+kh$。由黎曼积分定义，
+$$
+\int_a^b\sin x\,\mathrm dx=\lim_{n\to\infty}h\sum_{k=1}^n\sin(a+kh),
+\qquad
+\int_a^b\cos x\,\mathrm dx=\lim_{n\to\infty}h\sum_{k=1}^n\cos(a+kh).
+$$
+当 $n$ 足够大时，$0<h<2\pi$，所以 $\sin(h/2)\ne0$。用积化和差公式，
+$$
+2\sin\frac h2\sin(a+kh)
+=\cos\left(a+(k-\tfrac12)h\right)-\cos\left(a+(k+\tfrac12)h\right),
+$$
+$$
+2\sin\frac h2\cos(a+kh)
+=\sin\left(a+(k+\tfrac12)h\right)-\sin\left(a+(k-\tfrac12)h\right).
+$$
+分别对 $k=1,\ldots,n$ 求和，中间项相消。利用 $nh=b-a$，得
+$$
+h\sum_{k=1}^n\sin(a+kh)
+=\frac{h}{2\sin(h/2)}\left[\cos(a+h/2)-\cos(b+h/2)\right],
+$$
+$$
+h\sum_{k=1}^n\cos(a+kh)
+=\frac{h}{2\sin(h/2)}\left[\sin(b+h/2)-\sin(a+h/2)\right].
+$$
+由基本极限 $\lim_{u\to0}\sin u/u=1$ 及三角函数连续性，令 $n\to\infty$（即 $h\to0^+$），得到
+$$
+\boxed{\int_a^b\sin x\,\mathrm dx=\cos a-\cos b},\qquad
+\boxed{\int_a^b\cos x\,\mathrm dx=\sin b-\sin a}.
+$$
+这里先由连续性保证积分存在，再选择等分右端点黎曼和计算其值。
+
+例如在 $[0,\pi/2]$ 上，两者的定积分均为 $1$；在 $[0,\pi]$ 上，分别为 $2$ 与 $0$。
