@@ -1,0 +1,44 @@
+---
+title: "阶乘开方极限：黎曼和中的无界端点"
+category-path: ["MATH", "CALCULUS", "数列极限"]
+tags: ["积分比较", "夹逼定理", "黎曼和"]
+source: "2026-12-23 微积分对话批改，第 2225 题"
+draft: false
+---
+
+计算极限
+$$
+\lim_{n\to\infty}\frac{\sqrt[n]{n!}}n.
+$$
+若将取对数后的和式看作 $\ln x$ 在 $[0,1]$ 上的黎曼和，需要注意什么？请给出严谨证明。
+
+<!-- answer -->
+
+记 $a_n=\sqrt[n]{n!}/n>0$，则
+$$
+\ln a_n=\frac{\ln(n!)}n-\ln n
+=\frac1n\sum_{k=1}^n\ln\frac kn.
+$$
+虽然形式上像 $\int_0^1\ln x\,\mathrm dx$ 的右端点和，但 $\ln x$ 在零点附近无界，并非 $[0,1]$ 上的黎曼可积函数，不能直接套用连续函数的黎曼和定理。相应的反常积分存在，也仍需证明这些和确实收敛到它。
+
+利用 $\ln t$ 的单调性，对每个整数 $k\ge1$，
+$$
+\ln k\le\int_k^{k+1}\ln t\,\mathrm dt\le\ln(k+1).
+$$
+对 $k=1,\ldots,n-1$ 求和，得到
+$$
+\ln(n!)-\ln n\le\int_1^n\ln t\,\mathrm dt\le\ln(n!).
+$$
+即
+$$
+\int_1^n\ln t\,\mathrm dt\le\ln(n!)\le\int_1^n\ln t\,\mathrm dt+\ln n.
+$$
+代入 $\int_1^n\ln t\,\mathrm dt=n\ln n-n+1$，除以 $n$ 再减去 $\ln n$：
+$$
+-1+\frac1n\le\ln a_n\le-1+\frac{1+\ln n}{n}.
+$$
+两端均趋于 $-1$，由夹逼定理和指数函数连续性，
+$$
+\boxed{\displaystyle\lim_{n\to\infty}\frac{\sqrt[n]{n!}}n=e^{-1}=\frac1e}.
+$$
+该积分比较同时给出了对数误差的明确上界，无需使用 Stirling 公式。
