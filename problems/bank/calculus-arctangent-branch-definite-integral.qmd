@@ -1,0 +1,45 @@
+---
+title: "含参定积分：反正切主值的分支"
+category-path: ["MATH", "CALCULUS", "定积分"]
+tags: ["含参积分", "反正切", "半角公式"]
+source: "微积分对话批改第 2212 题整理"
+draft: false
+---
+
+设 $0<\alpha<\pi$，计算
+$$
+I(\alpha)=\int_{-1}^{1}\frac{\mathrm dx}{x^2-2x\cos\alpha+1}.
+$$
+注意反正切主值的取值范围，说明如何正确计算端点差。
+
+<!-- answer -->
+
+由于 $\sin\alpha>0$，配方得
+$$
+x^2-2x\cos\alpha+1=(x-\cos\alpha)^2+\sin^2\alpha>0.
+$$
+因此
+$$
+I(\alpha)=\frac1{\sin\alpha}\left[\arctan\frac{x-\cos\alpha}{\sin\alpha}\right]_{-1}^{1}.
+$$
+在上端点，由半角公式，
+$$
+\frac{1-\cos\alpha}{\sin\alpha}=\tan\frac\alpha2,
+\qquad \arctan\frac{1-\cos\alpha}{\sin\alpha}=\frac\alpha2,
+$$
+因为 $\alpha/2\in(0,\pi/2)$。
+
+在下端点，
+$$
+\frac{-1-\cos\alpha}{\sin\alpha}=-\cot\frac\alpha2
+=\tan\left(\frac\alpha2-\frac\pi2\right).
+$$
+此时 $\alpha/2-\pi/2\in(-\pi/2,0)$，也位于反正切主值区间内，所以
+$$
+\arctan\frac{-1-\cos\alpha}{\sin\alpha}=\frac\alpha2-\frac\pi2.
+$$
+两端相减得到
+$$
+\boxed{I(\alpha)=\frac{\pi}{2\sin\alpha}}.
+$$
+反正切加减公式只确定角度模 $\pi$ 的值，使用时必须核对分支。直接辨认两个端点对应的主值角，可避免漏掉 $\pi$ 的修正。
