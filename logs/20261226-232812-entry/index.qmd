@@ -1,0 +1,19 @@
+---
+title: "首考加油！"
+date: "2026-12-26T23:28:12+08:00"
+entry-signature: "e4d3211a4e6c243e0ebc5498c8a0416cad66923b98c56c97d7007d1c96401d58"
+---
+
+::: {.log-photo-grid}
+
+![](/assets/log/20261226-232812-entry/photo-01.jpg)
+
+![](/assets/log/20261226-232812-entry/photo-02.jpg)
+
+![](/assets/log/20261226-232812-entry/photo-03.jpg)
+
+![](/assets/log/20261226-232812-entry/photo-04.jpg)
+
+![](/assets/log/20261226-232812-entry/photo-05.jpg)
+
+:::

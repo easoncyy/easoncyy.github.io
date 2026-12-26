@@ -1,0 +1,32 @@
+---
+title: "根式求和极限中的夹逼法"
+category-path: ["MATH", "CALCULUS", "数列极限"]
+tags: ["夹逼定理", "均值不等式"]
+source: "微积分习题第 2229 题整理"
+draft: false
+---
+
+设 $x>0$ 为常数，求
+$$
+\lim_{n\to\infty}\frac{1}{n^2}\sum_{k=1}^n\sqrt{(nx+k)(nx+k+1)}.
+$$
+
+<!-- answer -->
+
+记原式中取极限前的量为 $S_n$。根号里是两个相邻正数的乘积。它们的几何平均数不小于较小者，也不超过算术平均数，故对任意 $u>0$，
+$$
+u\le\sqrt{u(u+1)}\le u+\frac12.
+$$
+取 $u=nx+k$，逐项求和后除以 $n^2$，得到
+$$
+0\le S_n-\frac1{n^2}\sum_{k=1}^n(nx+k)\le\frac{n/2}{n^2}=\frac1{2n}.
+$$
+而
+$$
+\frac1{n^2}\sum_{k=1}^n(nx+k)=x+\frac{n+1}{2n}.
+$$
+因此 $x+\frac12+\frac1{2n}\le S_n\le x+\frac12+\frac1n$。由夹逼定理，
+$$
+\boxed{\lim_{n\to\infty}S_n=x+\frac12}.
+$$
+关键在于每项的误差都不超过 $1/2$。即使累加 $n$ 项，除以 $n^2$ 后总误差仍趋于零。
