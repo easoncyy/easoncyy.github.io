@@ -1,0 +1,31 @@
+---
+title: "黎曼和里的步长藏在哪里？"
+category-path: ["MATH", "CALCULUS", "数列极限"]
+tags: ["黎曼和", "半角换元"]
+source: "微积分习题第 2228 题整理"
+draft: false
+---
+
+计算极限
+$$
+\lim_{n\to\infty}\sin\frac{\pi}{n}
+\sum_{k=1}^n\frac{1}{2+\cos(k\pi/n)}.
+$$
+
+<!-- answer -->
+
+令 $h=\pi/n$，把原式中取极限前的量写成
+$$
+S_n=\frac{\sin h}{h}\left(h\sum_{k=1}^n\frac{1}{2+\cos(kh)}\right).
+$$
+括号里是连续函数 $f(x)=1/(2+\cos x)$ 在 $[0,\pi]$ 上的右端点黎曼和。步长 $h$ 已经包含了因子 $\pi$，所以由 $\sin h/h\to1$ 得
+$$
+\lim_{n\to\infty}S_n=\int_0^\pi\frac{\mathrm dx}{2+\cos x}.
+$$
+令 $t=\tan(x/2)$，则 $\cos x=(1-t^2)/(1+t^2)$，$\mathrm dx=2\,\mathrm dt/(1+t^2)$。当 $x\to\pi^-$ 时，$t\to+\infty$，故
+$$
+\int_0^\pi\frac{\mathrm dx}{2+\cos x}
+=\int_0^\infty\frac{2\,\mathrm dt}{3+t^2}
+=\frac{2}{\sqrt3}\lim_{R\to\infty}\arctan\frac R{\sqrt3}
+=\boxed{\frac{\pi}{\sqrt3}}.
+$$
