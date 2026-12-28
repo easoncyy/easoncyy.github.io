@@ -1,0 +1,35 @@
+---
+title: "换元后，积分上限还是 1 吗？"
+category-path: ["MATH", "CALCULUS", "定积分"]
+tags: ["三角换元", "积分限"]
+source: "2020 年考研数学二第 3 题整理"
+draft: false
+---
+
+计算
+$$
+I=\int_0^1\frac{\arcsin\sqrt{x}}{\sqrt{x(1-x)}}\,dx.
+$$
+
+<!-- answer -->
+
+令 $t=\arcsin\sqrt{x}$。先把两个端点代入这个关系，再写新积分：
+$$
+x=0\Rightarrow t=0,\qquad x=1\Rightarrow t=\arcsin 1=\frac{\pi}{2}.
+$$
+
+在开区间内，$x=\sin^2 t$，所以 $dx=2\sin t\cos t\,dt$，而 $\sqrt{x(1-x)}=\sin t\cos t$。先在区间内部换元，再让两端趋于原积分的端点，得到
+$$
+I=\int_0^{\pi/2}2t\,dt
+=\left[t^2\right]_0^{\pi/2}
+=\boxed{\frac{\pi^2}{4}}.
+$$
+
+若把上限写成 $t=1$，对应的 $x$ 只到 $\sin^2 1<1$，会漏掉最后一段正面积。
+
+也可以保留原来的 $x$ 上下限验算。由链式法则，
+$$
+\frac{d}{dx}(\arcsin\sqrt{x})^2
+=\frac{\arcsin\sqrt{x}}{\sqrt{x(1-x)}}.
+$$
+取两端的极限作差，同样得到 $(\arcsin 1)^2-(\arcsin 0)^2=\pi^2/4$。
