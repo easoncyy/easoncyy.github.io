@@ -1,0 +1,162 @@
+---
+title: "2021-2022 学年微积分（甲）Ⅰ期末归档"
+date: '2026-12-29'
+category-path: [MATH, CALCULUS, 历年卷, 期末]
+categories: [期末, 历年卷]
+execute:
+  enabled: false
+---
+
+[返回期末复习入口](/posts/20261229-calculus-final-review/)
+
+[打印试题](/assets/exams/calculus-final/2021-2022/questions.pdf) · [参考解析 PDF](/assets/exams/calculus-final/2021-2022/solutions.pdf)
+
+题目及参考解析按上传资料整理。网页保留原资料的表达，公式排版可对照 PDF 阅读。
+
+## 试题
+
+
+（本卷共 12 题） · 试题
+
+**1．** 求反常积分∫<sub>0</sub><sup>+∞</sup>e<sup>−√x</sup>dx。
+
+**2．** 求极限lim<sub>x→+∞</sub>[ (x⁷ + x⁶)<sup>$\frac{1}{7}$</sup> −(x⁷ −x⁶)<sup>$\frac{1}{7}$</sup> ]。
+
+**3．** 求不定积分∫$\frac{1 + \sin  x}{(1 + \cos  x)\sin  x}$ dx，x ∈(0, $\frac{\pi }{2}$)。
+
+**4．** (1) 当x &gt; 0 时，证明x −$\frac{x^{2}}{2}$ &lt; ln(1 + x) &lt; x；(2) 求lim<sub>n→∞</sub>(1 + $\frac{1}{n^{2}}$)(1 + $\frac{2}{n^{2}}$)…(1 + $\frac{n}{n^{2}}$)。
+
+**5．** 求曲线y = $\frac{e^{x} + e^{−x}}{2}$ 在区间[0,1] 上的长度。
+
+**6．** 设函数f(x) = ln cos x，令f(x) = a<sub>₀</sub> + a<sub>₁</sub>x + a<sub>₂</sub>x² + a<sub>₃</sub>x³ + a<sub>₄</sub>x⁴ + o(x⁴)，x →0。试计算a<sub>₀</sub>，a<sub>₁</sub>，a<sub>₂</sub>，a<sub>₃</sub>，a<sub>₄</sub> 的值。
+
+**7．** 求f(x) = −3x<sup>5</sup> + 5x<sup>3</sup> + 2 的极值。
+
+**8．** 由参数方程x = e<sup>t</sup>cos t，y = e<sup>t</sup>sin t 确定函数y = y(x)，试求$\frac{dy}{dx}$、$\frac{d^{2}y}{dx^{2}}$，其中t ∈(0, $\frac{\pi }{4}$)。
+
+**9．** 已知函数f(x) 在(0, +∞) 上连续，且有唯一极值点x<sub>₀</sub>。若x<sub>₀</sub> 为极大值点，证明f(x<sub>₀</sub>) 为f(x) 的最大值。
+
+**10．** 已知函数f(x) 在[0, +∞) 上连续，在(0, +∞) 上可导，f(0) &lt; 0，且对∀x &gt; 0，f′(x) &gt; 1。求证：f(x) 在[0, +∞) 上有唯一零点。
+
+**11．** 函数f(x) 在(0,1) 上有定义，且对任意0 &lt; x<sub>₁</sub> &lt; x<sub>₂</sub> &lt; x<sub>₃</sub> &lt; 1，有$\frac{f(x_{_{2}}) −f(x_{_{1}})}{x_{_{2}} −x_{_{1}}}$ ≥$\frac{f(x_{_{3}}) −f(x_{_{1}})}{x_{_{3}} −x_{_{1}}}$ ≥$\frac{f(x_{_{3}}) −f(x_{_{2}})}{x_{_{3}} −x_{_{2}}}$ 成立。对∀n ∈N+，令a<sub>ₙ</sub> = (n + 2)[ f($\frac{1}{2}$) −f($\frac{1}{2}$ −$\frac{1}{n+ 2}$) ]，求证：数列{a<sub>ₙ</sub>} 收敛。
+
+**12．** 设f(x) 在[0,1] 上连续，且∀x ∈[0,1]，有∫<sub>x</sub><sup>1</sup> f(t)dt ≥$\frac{1 −x^{3}}{2}$ 成立。求证：∫<sub>0</sub><sup>1</sup>[f(t)]²dt ≥$\frac{5}{12}$。
+
+## 参考答案与解析
+
+
+2021-2022 学年 · 参考答案与解析
+
+## 1.
+
+**【答案】** 2
+
+**【解析】** 令u = √x，x = u²，dx = 2u du：原式= ∫<sub>0</sub><sup>+∞</sup>2u e<sup>−u</sup>du = 2·Γ(2) = 2·1 = 2。
+
+## 2.
+
+**【答案】** $\frac{2}{7}$
+
+**【解析】** 提出x：(x⁷ ± x⁶)<sup>$\frac{1}{7}$</sup> = x($\frac{1 \pm  1}{x}$)<sup>$\frac{1}{7}$</sup> = x[$\frac{1 \pm  1}{7x}$ + o($\frac{1}{x}$)]。
+
+- 相减得x·[$\frac{2}{7x}$ + o($\frac{1}{x}$)] →$\frac{2}{7}$。
+
+## 3.
+
+**【答案】** ($\frac{1}{2}$)ln tan($\frac{x}{2}$) + tan($\frac{x}{2}$) + ($\frac{1}{4}$)tan²($\frac{x}{2}$) + C
+
+**【解析】** 令t = tan($\frac{x}{2}$)：sin x = $\frac{2t}{1 + t^{2}}$，cos x = $\frac{1 −t^{2}}{1 + t^{2}}$，dx = $\frac{2dt}{1 + t^{2}}$。
+
+- 1 + sin x = $\frac{(1 + t)^{2}}{1 + t^{2}}$，1 + cos x = $\frac{2}{1 + t^{2}}$，代入化简得被积式= $\frac{(1 + t)^{2}}{2t}$ dt。
+
+- ∫$\frac{1 + 2t + t^{2}}{2t}$ dt = ($\frac{1}{2}$)ln t + t + $\frac{t^{2}}{4}$ + C，回代t = tan($\frac{x}{2}$) 即得。
+
+## 4.
+
+**【答案】** (2) √e
+
+**【解析】** (1) 设g(x) = ln(1 + x) −x + $\frac{x^{2}}{2}$，g′(x) = $\frac{1}{1 + x}$ −1 + x = $\frac{x^{2}}{1 + x}$ ≥0，g(0) = 0，故g(x) &gt;0；设h(x) = x −ln(1 + x)，h′(x) = $\frac{x}{1 + x}$ &gt; 0，h(0) = 0，故h(x) &gt; 0。
+
+- (2) 取对数：ln P<sub>ₙ</sub> = Σ<sub>k=1</sub><sup>n</sup> ln(1 + $\frac{k}{n^{2}}$)。由(1)：$\frac{k}{n^{2}}$ −$\frac{k^{2}}{2n^{4}}$ &lt; ln(1 + $\frac{k}{n^{2}}$) &lt; $\frac{k}{n^{2}}$。
+
+- Σ $\frac{k}{n^{2}}$ = $\frac{n(n+1)}{2n^{2}}$ →$\frac{1}{2}$；Σ $\frac{k^{2}}{2n^{4}}$ ≤$\frac{n^{3}}{2n^{4}}$ →0。故ln P<sub>ₙ</sub> →$\frac{1}{2}$，P<sub>ₙ</sub> →√e。
+
+## 5.
+
+**【答案】** $\frac{e −e^{−1}}{2}$
+
+**【解析】** y′ = $\frac{e^{x} −e^{−x}}{2}$，1 + y′² = ($\frac{e^{x} + e^{−x}}{2}$)²，故√(1 + y′²) = $\frac{e^{x} + e^{−x}}{2}$。
+
+- s = ∫<sub>0</sub><sup>1</sup>$\frac{e^{x} + e^{−x}}{2}$ dx = $\frac{e −1 + 1 −e^{−1}}{2}$ = $\frac{e −e^{−1}}{2}$。
+
+## 6.
+
+**【答案】** a<sub>₀</sub> = 0，a<sub>₁</sub> = 0，a<sub>₂</sub> = −$\frac{1}{2}$，a<sub>₃</sub> = 0，a<sub>₄</sub> = −$\frac{1}{12}$
+
+**【解析】** cos x = 1 −$\frac{x^{2}}{2}$ + $\frac{x^{4}}{24}$ + o(x⁴)，令u = −$\frac{x^{2}}{2}$ + $\frac{x^{4}}{24}$。
+
+- ln cos x = u −$\frac{u^{2}}{2}$ + o(u²) = (−$\frac{x^{2}}{2}$ + $\frac{x^{4}}{24}$) −($\frac{x^{4}}{8}$) + o(x⁴) = −$\frac{x^{2}}{2}$ −$\frac{x^{4}}{12}$ + o(x⁴)。
+
+- 逐项对比：a<sub>₀</sub> = 0，a<sub>₁</sub> = 0，a<sub>₂</sub> = −$\frac{1}{2}$，a<sub>₃</sub> = 0，a<sub>₄</sub> = −$\frac{1}{12}$。
+
+## 7.
+
+**【答案】** 极小值f(−1) = 0；极大值f(1) = 4（x = 0 不是极值点）
+
+**【解析】** f′(x) = −15x⁴ + 15x² = −15x²(x² −1)，驻点x = 0，±1。
+
+- 符号：x &lt; −1 时f′ &lt; 0；−1 &lt; x &lt; 0 时f′ &gt; 0；0 &lt; x &lt; 1 时f′ &gt; 0；x &gt; 1 时f′ &lt; 0。
+
+- 故x = −1 为极小值点，f(−1) = 3 −5 + 2 = 0；x = 1 为极大值点，f(1) = −3 + 5 + 2 = 4；x = 0 两侧同号，非极值点。
+
+## 8.
+
+**【答案】** $\frac{dy}{dx}$ = $\frac{\cos  t + \sin  t}{\cos  t −\sin  t}$；$\frac{d^{2}y}{dx^{2}}$ = $\frac{2}{ e^{t}(\cos  t −\sin  t)^{3} }$
+
+**【解析】** $\frac{dx}{dt}$ = e<sup>t</sup>(cos t −sin t)，$\frac{dy}{dt}$ = e<sup>t</sup>(sin t + cos t)，故$\frac{dy}{dx}$ = $\frac{\cos  t + \sin  t}{\cos  t −\sin  t}$。
+
+- $\frac{d}{dt[\frac{\cos  t + \sin  t}{\cos  t −\sin  t}]}$ = $\frac{(\cos  t −\sin  t)^{2} + (\cos  t + \sin  t)^{2}}{\cos  t −\sin  t}$² = $\frac{2}{\cos  t −\sin  t}$²。
+
+- $\frac{d^{2}y}{dx^{2}}$ = $\frac{\frac{2}{\cos  t −\sin  t}^{2}}{e^{t}(\cos  t −\sin  t)}$ = $\frac{2}{e^{t}(\cos  t −\sin  t)^{3}}$。
+
+## 9.
+
+**【答案】** 反证：若另有一点函数值更大，区间内必再出现一个极大值点，与唯一性矛盾
+
+**【解析】** 反设存在x<sub>₁</sub> ≠x<sub>₀</sub> 使f(x<sub>₁</sub>) &gt; f(x<sub>₀</sub>)。不妨设x<sub>₁</sub> &gt; x<sub>₀</sub>（x<sub>₁</sub> &lt; x<sub>₀</sub> 同理）。
+
+- 因x<sub>₀</sub> 为极大值点，存在ε &gt; 0 使x ∈(x<sub>₀</sub>, x<sub>₀</sub> + ε) 时f(x) &lt; f(x<sub>₀</sub>)。
+
+- 在闭区间[x<sub>₀</sub>, x<sub>₁</sub>] 上f 连续，取到最大值M ≥f(x<sub>₁</sub>) &gt; f(x<sub>₀</sub>)，且最大值点x* 满足x* ∈(x<sub>₀</sub>, x<sub>₁</sub>) 为内点→x* 是f的一个极大值点，x* ≠x<sub>₀</sub>，与x<sub>₀</sub> 是唯一极值点矛盾。
+
+- 故f(x) ≤f(x<sub>₀</sub>) 对一切x 成立，f(x<sub>₀</sub>) 为最大值。
+
+## 10.
+
+**【答案】** f′ &gt; 1 ⇒严格增且f(x) ≥f(0) + x →+∞，结合零点定理
+
+**【解析】** 由Lagrange 中值定理，x &gt; 0 时f(x) −f(0) = f′(ξ)x &gt; x，故f(x) &gt; f(0) + x。取x 足够大（x &gt;−f(0)）即有f(x) &gt; 0，而f(0) &lt; 0，由零点定理f 在(0, +∞) 内至少有一个零点。
+
+- 又f′(x) &gt; 1 &gt; 0 ⇒f 在[0,+∞) 上严格单调递增，故零点至多一个。综上恰有一个零点。
+
+## 11.
+
+**【答案】** a<sub>ₙ</sub> 是f 在[$\frac{1}{2}$ −$\frac{1}{n+2}$, $\frac{1}{2}$] 上的割线斜率，随区间缩短单调递增且有上界
+
+**【解析】** 记h<sub>ₙ</sub> = $\frac{1}{n+2}$，则a<sub>ₙ</sub> = $\frac{f(\frac{1}{2}) −f(\frac{1}{2} −h_{_{n}})}{h_{_{n}}}$ 是区间[$\frac{1}{2}$ −h<sub>ₙ</sub>, $\frac{1}{2}$] 上的割线斜率（左端点随n 增大而右移、区间变短）。
+
+- 由斜率单调性条件（x<sub>₁</sub> &lt; x<sub>₂</sub> &lt; x<sub>₃</sub> 时左段斜率≥右段斜率，即斜率随区间右移而不增），当h 减小时斜率不减：对n &lt; m，区间[$\frac{1}{2}$ −h<sub>ₘ</sub>, $\frac{1}{2}$] ⊂[$\frac{1}{2}$ −h<sub>ₙ</sub>, $\frac{1}{2}$]，按条件a<sub>ₙ</sub> ≤a<sub>ₘ</sub>。故{a<sub>ₙ</sub>} 单调递增。
+
+- 有上界：取x<sub>₁</sub> = $\frac{1}{2}$ −$\frac{1}{3?}$ 直接取左端点$\frac{1}{4}$ 与$\frac{1}{2}$ 及$\frac{1}{2}$−h<sub>ₙ</sub> 比较可得a<sub>ₙ</sub> ≤$\frac{f(\frac{1}{2}) −f(\frac{1}{4})}{\frac{1}{4}}$（当h<sub>ₙ</sub> &lt; $\frac{1}{4}$），此为上界（常数）。
+
+- 由单调有界定理，{a<sub>ₙ</sub>} 收敛。
+
+## 12.
+
+**【答案】** 对x 积分得∫<sub>₀</sub><sup>¹</sup> tf(t)dt ≥$\frac{3}{8}$，再用带权Cauchy–Schwarz 得∫f² ≥$\frac{27}{64}$ &gt; $\frac{5}{12}$
+
+**【解析】** 将条件对x 在[0,1] 上积分：左边∫<sub>₀</sub><sup>¹</sup>∫<sub>ₓ</sub><sup>¹</sup> f(t)dt dx = ∫<sub>₀</sub><sup>¹</sup> t f(t)dt（交换积分次序）；右边∫<sub>₀</sub><sup>¹</sup> $\frac{1 −x^{3}}{2}$ dx = $\frac{3}{8}$。故∫<sub>₀</sub><sup>¹</sup> t f(t)dt ≥$\frac{3}{8}$。
+
+- 由Cauchy–Schwarz：|∫<sub>₀</sub><sup>¹</sup> t f(t)dt|² ≤(∫<sub>₀</sub><sup>¹</sup> t²dt)(∫<sub>₀</sub><sup>¹</sup> f²dt) = ($\frac{1}{3}$)∫<sub>₀</sub><sup>¹</sup> f²dt。
+
+- 于是∫<sub>₀</sub><sup>¹</sup> f²dt ≥3·($\frac{3}{8}$)² = $\frac{27}{64}$ = $\frac{81}{192}$ &gt; $\frac{80}{192}$ = $\frac{5}{12}$。得证。

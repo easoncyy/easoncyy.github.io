@@ -1,0 +1,222 @@
+---
+title: "2025-2026 学年微积分（甲）Ⅰ期末归档"
+date: '2026-12-29'
+category-path: [MATH, CALCULUS, 历年卷, 期末]
+categories: [期末, 历年卷]
+execute:
+  enabled: false
+---
+
+[返回期末复习入口](/posts/20261229-calculus-final-review/)
+
+[打印试题](/assets/exams/calculus-final/2025-2026/questions.pdf) · [参考解析 PDF](/assets/exams/calculus-final/2025-2026/solutions.pdf)
+
+题目及参考解析按上传资料整理。网页保留原资料的表达，公式排版可对照 PDF 阅读。
+
+## 试题
+
+
+（本卷共 15 题） · 试题
+
+**1．** 曲线y = $\frac{(x + 1)(x + 2)(x + 3)}{(x + 4)(x + 5)}$ 的斜渐近线方程为______。
+
+**2．** 曲线{ x = $\frac{3t}{1 + t^{3}}$，y = $\frac{3t^{2}}{1 + t^{3}}$ } 在t = 1 对应点处的切线方程为______。
+
+**3．** 当x →0 时，tan(tan x) −x 与ax<sup>b</sup> 是等价无穷小，则a = ______，b = ______。
+
+**4．** 已知曲线C 在极坐标下的方程为r = 2cos 5θ（$\frac{3\pi }{10}$ ≤θ ≤$\frac{\pi }{2}$），则C 围成的有界区域的面积为______。
+
+**5．** ∫<sub>0</sub><sup>π</sup> $\frac{\cos  5x}{\cos  x}$ dx = ______。
+
+**6．** 设函数y = y(x) 由x = ye<sup>y</sup>（y &gt; −1）确定，则y″(0) = ______。
+
+**7．** 已知f(x) = $\frac{1}{1 + x + x^{2}}$，则f<sup>(4)</sup>(0) = ______。
+
+**8．** 曲线y = 4 −x² 与x 轴围成的有界区域绕x 轴旋转所得旋转体的体积为______。
+
+**9．** 计算函数极限lim<sub>x→0</sub>($\frac{1}{\sin ^{2}x}$ −$\frac{1}{x^{2}}$)。
+
+**10．** 求曲线{ x = t −cos t，y = 1 + sin t }（0 ≤t ≤π）的弧长。
+
+**11．** 计算$\frac{x}{√(1 + x^{2})}$ 的导数，并求不定积分∫$\frac{\ln  x}{(1 + x^{2})^{\frac{3}{2}}}$ dx。
+
+**12．** 已知反常积分∫<sub>0</sub><sup>+∞</sup>$\frac{\sin  x}{x}$ dx = $\frac{\pi }{2}$，计算反常积分I<sub>₁</sub> = ∫<sub>0</sub><sup>+∞</sup>$\frac{\sin ^{2}x}{x^{2}}$ dx，I<sub>₂</sub> = ∫<sub>0</sub><sup>+∞</sup>$\frac{\sin ^{3}x}{x^{3}}$ dx。
+
+**13．** 设t &gt; 1，平面有界区域D 由曲线y = $\frac{\ln  x}{x^{2}}$ 与直线x = t、x = 2t 及x 轴围成。记D 的面积为S(t)，求S(t) 的最大值。
+
+**14．** (1) 当x ∈(0, $\frac{\pi }{2}$] 时，证明x &gt; (1 + $\frac{x^{2}}{6}$)sin x；(2) 设数列{a<sub>ₙ</sub>} 满足a<sub>₁</sub> = 1，且a<sub>n+1</sub> = sin(a<sub>ₙ</sub>)，证明a<sub>2026</sub> &lt; $\frac{1}{26}$。
+
+**15．** 设a<sub>ₙ</sub> = Σ<sub>k=1</sub><sup>2n</sup> $\frac{(−1)^{k−1}}{k}$，计算lim<sub>n→+∞</sub>n²(e<sup>aₙ₊₁</sup> −e<sup>aₙ</sup>)。
+
+## 参考答案与解析
+
+
+2025-2026 学年 · 参考答案与解析
+
+## 1.
+
+**【答案】** y = x −3
+
+**【解析】** 分子= x³ + 6x² + 11x + 6，分母= x² + 9x + 20。
+
+- k = lim<sub>x→∞</sub>$\frac{y}{x}$ = 1；y −x = $\frac{(x^{3} + 6x^{2} + 11x + 6) −x(x^{2} + 9x + 20)}{x^{2} + 9x + 20}$ = $\frac{−3x^{2} −9x + 6}{x^{2}+ 9x + 20}$ →−3。
+
+- 故斜渐近线为y = x −3。
+
+## 2.
+
+**【答案】** x + y = 3（即y = −x + 3）
+
+**【解析】** t = 1 时x = $\frac{3}{2}$，y = $\frac{3}{2}$。
+
+- $\frac{dx}{dt}$ = $\frac{3(1 −2t^{3})}{1 + t^{3}}$²，t = 1 时为−$\frac{3}{4}$；$\frac{dy}{dt}$ = $\frac{6t −3t^{4}}{1 + t^{3}}$²，t = 1 时为$\frac{3}{4}$。
+
+- 斜率= $\frac{\frac{3}{4}}{−\frac{3}{4}}$ = −1，切线：y −$\frac{3}{2}$ = −(x −$\frac{3}{2}$)，即x + y = 3。
+
+## 3.
+
+**【答案】** a = $\frac{2}{3}$，b = 3
+
+**【解析】** tan u = u + $\frac{u^{3}}{3}$ + o(u³)，u = tan x = x + $\frac{x^{3}}{3}$ + o(x³)。
+
+- tan(tan x) = u + $\frac{u^{3}}{3}$ + o(u³) = (x + $\frac{x^{3}}{3}$) + ($\frac{1}{3}$)(x³ + o(x³)) + o(x³) = x + ($\frac{2}{3}$)x³ + o(x³)。
+
+- 故tan(tan x) −x ~ ($\frac{2}{3}$)x³，a = $\frac{2}{3}$，b = 3。
+
+## 4.
+
+**【答案】** $\frac{\pi }{5}$
+
+**【解析】** $\frac{3\pi }{10}$ ≤θ ≤$\frac{\pi }{2}$ 时5θ ∈[$\frac{3\pi }{2}$, $\frac{5\pi }{2}$]，r = 2cos 5θ ≥0，恰好扫出一个完整花瓣（cos²5θ 的周期为$\frac{\pi }{5}$，区间长度$\frac{\pi }{2}$ −$\frac{3\pi }{10}$ = $\frac{\pi }{5}$ 恰为一个周期）。
+
+- A = ($\frac{1}{2}$)∫<sub>$\frac{3\pi }{10}$</sub><sup>$\frac{\pi }{2}$</sup> 4cos²5θ dθ = 2∫<sub>$\frac{3\pi }{10}$</sub><sup>$\frac{\pi }{2}$</sup> $\frac{1 + \cos  10\theta }{2}$ dθ = ∫<sub>$\frac{3\pi }{10}$</sub><sup>$\frac{\pi }{2}$</sup>(1 + cos 10θ)dθ。
+
+- = [θ + ($\frac{1}{10}$)sin 10θ]<sub>$\frac{3\pi }{10}$</sub><sup>$\frac{\pi }{2}$</sup> = ($\frac{\pi }{2}$ −$\frac{3\pi }{10}$) + 0 = $\frac{\pi }{5}$。
+
+## 5.
+
+**【答案】** π
+
+**【解析】** 由cos 5x = 16cos⁵x −20cos³x + 5cos x，得$\frac{\cos  5x}{\cos  x}$ = 16cos⁴x −20cos²x + 5（x = $\frac{\pi }{2}$ 处为可去间断点，等式对x ≠$\frac{\pi }{2}$ 成立，积分不受影响）。
+
+- ∫<sub>0</sub><sup>π</sup>cos²x dx = $\frac{\pi }{2}$，∫<sub>0</sub><sup>π</sup>cos⁴x dx = $\frac{3\pi }{8}$，∫<sub>0</sub><sup>π</sup>dx = π。
+
+- 原式= 16·($\frac{3\pi }{8}$) −20·($\frac{\pi }{2}$) + 5π = 6π −10π + 5π = π。
+
+## 6.
+
+**【答案】** −2
+
+**【解析】** x = 0 时ye<sup>y</sup> = 0，结合y &gt; −1 得y(0) = 0。
+
+- 两边对x 求导：1 = e<sup>y</sup>(1 + y)y′，故y′ = $\frac{e^{−y}}{1 + y}$，y′(0) = 1。
+
+- 再求导：y″ = −$\frac{e^{−y}y' }{1 + y}$ −$\frac{e^{−y}y' }{1 + y}$² = −$\frac{e^{−y}y' (2 + y)}{1 + y}$²。代y = 0，y′ = 1：y″(0) = −2。
+
+## 7.
+
+**【答案】** −24
+
+**【解析】** $\frac{1}{1 + x + x^{2}}$ = $\frac{1 −x}{1 −x^{3}}$ = (1 −x)(1 + x³ + x⁶ + …) = 1 −x + x³ −x⁴ + x⁶ −x⁷ + …
+
+- x⁴ 项系数为−1，而$\frac{f^{(4)}(0)}{4!}$ 即为x⁴ 的系数，故f<sup>(4)</sup>(0) = 4!·(−1) = −24。
+
+## 8.
+
+**【答案】** $\frac{512\pi }{15}$
+
+**【解析】** V = π∫<sub>−2</sub><sup>2</sup>(4 −x²)²dx = 2π∫<sub>0</sub><sup>2</sup>(16 −8x² + x⁴)dx = 2π[16x −($\frac{8}{3}$)x³ + $\frac{x^{5}}{5}$]<sub>0</sub><sup>2</sup>
+
+- = 2π(32 −$\frac{64}{3}$ + $\frac{32}{5}$) = 2π·($\frac{256}{15}$) = $\frac{512\pi }{15}$。
+
+## 9.
+
+**【答案】** $\frac{1}{3}$
+
+**【解析】** 通分：原式= lim<sub>x→0</sub>$\frac{x^{2} −\sin ^{2}x}{x^{2}\sin ^{2}x}$。
+
+- 分子= (x −sin x)(x + sin x) ~ ($\frac{x^{3}}{6}$)(2x) = $\frac{x^{4}}{3}$，分母x²sin²x ~ x⁴。
+
+- 极限= $\frac{1}{3}$。
+
+## 10.
+
+**【答案】** 4√2
+
+**【解析】** x′ = 1 + sin t，y′ = cos t，ds = √((1 + sin t)² + cos²t)dt = √(2 + 2sin t)dt。
+
+- 1 + sin t = (sin($\frac{t}{2}$) + cos($\frac{t}{2}$))²，$\frac{t}{2}$ ∈[0, $\frac{\pi }{2}$] 时sin($\frac{t}{2}$) + cos($\frac{t}{2}$) &gt; 0，故ds = √2·[sin($\frac{t}{2}$) +cos($\frac{t}{2}$)]dt。
+
+- s = √2∫<sub>0</sub><sup>π</sup>[sin($\frac{t}{2}$) + cos($\frac{t}{2}$)]dt = √2[−2cos($\frac{t}{2}$) + 2sin($\frac{t}{2}$)]<sub>0</sub><sup>π</sup> = √2[(0 + 2) −(−2 + 0)] = 4√2。
+
+## 11.
+
+**【答案】** [$\frac{x}{√(1 + x^{2})}$]′ = $\frac{1}{(1 + x^{2})^{\frac{3}{2}}}$；∫$\frac{\ln  x}{(1 + x^{2})^{\frac{3}{2}}}$ dx = $\frac{x \ln  x}{√(1 + x^{2})}$ −ln(x + √(1 + x²))+ C
+
+**【解析】** [$\frac{x}{√(1 + x^{2})}$]′ = $\frac{√(1 + x^{2}) −x\cdot \frac{x}{√(1 + x^{2})}}{1 + x^{2}}$ = $\frac{1}{(1 + x^{2})^{\frac{3}{2}}}$。
+
+- 所以∫$\frac{\ln  x}{(1 + x^{2})^{\frac{3}{2}}}$ dx = ∫ln x d[ $\frac{x}{√(1 + x^{2})}$ ] = $\frac{x \ln  x}{√(1 + x^{2})}$ −∫($\frac{x}{√(1 + x^{2})}$)·($\frac{1}{x}$)dx。
+
+- = $\frac{x \ln  x}{√(1 + x^{2})}$ −∫$\frac{dx}{√(1 + x^{2})}$ = $\frac{x \ln  x}{√(1 + x^{2})}$ −ln(x + √(1 + x²)) + C（x &gt; 0）。
+
+## 12.
+
+**【答案】** I<sub>₁</sub> = $\frac{\pi }{2}$；I<sub>₂</sub> = $\frac{3\pi }{8}$
+
+**【解析】** I<sub>₁</sub>：分部积分（u = sin²x，dv = $\frac{dx}{x^{2}}$）：I<sub>₁</sub> = [−$\frac{\sin ^{2}x}{x}$]<sub>0</sub><sup>+∞</sup>+ ∫<sub>0</sub><sup>+∞</sup>$\frac{\sin  2x}{x}$ dx = 0 + $\frac{\pi }{2}$ =$\frac{\pi }{2}$。
+
+- I<sub>₂</sub>：分部积分（u = sin³x，dv = $\frac{dx}{x^{3}}$，v = −$\frac{1}{2x^{2}}$）：I<sub>₂</sub> = [−$\frac{\sin ^{3}x}{2x^{2}}$]<sub>0</sub><sup>+∞</sup>+ ($\frac{3}{2}$)∫<sub>0</sub><sup>+∞</sup>$\frac{\sin ^{2}x\cdot \cos  x}{x^{2}}$ dx = ($\frac{3}{2}$)∫<sub>0</sub><sup>+∞</sup>$\frac{\sin ^{2}x \cos  x}{x^{2}}$ dx。
+
+- 由sin²x cos x = $\frac{\cos  x −\cos  3x}{4}$，得I<sub>₂</sub> = ($\frac{3}{8}$)∫<sub>0</sub><sup>+∞</sup>$\frac{\cos  x −\cos  3x}{x^{2}}$ dx。
+
+- 而cos x −cos 3x = ∫<sub>1</sub><sup>3</sup> x sin(tx)dt，故∫<sub>0</sub><sup>+∞</sup>$\frac{\cos  x −\cos  3x}{x^{2}}$ dx = ∫<sub>1</sub><sup>3</sup>dt ∫<sub>0</sub><sup>+∞</sup>$\frac{\sin  tx}{x}$ dx = ∫<sub>1</sub><sup>3</sup>($\frac{\pi }{2}$)dt= π。
+
+- 所以I<sub>₂</sub> = ($\frac{3}{8}$)·π = $\frac{3\pi }{8}$。
+
+## 13.
+
+**【答案】** 当t = 2 时S(t) 取最大值$\frac{1}{4}$
+
+**【解析】** ∫$\frac{\ln  x}{x^{2}}$ dx = −$\frac{\ln  x + 1}{x}$，故S(t) = ∫<sub>t</sub><sup>2t</sup> $\frac{\ln  x}{x^{2}}$ dx = $\frac{\ln  t + 1}{t}$ −$\frac{\ln  2t + 1}{2t}$ = $\frac{\ln  t + 1−\ln  2}{2t}$。
+
+- S′(t) = $\frac{ (\frac{1}{t})\cdot 2t −2(\ln  t + 1 −\ln  2) }{4t^{2}}$ = $\frac{2 −2\ln  t −2 + 2\ln  2}{4t^{2}}$ = $\frac{\ln  2 −\ln  t}{2t^{2}}$。
+
+- t ∈(1,2) 时S′ &gt; 0，t &gt; 2 时S′ &lt; 0，故t = 2 为唯一极大值点也是最大值点（t &gt; 1 范围内）。
+
+- S(2) = $\frac{\ln  2 + 1 −\ln  2}{4}$ = $\frac{1}{4}$。
+
+## 14.
+
+**【答案】** (1) 令f(x) = x −(1 + $\frac{x^{2}}{6}$)sin x，求导三次得f‴ = x sin x + ($\frac{x^{2}}{6}$)cos x &gt; 0，逐次回推f″ &gt;0，f′ &gt; 0，f &gt; 0；(2) 由(1) 得$\frac{1}{a_{n+1}^{2}}$ &gt; $\frac{1}{a_{_{n}}^{2}}$ + $\frac{1}{3}$，累加得$\frac{1}{a_{_{2}}026^{2}}$ &gt; 1 + $\frac{2025}{3}$ = 676
+
+**【解析】** (1) 令f(x) = x −(1 + $\frac{x^{2}}{6}$)sin x，则f(0) = 0。
+
+- f′(x) = 1 −($\frac{x}{3}$)sin x −(1 + $\frac{x^{2}}{6}$)cos x，f′(0) = 0；
+
+- f″(x) = ($\frac{2}{3}$)sin x −($\frac{2x}{3}$)cos x + ($\frac{x^{2}}{6}$)sin x，f″(0) = 0；
+
+- f‴(x) = ($\frac{2}{3}$)cos x −($\frac{2}{3}$)cos x + ($\frac{2x}{3}$)sin x + ($\frac{x}{3}$)sin x + ($\frac{x^{2}}{6}$)cos x = x sin x + ($\frac{x^{2}}{6}$)cos x。
+
+- x ∈(0, $\frac{\pi }{2}$] 时sin x &gt; 0，cos x ≥0，故f‴(x) &gt; 0。于是f″ 在[0, $\frac{\pi }{2}$] 上严格增，f″(x) &gt; f″(0) = 0；同理f′严格增，f′(x) &gt; 0；f 严格增，f(x) &gt; f(0) = 0。
+
+- 即x &gt; (1 + $\frac{x^{2}}{6}$)sin x。
+
+- (2) 由0 &lt; a<sub>₁</sub> = 1 &lt; $\frac{\pi }{2}$ 及sin 的性质，归纳可得0 &lt; a<sub>ₙ</sub> ≤1 &lt; $\frac{\pi }{2}$ 对一切n 成立，且a<sub>n+1</sub> = sin a<sub>ₙ</sub> &lt; a<sub>ₙ</sub>（x &gt;0 时sin x &lt; x）。
+
+- 在(1) 中取x = a<sub>ₙ</sub> ∈(0, $\frac{\pi }{2}$]：a<sub>ₙ</sub> &gt; (1 + $\frac{a_{_{n}}^{2}}{6}$)a<sub>n+1</sub>，即a<sub>n+1</sub> &lt; $\frac{a_{_{n}}}{1 + \frac{a_{_{n}}^{2}}{6}}$，取倒数平方：
+
+- $\frac{1}{a_{n+1}^{2}}$ &gt; $\frac{(1 + \frac{a_{_{n}}^{2}}{6})^{2}}{a_{_{n}}^{2}}$ = $\frac{1}{a_{_{n}}^{2}}$ + $\frac{1}{3}$ + $\frac{a_{_{n}}^{2}}{36}$ &gt; $\frac{1}{a_{_{n}}^{2}}$ + $\frac{1}{3}$。
+
+- 累加得$\frac{1}{a_{_{n}}^{2}}$ &gt; $\frac{1}{a_{_{1}}^{2}}$ + $\frac{n −1}{3}$ = 1 + $\frac{n −1}{3}$。取n = 2026：$\frac{1}{a_{_{2}}026^{2}}$ &gt; 1 + $\frac{2025}{3}$ = 676 = 26²，故a<sub>₂</sub>026 &lt; $\frac{1}{26}$。
+
+## 15.
+
+**【答案】** $\frac{1}{2}$
+
+**【解析】** 先求a<sub>ₙ</sub> 的极限：a<sub>ₙ</sub> = ∫<sub>0</sub><sup>1</sup> Σ<sub>k=1</sub><sup>2n</sup>(−t)<sup>k−1</sup>dt = ∫<sub>0</sub><sup>1</sup> $\frac{1 −t^{2n}}{1 + t}$dt →∫<sub>0</sub><sup>1</sup> $\frac{dt}{1 + t}$ = ln 2，故e<sup>aₙ</sup>→2。
+
+- a<sub>n+1</sub> −a<sub>ₙ</sub> = $\frac{1}{2n + 1}$ −$\frac{1}{2n + 2}$ = $\frac{1}{(2n + 1)(2n + 2)}$，记δ<sub>ₙ</sub>，则n²δ<sub>ₙ</sub> = $\frac{n^{2}}{(2n + 1)(2n + 2)}$ →$\frac{1}{4}$。
+
+- e<sup>aₙ₊₁</sup> −e<sup>aₙ</sup> = e<sup>aₙ</sup>(e<sup>δₙ</sup> −1)，而δ<sub>ₙ</sub> →0 时e<sup>δₙ</sup> −1 ~ δ<sub>ₙ</sub>。
+
+- 故n²(e<sup>aₙ₊₁</sup> −e<sup>aₙ</sup>) = e<sup>aₙ</sup>·$\frac{e^{\delta _{n}} −1}{\delta _{_{n}}}$·n²δ<sub>ₙ</sub> →2·1·($\frac{1}{4}$) = $\frac{1}{2}$。

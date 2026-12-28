@@ -1,0 +1,184 @@
+---
+title: "2018-2019 学年微积分（甲）Ⅰ期末归档"
+date: '2026-12-29'
+category-path: [MATH, CALCULUS, 历年卷, 期末]
+categories: [期末, 历年卷]
+execute:
+  enabled: false
+---
+
+[返回期末复习入口](/posts/20261229-calculus-final-review/)
+
+[打印试题](/assets/exams/calculus-final/2018-2019/questions.pdf) · [参考解析 PDF](/assets/exams/calculus-final/2018-2019/solutions.pdf)
+
+题目及参考解析按上传资料整理。网页保留原资料的表达，公式排版可对照 PDF 阅读。
+
+## 试题
+
+
+（本卷共 14 题） · 试题
+
+**1．** 对∀n ∈Z+，设a<sub>ₙ</sub> = (1 + $\frac{1}{n}$)<sup>n</sup>，b<sub>ₙ</sub> = (1 + $\frac{1}{n}$)<sup>n+1</sup>，且已知数列{a<sub>ₙ</sub>} 严格单调递增，数列{b<sub>ₙ</sub>} 严格单调递减。试用e 的定义证明不等式：∀n ∈Z+，有$\frac{1}{n+1}$ &lt; ln(1 + $\frac{1}{n}$) &lt; $\frac{1}{n}$。
+
+**2．** 求极限lim<sub>x→0</sub> $\frac{ (3 + 2x)^{x} −3^{x} }{\arcsin (x^{2})}$。
+
+**3．** 设f(x) = $\frac{1}{1 + (\frac{1}{2})x^{2}}$，求f<sup>(2019)</sup>(0)。
+
+**4．** 设有函数f(x) = $\frac{e^{x} −1}{x}$（x ≠0），f(0) = 1。令f(x) = B<sub>₀</sub> + ($\frac{B_{_{1}}}{1!}$)x + ($\frac{B_{_{2}}}{2!}$)x² + … + ($\frac{B_{_{n}}}{n!}$)x<sup>n</sup>+ o(x<sup>n</sup>)（n 为某个大于等于3 的正整数），试计算B<sub>₀</sub>，B<sub>₁</sub>，B<sub>₂</sub> 的值。
+
+**5．** 设f(x) = x<sup>$\frac{1}{x}$</sup>，x &gt; 0，求f(x) 在(0, +∞) 上的最大值。
+
+**6．** 设函数y = y(x) 在x = 0 的某个邻域内一阶可导，且满足lim<sub>x→0</sub>(1 + x + $\frac{y(x)}{x}$)<sup>$\frac{1}{x}$</sup> = e<sup>2019</sup>，求y(0)，y′(0)，y″(0)。
+
+**7．** 设可微函数y = y(x) 满足方程x³ + y³ + 3xy = 1，求dy|<sub>x=1</sub>。
+
+**8．** 求不定积分∫x·$\frac{\ln  x}{1 + x^{2}}$² dx。
+
+**9．** 已知反常积分∫<sub>0</sub><sup>+∞</sup>$\frac{\sin  x}{x}$ dx = $\frac{\pi }{2}$，试求反常积分∫<sub>0</sub><sup>+∞</sup>$\frac{(\sin  x)^{2}}{x^{2}}$ dx。
+
+**10．** 求参数曲线γ：x = t −sin t，y = 1 −cos t，t ∈[0,1] 的弧长。
+
+**11．** 设{a<sub>ₙ</sub>} 是一个实数列，a 是一个实数。(1) 试用ε−N 语言描述{a<sub>ₙ</sub>} 收敛于a；(2) 试用ε−N 语言描述{a<sub>ₙ</sub>} 不收敛于a。
+
+**12．** 设f 在开区间(0,1) 上有定义，且满足对于(0,1) 中的任意三点x<sub>₁</sub> &lt; x<sub>₂</sub> &lt; x<sub>₃</sub> 成立不等式$\frac{f(x_{_{2}}) −f(x_{_{1}})}{x_{_{2}} −x_{_{1}}}$ ≤$\frac{f(x_{_{3}}) −f(x_{_{1}})}{x_{_{3}} −x_{_{1}}}$ ≤$\frac{f(x_{_{3}}) −f(x_{_{2}})}{x_{_{3}} −x_{_{2}}}$。现任取(0,1) 中一点x<sub>₀</sub>，试证明f 在点x<sub>₀</sub> 处右连续。
+
+**13．** 设f 在[0, +∞) 上具有连续的导函数，且严格单调增加，f(0) = 0。又设a &gt; 0，b &gt; 0 为两个实常数，试证明下述不等式成立：∫<sub>0</sub><sup>a</sup> f(x)dx + ∫<sub>0</sub><sup>b</sup> f<sup>−1</sup>(y)dy ≥ab。
+
+**14．** 对∀n ∈Z+，设a<sub>ₙ</sub> = Σ<sub>i=1</sub><sup>n</sup> $\frac{√i}{ n√(n + \frac{1}{i}) }$，试证明lim<sub>n→+∞</sub>a<sub>ₙ</sub> = $\frac{2}{3}$。
+
+## 参考答案与解析
+
+
+2018-2019 学年 · 参考答案与解析
+
+## 1.
+
+**【答案】** 由a<sub>ₙ</sub> &lt; e &lt; b<sub>ₙ</sub> 两边取对数即得
+
+**【解析】** 由e 的定义及单调性：a<sub>ₙ</sub> &lt; e &lt; b<sub>ₙ</sub>，即(1 + $\frac{1}{n}$)<sup>n</sup> &lt; e &lt; (1 + $\frac{1}{n}$)<sup>n+1</sup>。
+
+- 三边取自然对数：n·ln(1 + $\frac{1}{n}$) &lt; 1 &lt; (n + 1)·ln(1 + $\frac{1}{n}$)。
+
+- 两边同除n(n+1) 并整理得$\frac{1}{n + 1}$ &lt; ln(1 + $\frac{1}{n}$) &lt; $\frac{1}{n}$。
+
+## 2.
+
+**【答案】** $\frac{2}{3}$
+
+**【解析】** 分子= 3<sup>x</sup>[ (1 + $\frac{2x}{3}$)<sup>x</sup> −1 ]，而(1 + $\frac{2x}{3}$)<sup>x</sup> = e<sup>x·ln(1</sup> <sup>+</sup> <sup>$\frac{2x}{3}$)</sup> = e<sup>($\frac{2}{3}$)x²</sup> <sup>+</sup> <sup>o(x²)</sup> = 1 + ($\frac{2}{3}$)x² +o(x²)。
+
+- 故分子~ 1·($\frac{2}{3}$)x²；分母arcsin(x²) ~ x²。
+
+- 极限= $\frac{2}{3}$。
+
+## 3.
+
+**【答案】** 0
+
+**【解析】** f(x) = Σ<sub>n=0</sub><sup>∞</sup>$\frac{(−1)^{n} x^{2n}}{2^{n}}$，只含偶次幂，x<sup>2019</sup> 的系数为0。
+
+- 故f<sup>(2019)</sup>(0) = 0。
+
+## 4.
+
+**【答案】** B<sub>₀</sub> = 1，B<sub>₁</sub> = $\frac{1}{2}$，B<sub>₂</sub> = $\frac{1}{3}$
+
+**【解析】** e<sup>x</sup> −1 = x + $\frac{x^{2}}{2}$ + $\frac{x^{3}}{6}$ + o(x³)，故f(x) = $\frac{e^{x} −1}{x}$ = 1 + $\frac{x}{2}$ + $\frac{x^{2}}{6}$ + o(x²)。
+
+- 与f(x) = B<sub>₀</sub> + B<sub>₁</sub> x + ($\frac{B_{_{2}}}{2}$)x² + o(x²) 比较系数：B<sub>₀</sub> = 1，B<sub>₁</sub> = $\frac{1}{2}$，$\frac{B_{_{2}}}{2}$ = $\frac{1}{6}$ →B<sub>₂</sub> = $\frac{1}{3}$。
+
+## 5.
+
+**【答案】** x = e 时取得最大值e<sup>$\frac{1}{e}$</sup>
+
+**【解析】** ln f(x) = $\frac{\ln  x}{x}$，求导：(ln f)′ = $\frac{1 −\ln  x}{x^{2}}$，驻点x = e。
+
+- x &lt; e 时导数正、x &gt; e 时负，故x = e 为唯一极大值点（也是最大值点），最大值f(e) = e<sup>$\frac{1}{e}$</sup>。
+
+## 6.
+
+**【答案】** y(0) = 0，y′(0) = 0，y″(0) = 4036
+
+**【解析】** 取对数：lim ($\frac{1}{x}$)ln(1 + x + $\frac{y}{x}$) = 2019 ⇒x + $\frac{y(x)}{x}$ →0 (x→0)，从而$\frac{y(x)}{x}$ →0，y(x) = o(x)，即y(0) = 0、y′(0) = 0。
+
+- 此时ln(1 + x + $\frac{y}{x}$) ~ x + $\frac{y}{x}$，故lim [1 + $\frac{y(x)}{x^{2}}$] = 2019，即$\frac{\lim  y(x)}{x^{2}}$ = 2018。
+
+- 由y(0) = y′(0) = 0 及$\frac{y(x)}{x^{2}}$ →2018 得y″(0) = 2!·2018 = 4036。
+
+## 7.
+
+**【答案】** dy|<sub>x=1</sub> = −dx
+
+**【解析】** x = 1 代入：1 + y³ + 3y = 1 →y(y² + 3) = 0 →y(1) = 0。
+
+- 两边对x 求导：3x² + 3y²y′ + 3y + 3xy′ = 0，代(1,0)：3 + 3y′ = 0 →y′(1) = −1。
+
+- dy|<sub>x=1</sub> = y′(1)dx = −dx。
+
+## 8.
+
+**【答案】** $\frac{x^{2}\ln  x}{2(1 + x^{2})}$ −($\frac{1}{4}$)ln(1 + x²) + C
+
+**【解析】** 取u = ln x，dv = $\frac{x}{1 + x^{2}}$²dx，则v = −$\frac{1}{2(1 + x^{2})}$：原式= −$\frac{\ln  x}{2(1 + x^{2})}$ + ($\frac{1}{2}$)∫$\frac{dx}{x(1 + x^{2})}$。
+
+- 而∫$\frac{dx}{x(1 + x^{2})}$ = ∫($\frac{1}{x}$ −$\frac{x}{1 + x^{2}}$)dx = ln x −($\frac{1}{2}$)ln(1 + x²)。
+
+- 合并：= −$\frac{\ln  x}{2(1 + x^{2})}$ + ($\frac{1}{2}$)ln x −($\frac{1}{4}$)ln(1 + x²) + C = $\frac{x^{2}\ln  x}{2(1 + x^{2})}$ −($\frac{1}{4}$)ln(1 + x²) + C。
+
+## 9.
+
+**【答案】** $\frac{\pi }{2}$
+
+**【解析】** 取u = sin²x，dv = $\frac{dx}{x^{2}}$，v = −$\frac{1}{x}$：∫<sub>0</sub><sup>+∞</sup>$\frac{\sin ^{2}x}{x^{2}}$ dx = [−$\frac{\sin ^{2}x}{x}$]<sub>0</sub><sup>+∞</sup>+ ∫<sub>0</sub><sup>+∞</sup>$\frac{2\sin  x \cos  x}{x}$ dx =∫<sub>0</sub><sup>+∞</sup>$\frac{\sin  2x}{x}$ dx。
+
+- 令t = 2x：= ∫<sub>0</sub><sup>+∞</sup>$\frac{\sin  t}{t}$ dt = $\frac{\pi }{2}$。
+
+## 10.
+
+**【答案】** 4(1 −cos($\frac{1}{2}$))
+
+**【解析】** x′ = 1 −cos t，y′ = sin t，x′² + y′² = 2 −2cos t = 4sin²($\frac{t}{2}$)。
+
+- s = ∫<sub>0</sub><sup>1</sup> 2sin($\frac{t}{2}$)dt = [−4cos($\frac{t}{2}$)]<sub>0</sub><sup>1</sup> = 4(1 −cos($\frac{1}{2}$))。
+
+## 11.
+
+**【答案】** (1) ∀ε&gt;0，∃N∈N，当n&gt;N 时|a<sub>ₙ</sub> −a| &lt; ε；(2) ∃ε0&gt;0，∀N∈N，∃n&gt;N 使|a<sub>ₙ</sub> −a| ≥ε0
+
+**【解析】** (1) ∀ε &gt; 0，∃N ∈N，当n &gt; N 时|a<sub>ₙ</sub> −a| &lt; ε。
+
+- (2) 否定(1)：∃ε<sub>₀</sub> &gt; 0，∀N ∈N，∃n &gt; N 使|a<sub>ₙ</sub> −a| ≥ε<sub>₀</sub>。
+
+## 12.
+
+**【答案】** 用差分商上下夹逼，得|f(x<sub>₀</sub>+h) −f(x<sub>₀</sub>)| ≤h·M →0
+
+**【解析】** 任取x<sub>₀</sub> ∈(0,1)，取δ 使x<sub>₀</sub> + δ &lt; 1，按下述方法取三点得到差分商不等式：
+
+- ①取x<sub>₁</sub> = x<sub>₀</sub> &lt; x<sub>₂</sub> = x<sub>₀</sub> + h &lt; x<sub>₃</sub> = x<sub>₀</sub> + δ（0 &lt; h &lt; δ），由右半不等式得$\frac{f(x_{_{0}}+h) −f(x_{_{0}})}{h}$ ≤$\frac{f(x_{_{0}}+\delta ) −f(x_{_{0}})}{\delta }$ ≡M，即f(x<sub>₀</sub>+h) −f(x<sub>₀</sub>) ≤hM。
+
+- ②取x<sub>₁</sub> = y &lt; x<sub>₂</sub> = x<sub>₀</sub> &lt; x<sub>₃</sub> = x<sub>₀</sub> + h（0 &lt; y &lt; x<sub>₀</sub>），由左半不等式得$\frac{f(x_{_{0}}) −f(y)}{x_{_{0}} −y}$ ≤$\frac{f(x_{_{0}}+h) −f(x_{_{0}})}{h}$，即f(x<sub>₀</sub>+h) −f(x<sub>₀</sub>) ≥h·m，m = $\frac{f(x_{_{0}}) −f(y)}{x_{_{0}} −y}$。
+
+- 于是−h|m| ≤f(x<sub>₀</sub>+h) −f(x<sub>₀</sub>) ≤h|M|，当h →0+ 时趋于0，故f 在x<sub>₀</sub> 处右连续。
+
+## 13.
+
+**【答案】** Young 不等式；令H(b) = ∫<sub>₀</sub><sup>a</sup> f + ∫<sub>₀</sub><sup>b</sup> f<sup>-1</sup> −ab 求导判最小值
+
+**【解析】** 作代换y = f(x)：∫<sub>0</sub><sup>f(a)</sup> f<sup>−1</sup>(y)dy = ∫<sub>0</sub><sup>a</sup> f(x)·... = a f(a) −∫<sub>0</sub><sup>a</sup> f(x)dx（分部积分），故H(b) ≡∫<sub>0</sub><sup>a</sup> f(x)dx + ∫<sub>0</sub><sup>b</sup> f<sup>−1</sup>(y)dy −ab 满足H(f(a)) = 0。
+
+- H′(b) = f<sup>−1</sup>(b) −a。因f<sup>−1</sup> 严格递增，b &lt; f(a) 时H′ &lt; 0，b &gt; f(a) 时H′ &gt; 0，故b = f(a) 是H 的全局最小值点。
+
+- 因此H(b) ≥H(f(a)) = 0，即∫<sub>0</sub><sup>a</sup> f(x)dx + ∫<sub>0</sub><sup>b</sup> f<sup>−1</sup>(y)dy ≥ab（当且仅当b = f(a) 取等）。
+
+## 14.
+
+**【答案】** 化为Riemann 和并用夹逼
+
+**【解析】** $\frac{√i}{√(n + \frac{1}{i})}$ = $\frac{i}{√(ni + 1)}$，故a<sub>ₙ</sub> = ($\frac{1}{n}$)Σ<sub>i=1</sub><sup>n</sup> $\frac{i}{√(ni + 1)}$ = ($\frac{1}{n}$)Σ<sub>i=1</sub><sup>n</sup> $\frac{\frac{i}{n}}{√(\frac{i}{n} + \frac{1}{n^{2}})}$。
+
+- 由$\frac{1}{n^{2}}$ ≤$\frac{1}{n}$ 得对每个i：√($\frac{i}{n}$) ≤√($\frac{i}{n}$ + $\frac{1}{n^{2}}$) ≤√($\frac{i}{n}$)·√(1 + $\frac{1}{n}$)（i ≥1），于是
+
+- ($\frac{1}{n}$)Σ [$\frac{\frac{i}{n}}{√(\frac{i}{n})\cdot √(1+\frac{1}{n})}$] ≤a<sub>ₙ</sub> ≤($\frac{1}{n}$)Σ $\frac{\frac{i}{n}}{√(\frac{i}{n})}$。
+
+- 两端都是∫<sub>₀</sub><sup>¹</sup> $\frac{x}{√x}$ dx = ∫<sub>₀</sub><sup>¹</sup> √x dx = $\frac{2}{3}$ 的Riemann 和，且√(1+$\frac{1}{n}$) →1，由夹逼定理a<sub>ₙ</sub> →$\frac{2}{3}$。

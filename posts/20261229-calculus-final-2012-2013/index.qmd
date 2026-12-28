@@ -1,0 +1,206 @@
+---
+title: "2012-2013 学年微积分（甲）Ⅰ期末归档"
+date: '2026-12-29'
+category-path: [MATH, CALCULUS, 历年卷, 期末]
+categories: [期末, 历年卷]
+execute:
+  enabled: false
+---
+
+[返回期末复习入口](/posts/20261229-calculus-final-review/)
+
+[打印试题](/assets/exams/calculus-final/2012-2013/questions.pdf) · [参考解析 PDF](/assets/exams/calculus-final/2012-2013/solutions.pdf)
+
+题目及参考解析按上传资料整理。网页保留原资料的表达，公式排版可对照 PDF 阅读。
+
+## 试题
+
+
+（本卷共 14 题） · 试题
+
+**1．** 设y = (sin 2x)<sup>x</sup> + (arcsin 2x)<sup>4</sup>，求$\frac{dy}{dx}$。
+
+**2．** 设函数f(u) 可导，y = y(x) 是由方程y = 3f(xy) + ln(1 + sin x) 所确定的可导函数，求$\frac{dy}{dx}$。
+
+**3．** 设y = y(x) 由参数方程x = 3t² + 2t + 3，y = ∫<sub>0</sub><sup>t</sup> (3u + 1)sin u² du 所确定，求$\frac{d^{2}y}{dx^{2}}$ |<sub>t=√π</sub>。
+
+**4．** 计算定积分∫<sub>−1</sub><sup>1</sup> $\frac{1 + x^{\frac{1}{5}}}{1 + x^{\frac{2}{3}}}$ dx。
+
+**5．** 计算反常积分∫<sub>1</sub><sup>+∞</sup>$\frac{1}{x^{2}√(x^{2} −1)}$ dx。
+
+**6．** 求极限lim<sub>x→0</sub> ( $\frac{1}{\ln (1 + \sin  x)}$ + $\frac{1}{\ln (1 −\sin  x)}$ )。
+
+**7．** 求极限lim<sub>x→0</sub> $\frac{\tan  x −x}{1 −∛(1 −x^{3})}$。
+
+**8．** 求lim<sub>x→$\frac{\pi }{2}$</sub> (sin x)<sup>$\frac{1}{\cos ^{2}x}$</sup>。
+
+**9．** 求幂级数∑<sub>n=1</sub><sup>∞</sup>$\frac{(x −2)^{n}}{n\cdot 3^{n}}$ 的收敛半径、收敛区间及收敛域。
+
+**10．** 将函数f(x) = $\frac{1}{x^{2} −2x −3}$ 展开成x 的幂级数，并写出成立的开区间。
+
+**11．** 求不定积分∫$\frac{1 + x^{2} + x^{4}}{ x^{3}(1 + x^{2}) }$ · ln(1 + x²) dx。
+
+**12．** 设f(x) ∈C[0,1] 且恒正。证明：(1) 存在ξ ∈(0,1)，使得以曲线y = f(x) 为顶、在区间[0,ξ] 上的曲边梯形面积，等于以f(ξ) 为高、以区间[ξ,1] 为底的矩形面积；(2) 若增设f(x) 可导且f′(x) &lt; 0，则(1) 中的ξ 是唯一的。
+
+**13．** 设f(x) 在区间(0,+∞) 内可导且f′(x) &lt; 0，F(x) = ∫<sub>$\frac{1}{x}$</sub><sup>1</sup> xf(u)du + ∫<sub>1</sub><sup>$\frac{1}{x}$</sup> $\frac{f(u)}{u^{2}}$ du。(1) 求F″(x)（x &gt; 0）；(2) 讨论曲线y = F(x) 在区间(0,+∞) 内的凹凸性，并求其拐点坐标。
+
+**14．** 设a<sub>ₙ</sub> = ∫<sub>0</sub><sup>$\frac{\pi }{4}$</sup> tan<sup>n</sup>x dx，n ≥2。(1) 计算a<sub>ₙ</sub> + a<sub>n+2</sub>，并证明$\frac{1}{2(n+1)}$ &lt; a<sub>ₙ</sub> &lt; $\frac{1}{2(n−1)}$（n ≥2）；(2) 证明级数∑<sub>n=2</sub><sup>∞</sup>(−1)<sup>n</sup> a<sub>ₙ</sub> 条件收敛。
+
+## 参考答案与解析
+
+
+2012-2013 学年 · 参考答案与解析
+
+## 1.
+
+**【答案】** $\frac{dy}{dx}$ = (sin 2x)<sup>x</sup>[ ln(sin 2x) + 2x·cot 2x ] + $\frac{8(\arcsin  2x)^{3}}{√(1 −4x^{2})}$
+
+**【解析】** 记u = (sin 2x)<sup>x</sup> = e<sup>x·ln(sin 2x)</sup>，则u′ = u·[ ln(sin 2x) + x·$\frac{2\cos  2x}{\sin  2x}$ ] = (sin 2x)<sup>x</sup>[ ln(sin 2x) +2x·cot 2x ]。
+
+- [(arcsin 2x)<sup>4</sup>]′ = 4(arcsin 2x)<sup>3</sup>·$\frac{2}{√(1 −4x^{2})}$ = $\frac{8(\arcsin  2x)^{3}}{√(1 −4x^{2})}$。
+
+- 两项相加即得。
+
+## 2.
+
+**【答案】** $\frac{dy}{dx}$ = $\frac{ 3y\cdot f' (xy) + \frac{\cos  x}{1 + \sin  x} }{ 1 −3x\cdot f' (xy) }$
+
+**【解析】** 方程两边对x 求导（y 视作x 的函数，f(xy) 用链式法则）：
+
+- y′ = 3f′(xy)·(y + xy′) + $\frac{\cos  x}{1 + \sin  x}$
+
+- 整理：y′[1 −3x f′(xy)] = 3y f′(xy) + $\frac{\cos  x}{1 + \sin  x}$，解出y′。
+
+## 3.
+
+**【答案】** $\frac{d^{2}y}{dx^{2}}$ |<sub>t=√π</sub> = −$\frac{√\pi }{ 2(3√\pi  + 1) }$
+
+**【解析】** x′ = 6t + 2，x″ = 6；由变上限积分求导y′ = (3t + 1)sin t²。
+
+- $\frac{dy}{dx}$ = $\frac{(3t + 1)\sin  t^{2}}{6t + 2}$。
+
+- $\frac{d^{2}y}{dx^{2}}$ = $\frac{y'' x'  −y' x'' }{x^{\prime 3}}$，其中y″ = 3sin t² + (3t + 1)·2t·cos t²。
+
+- 代入t = √π（t² = π，sin t² = 0，cos t² = −1）：y′ = 0，y″ = −2√π(3√π + 1)，x′ = 6√π + 2。
+
+- 故$\frac{d^{2}y}{dx^{2}}$ = $\frac{y'' }{x^{\prime 2}}$ = −$\frac{2√\pi (3√\pi  + 1)}{4(3√\pi  + 1)^{2}}$ = −$\frac{√\pi }{2(3√\pi  + 1)}$。
+
+## 4.
+
+**【答案】** 6 −$\frac{3\pi }{2}$
+
+**【解析】** 拆成两项：$\frac{1}{1 + x^{\frac{2}{3}}}$ 是偶函数，$\frac{x^{\frac{1}{5}}}{1 + x^{\frac{2}{3}}}$ 是奇函数，后者在对称区间上积分为0。
+
+- 原式= 2∫<sub>0</sub><sup>1</sup> $\frac{dx}{1 + x^{\frac{2}{3}}}$。令x = t³，dx = 3t² dt：
+
+- = 2∫<sub>0</sub><sup>1</sup> $\frac{3t^{2}}{1 + t^{2}}$ dt = 6∫<sub>0</sub><sup>1</sup> [1 −$\frac{1}{1 + t^{2}}$] dt = 6[ t −arctan t ]<sub>0</sub><sup>1</sup> = 6(1 −$\frac{\pi }{4}$) = 6 −$\frac{3\pi }{2}$。
+
+## 5.
+
+**【答案】** 1
+
+**【解析】** 令x = sec θ，θ ∈[0, $\frac{\pi }{2}$)，dx = sec θ·tan θ dθ，√(x² −1) = tan θ：
+
+- 原式= ∫<sub>0</sub><sup>$\frac{\pi }{2}$</sup> $\frac{\sec  \theta \cdot \tan  \theta }{\sec ^{2}\theta \cdot \tan  \theta }$ dθ = ∫<sub>0</sub><sup>$\frac{\pi }{2}$</sup> cos θ dθ = sin θ |<sub>0</sub><sup>$\frac{\pi }{2}$</sup> = 1。
+
+## 6.
+
+**【答案】** 1
+
+**【解析】** 通分：= $\frac{\ln (1 −\sin ^{2}x)}{ \ln (1 + \sin  x)\cdot \ln (1 −\sin  x) }$ = $\frac{\ln (\cos ^{2}x)}{ \ln (1 + \sin  x)\ln (1 −\sin  x) }$。
+
+- x →0 时：ln(cos²x) = 2ln cos x ~ −x²；ln(1 + sin x) ~ x，ln(1 −sin x) ~ −x，两者之积~ −x²。
+
+- 故极限= $\frac{−x^{2}}{−x^{2}}$ →1。
+
+## 7.
+
+**【答案】** 1
+
+**【解析】** 分子：tan x −x ~ $\frac{x^{3}}{3}$（x →0）。
+
+- 分母：1 −(1 −x³)<sup>$\frac{1}{3}$</sup> = 1 −[1 −$\frac{x^{3}}{3}$ + o(x³)] ~ $\frac{x^{3}}{3}$。
+
+- 故极限= $\frac{\frac{x^{3}}{3}}{\frac{x^{3}}{3}}$ = 1。
+
+## 8.
+
+**【答案】** e<sup>−$\frac{1}{2}$</sup>
+
+**【解析】** 属1<sup>∞</sup>型。取对数：ln L = $\frac{\lim  \ln (\sin  x)}{\cos ^{2}x}$。令t = x −$\frac{\pi }{2}$ →0，则sin x = cos t，cos x = −sin t。
+
+- ln(cos t) ~ −$\frac{t^{2}}{2}$，sin²t ~ t²，故ln L →$\frac{−\frac{t^{2}}{2}}{t^{2}}$ = −$\frac{1}{2}$，L = e<sup>−$\frac{1}{2}$</sup>。
+
+## 9.
+
+**【答案】** 收敛半径R = 3；收敛区间(−1, 5)；收敛域[−1, 5)
+
+**【解析】** ρ = lim |$\frac{a_{n+1}}{a_{_{n}}}$| = $\frac{\lim  (n\cdot 3^{n})}{(n+1)3^{n+1}}$ = $\frac{1}{3}$，故R = 3，收敛区间为(2 −3, 2 + 3) = (−1, 5)。
+
+- x = 5：得∑$\frac{1}{n}$，发散；x = −1：得∑$\frac{(−1)^{n}}{n}$，收敛。
+
+- 所以收敛域为[−1, 5)。
+
+## 10.
+
+**【答案】** f(x) = −($\frac{1}{4}$) ∑<sub>n=0</sub><sup>∞</sup>[ 3<sup>−(n+1)</sup> + (−1)<sup>n</sup> ] x<sup>n</sup>，−1 &lt; x &lt; 1
+
+**【解析】** f(x) = $\frac{1}{(x −3)(x + 1)}$ = ($\frac{1}{4}$)[ $\frac{1}{x −3}$ −$\frac{1}{x + 1}$ ]。
+
+- $\frac{1}{x −3}$ = −($\frac{1}{3}$)·$\frac{1}{1 −\frac{x}{3}}$ = −∑<sub>n=0</sub><sup>∞</sup>$\frac{x^{n}}{3^{n+1}}$（|x| &lt; 3）。
+
+- $\frac{1}{x + 1}$ = ∑<sub>n=0</sub><sup>∞</sup>(−1)<sup>n</sup>x<sup>n</sup>（|x| &lt; 1）。
+
+- 取公共收敛区间|x| &lt; 1，得f(x) = −($\frac{1}{4}$)∑<sub>n=0</sub><sup>∞</sup>[ 3<sup>−(n+1)</sup> + (−1)<sup>n</sup> ]x<sup>n</sup>，−1 &lt; x &lt; 1。
+
+## 11.
+
+**【答案】** $\frac{\ln ^{2}(1 + x^{2})}{4}$ −$\frac{\ln (1 + x^{2})}{2x^{2}}$ + ln|x| −($\frac{1}{2}$)ln(1 + x²) + C
+
+**【解析】** 部分分式：$\frac{1 + x^{2} + x^{4}}{x^{3}(1 + x^{2})}$ = $\frac{x}{1 + x^{2}}$ + $\frac{1}{x^{3}}$。
+
+- 原式= ∫x·$\frac{\ln (1 + x^{2})}{1 + x^{2}}$ dx + ∫$\frac{\ln (1 + x^{2})}{x^{3}}$ dx。
+
+- 第一个积分凑微分得$\frac{\ln ^{2}(1 + x^{2})}{4}$；第二个分部积分：−$\frac{\ln (1 + x^{2})}{2x^{2}}$ + ∫$\frac{dx}{x(1 + x^{2})}$。
+
+- 而∫$\frac{dx}{x(1 + x^{2})}$ = ln|x| −($\frac{1}{2}$)ln(1 + x²) + C，合并即得。
+
+## 12.
+
+**【答案】** 令F(x) = ∫<sub>0</sub><sup>x</sup> f(t)dt −f(x)(1 −x)，用零点定理与单调性。
+
+**【解析】** 条件即∫<sub>0</sub><sup>ξ</sup> f(x)dx = f(ξ)(1 −ξ)。令F(x) = ∫<sub>0</sub><sup>x</sup> f(t)dt −f(x)(1 −x)，x ∈[0,1]。
+
+- F(0) = −f(0) &lt; 0，F(1) = ∫<sub>0</sub><sup>1</sup> f(t)dt &gt; 0，F 连续，由零点定理存在ξ ∈(0,1) 使F(ξ) = 0。
+
+- (2) F′(x) = f(x) −f′(x)(1 −x) + f(x) = 2f(x) −f′(x)(1 −x)。由f &gt; 0、f′ &lt; 0、1 −x &gt; 0，得F′(x) &gt; 0，F 在[0,1] 严格单调递增，零点唯一。
+
+## 13.
+
+**【答案】** F″(x) = $\frac{(x −1)f' (\frac{1}{x})}{x^{3}}$；(2) 0 &lt; x &lt; 1 时F″ &gt; 0，曲线凹；x &gt; 1 时F″ &lt; 0，曲线凸；唯一拐点为(1, 0)。
+
+**【解析】** 先写成F(x) = x∫<sub>$\frac{1}{x}$</sub><sup>1</sup> f(u)du + ∫<sub>1</sub><sup>$\frac{1}{x}$</sup> $\frac{f(u)}{u^{2}}$ du。
+
+- 求导：F′(x) = ∫<sub>$\frac{1}{x}$</sub><sup>1</sup> f(u)du + x·f($\frac{1}{x}$)·($\frac{1}{x^{2}}$) + [$\frac{f(\frac{1}{x})}{\frac{1}{x}}$²]·(−$\frac{1}{x^{2}}$) = ∫<sub>$\frac{1}{x}$</sub><sup>1</sup> f(u)du + $\frac{f(\frac{1}{x})}{x}$ −f($\frac{1}{x}$)。
+
+- 再求导：F″(x) = $\frac{f(\frac{1}{x})}{x^{2}}$ + [−$\frac{f' (\frac{1}{x})}{x^{3}}$ −$\frac{f(\frac{1}{x})}{x^{2}}$ + $\frac{f' (\frac{1}{x})}{x^{2}}$] = f′($\frac{1}{x}$)·($\frac{1}{x^{2}}$ −$\frac{1}{x^{3}}$) = $\frac{(x −1)f' (\frac{1}{x})}{x^{3}}$。
+
+- 由f′ &lt; 0 且x³ &gt; 0，F″ 的符号只由−(x −1) 决定：当0 &lt; x &lt; 1 时F″(x) &gt; 0，曲线在(0,1) 上凹；当x &gt; 1时F″(x) &lt; 0，曲线在(1,+∞) 上凸。
+
+- x = 1 两侧F″ 异号，又F(1) = 0（两个积分上下限重合），故拐点为(1, 0)（且F′(1) = f(1) −f(1) = 0，该处切线水平）。
+
+## 14.
+
+**【答案】** (1) a<sub>ₙ</sub> + a<sub>n+2</sub> = $\frac{1}{n+1}$；(2) 由Leibniz 判别法收敛，而∑a<sub>ₙ</sub> 发散，故条件收敛。
+
+**【解析】** (1) a<sub>ₙ</sub> + a<sub>n+2</sub> = ∫<sub>0</sub><sup>$\frac{\pi }{4}$</sup> tan<sup>n</sup>x(1 + tan²x)dx = ∫<sub>0</sub><sup>$\frac{\pi }{4}$</sup> tan<sup>n</sup>x·sec²x dx = [ $\frac{\tan ^{n+1}x}{n+1}$ ]<sub>0</sub><sup>$\frac{\pi }{4}$</sup> =$\frac{1}{n+1}$。
+
+- 在[0, $\frac{\pi }{4}$] 上0 ≤tan x ≤1，故tan<sup>n+2</sup>x ≤tan<sup>n</sup>x ≤tan<sup>n−2</sup>x，积分得a<sub>n+2</sub> ≤a<sub>ₙ</sub> ≤a<sub>n−2</sub>。
+
+- 由a<sub>ₙ</sub> + a<sub>n+2</sub> = $\frac{1}{n+1}$ 及a<sub>n+2</sub> &lt; a<sub>ₙ</sub> 得$\frac{1}{n+1}$ &lt; 2a<sub>ₙ</sub>，即a<sub>ₙ</sub> &gt; $\frac{1}{2(n+1)}$；
+
+- 由a<sub>ₙ</sub> &lt; a<sub>n−2</sub> 及a<sub>n−2</sub> + a<sub>ₙ</sub> = $\frac{1}{n−1}$ 得2a<sub>ₙ</sub> &lt; $\frac{1}{n−1}$，即a<sub>ₙ</sub> &lt; $\frac{1}{2(n−1)}$。
+
+- (2) a<sub>n+1</sub> ≤a<sub>ₙ</sub>（被积函数tan<sup>n+1</sup>x ≤tan<sup>n</sup>x），且0 &lt; a<sub>ₙ</sub> &lt; $\frac{1}{2(n−1)}$ →0，由Leibniz 判别法∑(−1)<sup>n</sup>a<sub>ₙ</sub> 收敛。
+
+- 又a<sub>ₙ</sub> &gt; $\frac{1}{2(n+1)}$，而∑$\frac{1}{n+1}$ 发散，故∑a<sub>ₙ</sub> 发散，原级数条件收敛。

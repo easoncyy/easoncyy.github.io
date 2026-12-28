@@ -1,0 +1,200 @@
+---
+title: "2015-2016 学年微积分（甲）Ⅰ期末归档"
+date: '2026-12-29'
+category-path: [MATH, CALCULUS, 历年卷, 期末]
+categories: [期末, 历年卷]
+execute:
+  enabled: false
+---
+
+[返回期末复习入口](/posts/20261229-calculus-final-review/)
+
+[打印试题](/assets/exams/calculus-final/2015-2016/questions.pdf) · [参考解析 PDF](/assets/exams/calculus-final/2015-2016/solutions.pdf)
+
+题目及参考解析按上传资料整理。网页保留原资料的表达，公式排版可对照 PDF 阅读。
+
+## 试题
+
+
+（本卷共 14 题） · 试题
+
+**1．** 设y = ($\frac{x^{3}}{3}$)arccos x −($\frac{1}{9}$)(x² + 2)√(1 −x²) + ln5，求dy。
+
+**2．** 设y = y(x) 是由参数方程x(t) = √(1 + t²)，y(t) = ∫<sub>1</sub><sup>t²</sup> $\frac{3^{u}}{√(1 + u)}$ du 所确定，求$\frac{dy}{dx}$，$\frac{d^{2}y}{dx^{2}}$。
+
+**3．** 设y = y(x) 是由方程y³ + xy² + x²y −3 = 0 所确定，求曲线y = y(x) 在点(1,1) 处的曲率。
+
+**4．** 求积分∫<sub>0</sub><sup>2</sup> x²√(2x −x²) dx。
+
+**5．** 求广义积分∫<sub>0</sub><sup>+∞</sup>$\frac{\arctan  x}{√(1 + x^{2})}$³ dx。
+
+**6．** 已知f(x) = ∫<sub>1</sub><sup>x</sup> $\frac{\ln (1 + t)}{t}$ dt，计算∫<sub>0</sub><sup>1</sup> $\frac{f(x)}{√x}$ dx。
+
+**7．** 求极限lim<sub>x→0</sub> $\frac{ 2\sin  x + x^{2}\cos (\frac{1}{x}) }{ (e^{x} + 1)\ln (1 + x) }$。
+
+**8．** 求极限lim<sub>x→0</sub> $\frac{e^{\sin  x} −e^{x}}{√(1 −x^{3}) −1}$。
+
+**9．** 设数列a<sub>ₙ</sub> = $\frac{ \sin (\frac{\pi }{n}) + \sin (\frac{2\pi }{n}) + \cdots  + \sin (\pi ) }{n + 1}$，n = 1,2,…，求极限lim<sub>n→∞</sub>a<sub>ₙ</sub>。
+
+**10．** 已知f(x) = ∫<sub>x</sub><sup>1</sup> √(1 + t²)dt + ∫<sub>1</sub><sup>x²</sup> √(1 + t)dt，求f(x) 零点的个数。
+
+**11．** 将f(x) = x·arctan x −ln√(1 + x²) 展开成x 的幂级数，并写出成立的区间。
+
+**12．** 设数列{a<sub>ₙ</sub>}、{b<sub>ₙ</sub>} 满足0 &lt; a<sub>ₙ</sub> &lt; $\frac{\pi }{2}$，0 &lt; b<sub>ₙ</sub> &lt; $\frac{\pi }{2}$，cos a<sub>ₙ</sub> −a<sub>ₙ</sub> = cos b<sub>ₙ</sub>，且级数∑<sub>n=1</sub><sup>∞</sup>b<sub>ₙ</sub> 收敛。(1) 证明lim<sub>n→∞</sub>a<sub>ₙ</sub> = 0；(2) 证明级数∑<sub>n=1</sub><sup>∞</sup>$\frac{a_{_{n}}}{b_{_{n}}}$ 收敛。
+
+**13．** 设l<sub>₁</sub> 为曲线y = x² 在点A(a, a²)（a &gt; 0）处的切线，l<sub>₂</sub> 为曲线y = x² 的另一条切线，且与切线l<sub>₁</sub> 垂直。(1) 求l<sub>₁</sub> 和l<sub>₂</sub> 的交点坐标；(2) 求曲线y = x² 与切线l<sub>₁</sub> 和l<sub>₂</sub> 所围成的平面图形的面积，并问a为何值时，该面积最小？
+
+**14．** 设奇函数f(x) 在[−1,1] 上具有2 阶导数，且f(1) = 1，证明：(1) 存在ξ ∈(0,1)，使得f′(ξ) = 1；(2) 存在η ∈(−1,1)，使得η f″(η) + f′(η) = 1。
+
+## 参考答案与解析
+
+
+2015-2016 学年 · 参考答案与解析
+
+## 1.
+
+**【答案】** dy = x²·arccos x dx
+
+**【解析】** y′ = x²arccos x −$\frac{x^{3}}{3√(1 −x^{2})}$ −($\frac{1}{9}$)·[2x√(1 −x²) −$\frac{x(x^{2} + 2)}{√(1 −x^{2})}$]。
+
+- 带根号分母的部分合并：$\frac{ −3x^{3} + x(x^{2} + 2) }{9√(1 −x^{2})}$ = −$\frac{2x(x^{2} −1)}{9√(1 −x^{2})}$ = ($\frac{2x}{9}$)√(1 −x²)，与−($\frac{2x}{9}$)√(1 −x²) 相消。
+
+- 故y′ = x²arccos x，dy = x²arccos x dx。
+
+## 2.
+
+**【答案】** $\frac{dy}{dx}$ = 2·3<sup>t²</sup>；$\frac{d^{2}y}{dx^{2}}$ = 4ln3·3<sup>t²</sup>√(1 + t²)
+
+**【解析】** x′ = $\frac{t}{√(1 + t^{2})}$；y′ = [$\frac{3^{t^{2}}}{√(1 + t^{2})}$]·2t。
+
+- $\frac{dy}{dx}$ = $\frac{y' }{x' }$ = 2·3<sup>t²</sup>。
+
+- $\frac{d^{2}y}{dx^{2}}$ = $\frac{\frac{d}{dt(2\cdot 3^{t^{2}})}}{x' }$ = $\frac{4t\cdot \ln 3\cdot 3^{t^{2}}}{\frac{t}{√(1 + t^{2})}}$ = 4ln3·3<sup>t²</sup>√(1 + t²)。
+
+## 3.
+
+**【答案】** 曲率为0
+
+**【解析】** 求导：(3y² + 2xy + x²)y′ + y² + 2xy = 0。代(1,1)：6y′ + 3 = 0，y′ = −$\frac{1}{2}$。
+
+- 再求导：y″(3y² + 2xy + x²) + 6y·y′² + 4y·y′ + 2x·y′² + 2y + 4x·y′ = 0。
+
+- 代入(1,1)，y′ = −$\frac{1}{2}$：6y″ + 6·($\frac{1}{4}$) + 4·(−$\frac{1}{2}$) + 2·($\frac{1}{4}$) + 2 + 4·(−$\frac{1}{2}$) = 0，得6y″ = 0，y″ = 0。
+
+- 故曲率κ = $\frac{|y'' |}{(1 + y^{\prime 2})^{\frac{3}{2}}}$ = 0。
+
+## 4.
+
+**【答案】** $\frac{5\pi }{8}$
+
+**【解析】** 2x −x² = 1 −(x −1)²，令x = 1 + sin t（t 从−$\frac{\pi }{2}$ 到$\frac{\pi }{2}$），dx = cos t dt。
+
+- x² = 1 + 2sin t + sin²t，√(2x −x²) = cos t，奇函数项2sin t·cos²t 积分为0。
+
+- 原式= ∫<sub>−$\frac{\pi }{2}$</sub><sup>$\frac{\pi }{2}$</sup>(cos²t + sin²t cos²t)dt = $\frac{\pi }{2}$ + $\frac{\pi }{8}$ = $\frac{5\pi }{8}$。
+
+## 5.
+
+**【答案】** $\frac{\pi }{2}$ −1
+
+**【解析】** 令x = tan t，dx = sec²t dt，(1 + x²)<sup>$\frac{3}{2}$</sup> = sec³t：原式= ∫<sub>0</sub><sup>$\frac{\pi }{2}$</sup> t·$\frac{\sec ^{2}t}{\sec ^{3}t}$ dt = ∫<sub>0</sub><sup>$\frac{\pi }{2}$</sup> t cos t dt。
+
+- 分部积分：∫t cos t dt = t sin t + cos t，代入上下限：[t sin t + cos t]<sub>0</sub><sup>$\frac{\pi }{2}$</sup> = $\frac{\pi }{2}$ −1。
+
+## 6.
+
+**【答案】** 8 −2π −4ln2
+
+**【解析】** 分部积分（u = f(x)，dv = $\frac{dx}{√x}$，v = 2√x）：∫<sub>0</sub><sup>1</sup> $\frac{f(x)}{√x}$ dx = [2√x·f(x)]<sub>0</sub><sup>1</sup> −2∫<sub>0</sub><sup>1</sup> √x·f′(x)dx。
+
+- f(1) = 0，f′(x) = $\frac{\ln (1 + x)}{x}$，故原式= −2∫<sub>0</sub><sup>1</sup> $\frac{\ln (1 + x)}{√x}$ dx。
+
+- 令x = u²：∫<sub>0</sub><sup>1</sup> $\frac{\ln (1 + x)}{√x}$ dx = 2∫<sub>0</sub><sup>1</sup> ln(1 + u²)du = 2[ u ln(1 + u²) −2u + 2arctan u ]<sub>0</sub><sup>1</sup> = 2ln2 −4 + π。
+
+- 故原式= −2(2ln2 −4 + π) = 8 −2π −4ln2。
+
+## 7.
+
+**【答案】** 1
+
+**【解析】** 分子：2sin x ~ 2x，x²cos($\frac{1}{x}$) = o(x)，故分子~ 2x。
+
+- 分母：(e<sup>x</sup> + 1)ln(1 + x) ~ 2x。
+
+- 故极限为$\frac{2x}{2x}$ = 1。
+
+## 8.
+
+**【答案】** $\frac{1}{3}$
+
+**【解析】** 分子= e<sup>x</sup>(e<sup>sin x −x</sup> −1) ~ sin x −x ~ −$\frac{x^{3}}{6}$。
+
+- 分母= (1 −x³)<sup>$\frac{1}{2}$</sup> −1 ~ −$\frac{x^{3}}{2}$。
+
+- 极限= $\frac{−\frac{1}{6}}{−\frac{1}{2}}$ = $\frac{1}{3}$。
+
+## 9.
+
+**【答案】** $\frac{2}{\pi }$
+
+**【解析】** a<sub>ₙ</sub> = [$\frac{n}{n + 1}$]·($\frac{1}{n}$)Σ<sub>k=1</sub><sup>n</sup> sin($\frac{k\pi }{n}$)，其中后一因子是∫<sub>0</sub><sup>1</sup> sin(πx)dx 的Riemann 和。
+
+- 故极限= 1·∫<sub>0</sub><sup>1</sup> sin(πx)dx = $\frac{2}{\pi }$。
+
+## 10.
+
+**【答案】** 2 个
+
+**【解析】** f′(x) = −√(1 + x²) + 2x√(1 + x²) = (2x −1)√(1 + x²)，故f 在(−∞, $\frac{1}{2}$) 减、在($\frac{1}{2}$, +∞) 增，最小值在x = $\frac{1}{2}$。
+
+- f(1) = 0 + 0 = 0；x →±∞时f →+∞。
+
+- f($\frac{1}{2}$) = ∫<sub>$\frac{1}{2}$</sub><sup>1</sup>√(1+t²)dt −∫<sub>$\frac{1}{4}$</sub><sup>1</sup>√(1+t)dt ≈0.628 −0.954 &lt; 0。
+
+- 故(−∞, $\frac{1}{2}$) 上由正变负有一零点，($\frac{1}{2}$, +∞) 上由负变正有一零点（即x = 1），共2 个。
+
+## 11.
+
+**【答案】** f(x) = ∑<sub>n=1</sub><sup>∞</sup>$\frac{(−1)^{n−1} x^{2n}}{(2n −1)\cdot 2n}$，−1 ≤x ≤1
+
+**【解析】** x·arctan x = Σ<sub>n=0</sub><sup>∞</sup>$\frac{(−1)^{n}x^{2n+2}}{2n+1}$，|x| ≤1。
+
+- ln√(1 + x²) = ($\frac{1}{2}$)ln(1 + x²) = Σ<sub>n=1</sub><sup>∞</sup>$\frac{(−1)^{n−1}x^{2n}}{2n}$，|x| ≤1。
+
+- 两项相减并统一指标，得f(x) = Σ<sub>n=1</sub><sup>∞</sup>(−1)<sup>n−1</sup>x<sup>2n</sup>[ $\frac{1}{2n −1}$ −$\frac{1}{2n}$ ] = Σ<sub>n=1</sub><sup>∞</sup>$\frac{(−1)^{n−1}x^{2n}}{(2n −1)2n}$。
+
+- x = ±1 时级数绝对收敛，成立区间为[−1, 1]。
+
+## 12.
+
+**【答案】** 见解析（用cos a −a 的单调性；a<sub>ₙ</sub> ≤1 −cos b<sub>ₙ</sub> ≤$\frac{b_{_{n}}^{2}}{2}$）
+
+**【解析】** (1) Σb<sub>ₙ</sub> 收敛⇒b<sub>ₙ</sub> →0 ⇒cos b<sub>ₙ</sub> →1，故cos a<sub>ₙ</sub> −a<sub>ₙ</sub> →1。φ(a) = cos a −a 在(0, $\frac{\pi }{2}$) 上严格递减（φ′ = −sin a −1 &lt; 0），且φ(0+) = 1，故a<sub>ₙ</sub> →0。
+
+- (2) 由cos a<sub>ₙ</sub> −a<sub>ₙ</sub> = cos b<sub>ₙ</sub> 得a<sub>ₙ</sub> = cos a<sub>ₙ</sub> −cos b<sub>ₙ</sub> = (1 −cos b<sub>ₙ</sub>) −(1 −cos a<sub>ₙ</sub>) ≤1 −cos b<sub>ₙ</sub> ≤$\frac{b_{_{n}}^{2}}{2}$。
+
+- 又a<sub>ₙ</sub> &gt; 0，故0 &lt; $\frac{a_{_{n}}}{b_{_{n}}}$ ≤$\frac{b_{_{n}}}{2}$。因Σb<sub>ₙ</sub> 收敛，Σ($\frac{a_{_{n}}}{b_{_{n}}}$) 收敛。
+
+## 13.
+
+**【答案】** (1) ($\frac{4a^{2} −1}{8a}$, −$\frac{1}{4}$)；(2) S = $\frac{(a + \frac{1}{4a})^{3}}{12}$，a = $\frac{1}{2}$ 时最小，最小值$\frac{1}{12}$
+
+**【解析】** l<sub>₁</sub>：y = 2ax −a²（切点横坐标a，斜率2a）；l<sub>₂</sub> 斜率−$\frac{1}{2a}$，切点横坐标b = −$\frac{1}{4a}$，l<sub>₂</sub>：y =2bx −b²。
+
+- 联立2ax −a² = 2bx −b² 得x = $\frac{a + b}{2}$，y = ab = −$\frac{1}{4}$；故交点P($\frac{a + b}{2}$, ab) = ($\frac{4a^{2} −1}{8a}$,−$\frac{1}{4}$)。
+
+- (2) 在[b, P<sub>ₓ</sub>] 上抛物线与l<sub>₂</sub> 之差为(x −b)²，在[P<sub>ₓ</sub>, a] 上与l<sub>₁</sub> 之差为(x −a)²，且P<sub>ₓ</sub> −b = a −P<sub>ₓ</sub> = $\frac{a −b}{2}$。
+
+- S = ∫<sub>b</sub><sup>Pₓ</sup>(x −b)²dx + ∫<sub>Pₓ</sub><sup>a</sup>(x −a)²dx = 2·$\frac{[\frac{a −b}{2}]^{3}}{3}$ = $\frac{(a −b)^{3}}{12}$ = $\frac{(a + \frac{1}{4a})^{3}}{12}$。
+
+- 由a + $\frac{1}{4a}$ ≥2√($\frac{1}{4}$) = 1（当且仅当a = $\frac{1}{2}$ 取等），故a = $\frac{1}{2}$ 时面积最小，最小值S = $\frac{1}{12}$。
+
+## 14.
+
+**【答案】** 见解析（(1) 拉氏中值；(2) 令F(x) = x f′(x) −x 后用Rolle）
+
+**【解析】** (1) f 为奇函数⇒f(0) = 0。f 在[0,1] 上连续、可导，由Lagrange 中值定理，∃ξ ∈(0,1)：f′(ξ) = $\frac{f(1)−f(0)}{1}$ = 1。
+
+- (2) 奇函数的导数是偶函数，故f′(−ξ) = f′(ξ) = 1。令F(x) = x f′(x) −x，则F(ξ) = 0，F(−ξ) = 0。
+
+- F 在[−ξ, ξ] 上连续可导，由Rolle 定理∃η ∈(−ξ, ξ) ⊂(−1,1) 使F′(η) = 0，即f′(η) + η f″(η) −1 = 0，得ηf″(η) + f′(η) = 1。

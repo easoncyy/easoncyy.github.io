@@ -1,0 +1,168 @@
+---
+title: "2020-2021 学年微积分（甲）Ⅰ期末归档"
+date: '2026-12-29'
+category-path: [MATH, CALCULUS, 历年卷, 期末]
+categories: [期末, 历年卷]
+execute:
+  enabled: false
+---
+
+[返回期末复习入口](/posts/20261229-calculus-final-review/)
+
+[打印试题](/assets/exams/calculus-final/2020-2021/questions.pdf) · [参考解析 PDF](/assets/exams/calculus-final/2020-2021/solutions.pdf)
+
+题目及参考解析按上传资料整理。网页保留原资料的表达，公式排版可对照 PDF 阅读。
+
+## 试题
+
+
+（本卷共 12 题） · 试题
+
+**1．** 试求极限lim<sub>n→∞</sub>( n² −$\frac{1}{\sin ^{2}(\frac{1}{n})}$ )。
+
+**2．** 试求极限lim<sub>x→0</sub> $\frac{ e^{(x+1)^{2}}\sin  x + x^{2}\cos (\frac{1}{x}) }{\ln (1 + x)}$。
+
+**3．** 试求不定积分∫$\frac{\arctan √x}{√x}$ dx。
+
+**4．** (1) 设a<sub>₁</sub>, …, a<sub>ₘ</sub> 是m 个正实数，试求极限lim<sub>n→∞</sub>ⁿ√(a<sub>₁</sub><sup>n</sup> + … + a<sub>ₘ</sub><sup>n</sup>)；(2) 求极限lim<sub>n→∞</sub>( ∫<sub>1</sub><sup>2</sup> e<sup>−nt²</sup>dt )<sup>$\frac{1}{n}$</sup>。
+
+**5．** 设曲线γ 由极坐标方程r = 1 + cosθ，θ ∈[0, 2π] 确定，试求曲线γ 的弧长。
+
+**6．** 试求反常积分∫<sub>0</sub><sup>+∞</sup>$\frac{xe^{x}}{1 + e^{x}}$² dx。
+
+**7．** 求椭圆$\frac{x^{2}}{9}$ + $\frac{y^{2}}{4}$ = 1 上一点(x<sub>₀</sub>, y<sub>₀</sub>) 使得它到直线3x + 5y = 15 的距离最短。
+
+**8．** 设函数y = y(x) 满足x = t −sin t，y = 1 −cos t，t ∈(0, 2π)，试求$\frac{dy}{dx}$、$\frac{d^{2}y}{dx^{2}}$，并求函数y =y(x) 的极值。
+
+**9．** 设f 在R 上连续，且以T（&gt; 0）为周期。(1) 试证明函数F(x) = ∫<sub>0</sub><sup>x</sup> f(t)dt −($\frac{x}{T}$)∫<sub>0</sub><sup>T</sup> f(u)du 以T为周期；(2) 试证明lim<sub>x→+∞</sub>($\frac{1}{x}$)∫<sub>0</sub><sup>x</sup> f(t)dt = ($\frac{1}{T}$)∫<sub>0</sub><sup>T</sup> f(u)du；(3) 试求极限lim<sub>x→+∞</sub>$\frac{\int _{0}^{x}|\sin  t|dt}{x}$。
+
+**10．** 设函数f 在[0,1] 上连续且取值恒正，试证明存在唯一的c ∈(0,1)，使得∫<sub>0</sub><sup>c</sup> f(x)dx = ∫<sub>c</sub><sup>1</sup> $\frac{dt}{f(t)}$。
+
+**11．** 设函数f 在(0,1) 上连续且满足∀x<sub>₁</sub> ∈(0,1)，x<sub>₂</sub> ∈(0,1)，x<sub>₃</sub> ∈(0,1)，且x<sub>₁</sub> &lt; x<sub>₂</sub> &lt; x<sub>₃</sub>，都有$\frac{f(x_{_{2}}) −f(x_{_{1}})}{x_{_{2}} −x_{_{1}}}$ ≤$\frac{f(x_{_{3}}) −f(x_{_{2}})}{x_{_{3}} −x_{_{2}}}$ 成立。若设a &lt; b 且[a,b] ⊂(0,1)，试证明：∃L &gt; 0 使得∀t<sub>₁</sub>, t<sub>₂</sub> ∈[a,b]，有|f(t<sub>₂</sub>) −f(t<sub>₁</sub>)| ≤L|t<sub>₂</sub> −t<sub>₁</sub>| 成立。
+
+**12．** 设f 在[0,1] 上二阶可导，且满足f(0) = 0 = f(1)，min<sub>x∈[0,1]</sub> f(x) = −1，试证明：∃x<sub>₀</sub> ∈(0,1)，使得f″(x<sub>₀</sub>) ≥8。
+
+## 参考答案与解析
+
+
+2020-2021 学年 · 参考答案与解析
+
+## 1.
+
+**【答案】** −$\frac{1}{3}$
+
+**【解析】** 令x = $\frac{1}{n}$ →0：原式= $\frac{\lim  [ \sin ^{2}x −x^{2} ]}{x^{2}\sin ^{2}x}$。
+
+- sin²x −x² = (sin x −x)(sin x + x)，其中sin x −x ~ −$\frac{x^{3}}{6}$，sin x + x ~ 2x，故分子~ −$\frac{x^{4}}{3}$；分母~ x⁴。
+
+- 极限= −$\frac{1}{3}$。
+
+## 2.
+
+**【答案】** e
+
+**【解析】** e<sup>(x+1)²</sup> sin x ~ e·x（x→0 时e<sup>(x+1)²</sup> →e，sin x ~ x）；x²cos($\frac{1}{x}$) = o(x)。
+
+- 分母ln(1 + x) ~ x。故极限= $\frac{e\cdot x}{x}$ = e。
+
+## 3.
+
+**【答案】** 2√x·arctan√x −ln(1 + x) + C
+
+**【解析】** 令u = √x，x = u²，dx = 2u du：原式= 2∫arctan u du = 2[ u arctan u −($\frac{1}{2}$)ln(1 + u²) ] + C。
+
+- 回代u = √x 得2√x arctan√x −ln(1 + x) + C。
+
+## 4.
+
+**【答案】** (1) max{a<sub>₁</sub>, …, a<sub>ₘ</sub>}；(2) e<sup>−1</sup>
+
+**【解析】** (1) 设A = max a<sub>ᵢ</sub>，则A<sup>n</sup> ≤Σa<sub>ᵢ</sub><sup>n</sup> ≤m·A<sup>n</sup>，开n 次方得A ≤(Σa<sub>ᵢ</sub><sup>n</sup>)<sup>$\frac{1}{n}$</sup> ≤m<sup>$\frac{1}{n}$</sup>A →A（m<sup>$\frac{1}{n}$</sup> →1），由夹逼得极限为A。
+
+- (2) 记I<sub>ₙ</sub> = ∫<sub>1</sub><sup>2</sup>e<sup>−nt²</sup>dt。上界：t ≥1 ⇒e<sup>−nt²</sup> ≤e<sup>−n</sup>，故I<sub>ₙ</sub> ≤e<sup>−n</sup>。
+
+- 下界：t ∈[1, 1 + $\frac{1}{n}$] 时t² ≤1 + $\frac{3}{n}$，e<sup>−nt²</sup> ≥e<sup>−n−3</sup>，故I<sub>ₙ</sub> ≥($\frac{1}{n}$)e<sup>−n−3</sup>。
+
+- 因此($\frac{1}{n}$)<sup>$\frac{1}{n}$</sup>e<sup>−1−$\frac{3}{n}$</sup> ≤I<sub>ₙ</sub><sup>$\frac{1}{n}$</sup> ≤e<sup>−1</sup>，夹逼得极限e<sup>−1</sup>。
+
+## 5.
+
+**【答案】** 8
+
+**【解析】** s = ∫<sub>0</sub><sup>2π</sup>√(r² + r′²)dθ = ∫<sub>0</sub><sup>2π</sup>√((1 + cosθ)² + sin²θ)dθ = ∫<sub>0</sub><sup>2π</sup>√(2 + 2cosθ)dθ =∫<sub>0</sub><sup>2π</sup>2|cos($\frac{\theta }{2}$)|dθ。
+
+- 令u = $\frac{\theta }{2}$：= 4∫<sub>0</sub><sup>π</sup>|cos u|du = 4·2 = 8。
+
+## 6.
+
+**【答案】** ln2
+
+**【解析】** 注意$\frac{e^{x}}{1 + e^{x}}$² = $\frac{d}{dx[ −\frac{1}{1 + e^{x}} ]}$，分部积分：原式= [−$\frac{x}{1 + e^{x}}$]<sub>0</sub><sup>+∞</sup>+ ∫<sub>0</sub><sup>+∞</sup>$\frac{dx}{1 +e^{x}}$。
+
+- 第一项为0；第二项= ∫<sub>0</sub><sup>+∞</sup>(1 −$\frac{e^{x}}{1 + e^{x}}$)dx = [x −ln(1 + e<sup>x</sup>)]<sub>0</sub><sup>+∞</sup>= 0 −(−ln2) = ln2。
+
+## 7.
+
+**【答案】** ($\frac{27}{√181}$, $\frac{20}{√181}$)，最短距离$\frac{15 −√181}{√34}$
+
+**【解析】** 距离d = $\frac{|3x + 5y −15|}{√34}$。令x = 3cosθ，y = 2sinθ，则3x + 5y = 9cosθ + 10sinθ ≤√(81 +100) = √181 &lt; 15，故3x + 5y −15 恒为负。
+
+- d = $\frac{15 −3x −5y}{√34}$，只需最大化3x + 5y = 9cosθ + 10sinθ，其在cosθ = $\frac{9}{√181}$，sinθ = $\frac{10}{√181}$ 时取最大值√181。
+
+- 此时x<sub>₀</sub> = $\frac{27}{√181}$，y<sub>₀</sub> = $\frac{20}{√181}$，d<sub>ₘ</sub>in = $\frac{15 −√181}{√34}$。
+
+## 8.
+
+**【答案】** $\frac{dy}{dx}$ = cot($\frac{t}{2}$)，$\frac{d^{2}y}{dx^{2}}$ = −$\frac{1}{4\sin ^{4}(\frac{t}{2})}$；极大值y(π) = 2，无极小值
+
+**【解析】** $\frac{dx}{dt}$ = 1 −cos t，$\frac{dy}{dt}$ = sin t，$\frac{dy}{dx}$ = $\frac{\sin  t}{1 −\cos  t}$ = cot($\frac{t}{2}$)。
+
+- $\frac{d^{2}y}{dx^{2}}$ = $\frac{−(\frac{1}{2})\csc ^{2}(\frac{t}{2})}{1 −\cos  t}$ = −$\frac{1}{4\sin ^{4}(\frac{t}{2})}$ &lt; 0，曲线恒为凹（向下）。
+
+- $\frac{dy}{dx}$ = 0 ⇔t = π（t∈(0,2π)），x = π，y = 2；t&lt;π 时y′ &gt; 0，t&gt;π 时y′ &lt; 0，故x = π 处取极大值2，函数在(0,2π) 内无极小值。
+
+## 9.
+
+**【答案】** (1) 见解析；(2) 利用F 有界；$\frac{(3) 2}{\pi }$
+
+**【解析】** (1) F(x + T) −F(x) = ∫<sub>x</sub><sup>x+T</sup> f(t)dt −∫<sub>0</sub><sup>T</sup> f(u)du。由f 的周期性（周期T），∫<sub>x</sub><sup>x+T</sup>f = ∫<sub>0</sub><sup>T</sup>f，故差为0，F 以T 为周期。
+
+- (2) F 是连续周期函数，故有界。∫<sub>0</sub><sup>x</sup> f = F(x) + ($\frac{x}{T}$)∫<sub>0</sub><sup>T</sup> f，两边除以x 并令x →+∞，$\frac{F(x)}{x}$ →0，得极限($\frac{1}{T}$)∫<sub>0</sub><sup>T</sup>f。
+
+- (3) |sin t| 以π 为周期，由(2)：极限= ($\frac{1}{\pi }$)∫<sub>0</sub><sup>π</sup> sin t dt = $\frac{2}{\pi }$。
+
+## 10.
+
+**【答案】** 令G(c) = ∫<sub>₀</sub><sup>c</sup> f −∫<sub>c</sub><sup>¹</sup> $\frac{dt}{f(t)}$，G′ = f + $\frac{1}{f}$ &gt; 0 严格增，用零点定理
+
+**【解析】** 令G(c) = ∫<sub>0</sub><sup>c</sup> f(x)dx −∫<sub>c</sub><sup>1</sup> $\frac{dt}{f(t)}$，c ∈[0,1]。
+
+- G(0) = −∫<sub>0</sub><sup>1</sup> $\frac{dt}{f(t)}$ &lt; 0；G(1) = ∫<sub>0</sub><sup>1</sup> f(x)dx &gt; 0；G 连续，由零点定理存在c ∈(0,1) 使G(c) = 0。
+
+- G′(c) = f(c) + $\frac{1}{f(c)}$ ≥2 &gt; 0，G 严格单调递增，故零点唯一。
+
+## 11.
+
+**【答案】** 该条件等价于f 凸；取α&lt;a、β&gt;b，用差分商单调性得斜率有界
+
+**【解析】** 条件即差分商随区间右移单调不减（凸性条件）。任取α ∈(0,a)，β ∈(b,1)。
+
+- 对a ≤t<sub>₁</sub> &lt; t<sub>₂</sub> ≤b，由条件（三点α &lt; a ≤t<sub>₁</sub> &lt; t<sub>₂</sub> &lt; b &lt; β 两两比较）：$\frac{f(t_{_{1}}) −f(\alpha )}{t_{_{1}} −\alpha }$ ≤$\frac{f(t_{_{2}}) −f(t_{_{1}})}{t_{_{2}} −t_{_{1}}}$ ≤$\frac{f(\beta ) −f(t_{_{2}})}{\beta  −t_{_{2}}}$。
+
+- 左端：由条件$\frac{f(a) −f(\alpha )}{a −\alpha }$ ≤$\frac{f(t_{_{1}}) −f(a)}{t_{_{1}} −a}$ ≤$\frac{f(t_{_{2}}) −f(t_{_{1}})}{t_{_{2}} −t_{_{1}}}$（对三点α&lt;a&lt;t<sub>₁</sub>&lt;t<sub>₂</sub> 反复用条件），故下界为m = $\frac{f(a) −f(\alpha )}{a −\alpha }$。
+
+- 右端：由条件$\frac{f(t_{_{2}}) −f(t_{_{1}})}{t_{_{2}} −t_{_{1}}}$ ≤$\frac{f(b) −f(t_{_{2}})}{b −t_{_{2}}}$ ≤$\frac{f(\beta ) −f(b)}{\beta  −b}$ =: M。
+
+- 故m ≤$\frac{f(t_{_{2}}) −f(t_{_{1}})}{t_{_{2}} −t_{_{1}}}$ ≤M，取L = max{|m|, |M|} 即得|f(t<sub>₂</sub>) −f(t<sub>₁</sub>)| ≤L|t<sub>₂</sub> −t<sub>₁</sub>|。
+
+## 12.
+
+**【答案】** 在最小值点x* 处做Taylor 展开，f″(η) = $\frac{2}{x*^{2}}$ 或$\frac{2}{1−x*}$²，取较小者
+
+**【解析】** 设f 在x* ∈(0,1) 取到最小值−1（因f(0)=f(1)=0，x* 必为内点，且f′(x*) = 0）。
+
+- 在x* 处作带Lagrange 余项的Taylor 展开（取x = 0）：0 = f(0) = f(x*) + f′(x*)(0 −x*) + ($\frac{1}{2}$)f″(η<sub>₁</sub>)x*²，其中η<sub>₁</sub> ∈(0, x*)；得f″(η<sub>₁</sub>) = $\frac{2}{x*^{2}}$。
+
+- 取x = 1：0 = f(1) = f(x*) + f′(x*)(1 −x*) + ($\frac{1}{2}$)f″(η<sub>₂</sub>)(1 −x*)²，η<sub>₂</sub> ∈(x*, 1)；得f″(η<sub>₂</sub>) = $\frac{2}{1 −x*}$²。
+
+- 因为x* 与1 −x* 的较小者≤$\frac{1}{2}$，故$\frac{1}{x*^{2}}$ 与$\frac{1}{1−x*}$² 中至少一个≥4，相应的f″(η) ≥2·4 = 8。取x<sub>₀</sub> 为该点即得。

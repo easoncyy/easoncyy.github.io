@@ -1,0 +1,224 @@
+---
+title: "2024-2025 学年微积分（甲）Ⅰ期末归档"
+date: '2026-12-29'
+category-path: [MATH, CALCULUS, 历年卷, 期末]
+categories: [期末, 历年卷]
+execute:
+  enabled: false
+---
+
+[返回期末复习入口](/posts/20261229-calculus-final-review/)
+
+[打印试题](/assets/exams/calculus-final/2024-2025/questions.pdf) · [参考解析 PDF](/assets/exams/calculus-final/2024-2025/solutions.pdf)
+
+题目及参考解析按上传资料整理。网页保留原资料的表达，公式排版可对照 PDF 阅读。
+
+## 试题
+
+
+（本卷共 15 题） · 试题
+
+**1．** 曲线y = x + x·ln(1 + $\frac{1}{x}$) 的斜渐近线方程为______。
+
+**2．** 曲线{ x = 1 + t²，y = t³ } 在t = 2 对应点处的切线方程为______。
+
+**3．** 设当x →0 时，ax + bx² + ln(1 + x) 与x² 是等价无穷小，则a = ______，b = ______。
+
+**4．** 曲线y = 1 −x² 与x 轴所围区域绕y 轴旋转一周所得旋转体的体积为______。
+
+**5．** 已知曲线l 的极坐标方程为r = sin 3θ（0 ≤θ ≤$\frac{\pi }{3}$），则l 围成的有界区域的面积为______。
+
+**6．** ∫<sub>1</sub><sup>+∞</sup>$\frac{1}{x(x + 1)}$ dx = ______。
+
+**7．** 设函数y = y(x) 由x² + xy + y³ = 1 确定，则y″(1) = ______。
+
+**8．** 设f(x) = x²(e<sup>x</sup> + 1)，则f<sup>(5)</sup>(1) = ______。
+
+**9．** 计算极限lim<sub>x→∞</sub>x[ e<sup>$\frac{1}{x}$</sup> −x·ln(1 + $\frac{1}{x}$) ]。
+
+**10．** 求曲线{ x = cos³t，y = sin³t }（0 ≤t ≤2π）的弧长。
+
+**11．** 求不定积分∫x·ln($\frac{x −1}{x + 1}$) dx。
+
+**12．** 已知函数f(x) = x∫<sub>1</sub><sup>x</sup> $\frac{\sin  t^{2}}{t}$ dt，求∫<sub>0</sub><sup>1</sup> f(x)dx。
+
+**13．** 设t &gt; 0，平面有界区域D 由曲线y = xe<sup>−2x</sup> 与直线x = t、x = 2t 及x 轴所围成。已知D 的面积为S(t)，求S(t) 的最大值。
+
+**14．** 已知数列{a<sub>ₙ</sub>}，{b<sub>ₙ</sub>} 满足e<sup>aₙ</sup> = a<sub>ₙ</sub> + e<sup>bₙ</sup>，其中0 &lt; a<sub>ₙ</sub> &lt; $\frac{1}{n^{2}}$。证明：(1) 0 &lt; b<sub>ₙ</sub> &lt; $\frac{3a_{_{n}}^{2}}{4}$；(2) lim<sub>n→∞</sub>($\frac{b_{_{1}}}{a_{_{1}}}$ + $\frac{b_{_{2}}}{a_{_{2}}}$ + … + $\frac{b_{_{n}}}{a_{_{n}}}$) 存在。
+
+**15．** 已知函数f(x) 在区间[0,1] 上有2 阶导数，且f″(x) &lt; 0，f(0) = f(1) = 0。证明：(1) f′(x) 在区间(0,1) 内存在唯一零点x<sub>₀</sub>，且当x ∈(0,1) 时f(x) &gt; 0；(2) ∃x<sub>₁</sub> ∈(0, x<sub>₀</sub>)，x<sub>₂</sub> ∈(x<sub>₀</sub>, 1)，使得f(x<sub>₁</sub>) =f(x<sub>₂</sub>) = $\frac{f(x_{_{0}})}{2}$，且∫<sub>0</sub><sup>1</sup> f(x)dx &lt; f(x<sub>₀</sub>)(x<sub>₂</sub> −x<sub>₁</sub>)。
+
+## 参考答案与解析
+
+
+2024-2025 学年 · 参考答案与解析
+
+## 1.
+
+**【答案】** y = x + 1
+
+**【解析】** k = lim<sub>x→∞</sub>$\frac{y}{x}$ = lim<sub>x→∞</sub>[1 + ln(1 + $\frac{1}{x}$)] = 1。
+
+- b = lim<sub>x→∞</sub>(y −x) = lim<sub>x→∞</sub>x·ln(1 + $\frac{1}{x}$) = lim<sub>u→0</sub> $\frac{\ln (1 + u)}{u}$ = 1（u = $\frac{1}{x}$）。
+
+- 故斜渐近线为y = x + 1（x →+∞与x →−∞同一条）。
+
+## 2.
+
+**【答案】** y = 3x −7
+
+**【解析】** t = 2 时x = 5，y = 8；$\frac{dx}{dt}$ = 2t = 4，$\frac{dy}{dt}$ = 3t² = 12，切线斜率= $\frac{12}{4}$ = 3。
+
+- 切线：y −8 = 3(x −5)，即y = 3x −7。
+
+## 3.
+
+**【答案】** a = −1，b = $\frac{3}{2}$
+
+**【解析】** ln(1 + x) = x −$\frac{x^{2}}{2}$ + $\frac{x^{3}}{3}$ + o(x³)，故ax + bx² + ln(1 + x) = (a + 1)x + (b −$\frac{1}{2}$)x² + $\frac{x^{3}}{3}$ +o(x³)。
+
+- 与x² 等价⟺一次项系数为0、二次项系数为1：a + 1 = 0，b −$\frac{1}{2}$ = 1。
+
+- 得a = −1，b = $\frac{3}{2}$（此时函数~ x²，确实与x² 等价）。
+
+## 4.
+
+**【答案】** $\frac{\pi }{2}$
+
+**【解析】** 区域为−1 ≤x ≤1，0 ≤y ≤1 −x²。
+
+- 柱壳法：V = 2π∫<sub>0</sub><sup>1</sup> x(1 −x²)dx = 2π($\frac{1}{2}$ −$\frac{1}{4}$) = $\frac{\pi }{2}$。
+
+- （或圆盘法：V = ∫<sub>0</sub><sup>1</sup> πx²dy = π∫<sub>0</sub><sup>1</sup>(1 −y)dy = $\frac{\pi }{2}$。）
+
+## 5.
+
+**【答案】** $\frac{\pi }{12}$
+
+**【解析】** 面积A = ($\frac{1}{2}$)∫<sub>0</sub><sup>$\frac{\pi }{3}$</sup> r²dθ = ($\frac{1}{2}$)∫<sub>0</sub><sup>$\frac{\pi }{3}$</sup> sin²3θ dθ。
+
+- 令u = 3θ：= ($\frac{1}{6}$)∫<sub>0</sub><sup>π</sup> sin²u du = ($\frac{1}{6}$)·($\frac{\pi }{2}$) = $\frac{\pi }{12}$。
+
+## 6.
+
+**【答案】** ln 2
+
+**【解析】** $\frac{1}{x(x + 1)}$ = $\frac{1}{x}$ −$\frac{1}{x + 1}$，原式= [ln x −ln(x + 1)]<sub>1</sub><sup>+∞</sup>= 0 −(0 −ln 2) = ln 2。
+
+## 7.
+
+**【答案】** 2
+
+**【解析】** x = 1 时1 + y + y³ = 1，即y(y² + 1) = 0，得y(1) = 0。
+
+- 两边求导：2x + y + xy′ + 3y²y′ = 0。代x = 1，y = 0：2 + y′(1) = 0，y′(1) = −2。
+
+- 再求导：2 + y′ + y′ + xy″ + 6y(y′)² + 3y²y″ = 0。代x = 1，y = 0，y′ = −2：2 −4 + y″(1) = 0，故y″(1) =2。
+
+## 8.
+
+**【答案】** 31e
+
+**【解析】** f(x) = x²e<sup>x</sup> + x²，x² 的5 阶导数为0，故f<sup>(5)</sup> = (x²e<sup>x</sup>)<sup>(5)</sup>。
+
+- 由Leibniz 公式：(x²e<sup>x</sup>)<sup>(5)</sup> = x²e<sup>x</sup> + C(5,1)·2x·e<sup>x</sup> + C(5,2)·2·e<sup>x</sup> = e<sup>x</sup>(x² + 10x + 20)。
+
+- f<sup>(5)</sup>(1) = e(1 + 10 + 20) = 31e。
+
+## 9.
+
+**【答案】** $\frac{3}{2}$
+
+**【解析】** 令t = $\frac{1}{x}$ →0：原式= ($\frac{1}{t}$)[e<sup>t</sup> −($\frac{1}{t}$)ln(1 + t)] = $\frac{t e^{t} −\ln (1 + t)}{t^{2}}$。
+
+- t e<sup>t</sup> = t + t² + $\frac{t^{3}}{2}$ + $\frac{t^{4}}{6}$ + …，ln(1 + t) = t −$\frac{t^{2}}{2}$ + $\frac{t^{3}}{3}$ −$\frac{t^{4}}{4}$ + …
+
+- 分子= ($\frac{3}{2}$)t² + ($\frac{1}{6}$)t³ + …，除以t² →$\frac{3}{2}$。
+
+## 10.
+
+**【答案】** 6
+
+**【解析】** x′ = −3cos²t·sin t，y′ = 3sin²t·cos t，ds = 3|sin t cos t|dt = ($\frac{3}{2}$)|sin 2t|dt。
+
+- s = ($\frac{3}{2}$)∫<sub>0</sub><sup>2π</sup>|sin 2t|dt = ($\frac{3}{2}$)·2∫<sub>0</sub><sup>π</sup>|sin 2t|dt = ($\frac{3}{2}$)·2·2 = 6。
+
+- （星形线总长为6a，本题a = 1。）
+
+## 11.
+
+**【答案】** ($\frac{x^{2} −1}{2}$)·ln|$\frac{x −1}{x + 1}$| −x + C
+
+**【解析】** 记L = ln|$\frac{x −1}{x + 1}$|，则L′ = $\frac{1}{x −1}$ −$\frac{1}{x + 1}$ = $\frac{2}{x^{2} −1}$（|x| &gt; 1）。
+
+- 分部积分：∫xL dx = ($\frac{x^{2}}{2}$)L −∫($\frac{x^{2}}{2}$)·$\frac{2}{x^{2} −1}$dx = ($\frac{x^{2}}{2}$)L −∫$\frac{x^{2}}{x^{2} −1}$dx。
+
+- ∫$\frac{x^{2}}{x^{2} −1}$dx = ∫[1 + $\frac{1}{x^{2} −1}$]dx = x + ($\frac{1}{2}$)L。
+
+- 故原式= ($\frac{x^{2}}{2}$)L −x −($\frac{1}{2}$)L + C = ($\frac{x^{2} −1}{2}$)·ln|$\frac{x −1}{x + 1}$| −x + C。
+
+## 12.
+
+**【答案】** $\frac{\cos  1 −1}{4}$
+
+**【解析】** 记F(x) = ∫<sub>1</sub><sup>x</sup> $\frac{\sin  t^{2}}{t}$ dt，则F(1) = 0，F′(x) = $\frac{\sin  x^{2}}{x}$。
+
+- 分部积分：∫<sub>0</sub><sup>1</sup> xF(x)dx = [ ($\frac{x^{2}}{2}$)F(x) ]<sub>0</sub><sup>1</sup> −∫<sub>0</sub><sup>1</sup> ($\frac{x^{2}}{2}$)·F′(x)dx = ($\frac{1}{2}$)F(1) −($\frac{1}{2}$)∫<sub>0</sub><sup>1</sup> x sin x² dx。
+
+- 由F(1) = 0 及∫<sub>0</sub><sup>1</sup> x sin x² dx = [ −($\frac{1}{2}$)cos x² ]<sub>0</sub><sup>1</sup> = $\frac{1 −\cos  1}{2}$，
+
+- 得原式= −($\frac{1}{2}$)·$\frac{1 −\cos  1}{2}$ = $\frac{\cos  1 −1}{4}$。
+
+## 13.
+
+**【答案】** 当t = ln 2 时取最大值S(ln 2) = $\frac{3 + 4\ln  2}{64}$
+
+**【解析】** ∫xe<sup>−2x</sup>dx = −e<sup>−2x</sup>($\frac{x}{2}$ + $\frac{1}{4}$) + C，故S(t) = ∫<sub>t</sub><sup>2t</sup> xe<sup>−2x</sup>dx = ($\frac{1}{4}$)[ e<sup>−2t</sup>(2t + 1) −e<sup>−4t</sup>(4t + 1) ]。
+
+- S′(t) = ($\frac{1}{4}$)[ −2e<sup>−2t</sup>(2t + 1) + 2e<sup>−2t</sup> + 4e<sup>−4t</sup>(4t + 1) −4e<sup>−4t</sup> ] = t(4e<sup>−4t</sup> −e<sup>−2t</sup>) = t·e<sup>−2t</sup>(4e<sup>−2t</sup> −1)。
+
+- 令S′ = 0 得e<sup>2t</sup> = 4，t = ln 2：0 &lt; t &lt; ln 2 时S′ &gt; 0，t &gt; ln 2 时S′ &lt; 0，故t = ln 2 为唯一极大值点（最大值点）。
+
+- S(ln 2) = ($\frac{1}{4}$)[ ($\frac{1}{4}$)(2ln 2 + 1) −($\frac{1}{16}$)(4ln 2 + 1) ] = ($\frac{1}{64}$)(8ln 2 + 4 −4ln 2 −1) = $\frac{3 + 4\ln  2}{64}$。
+
+## 14.
+
+**【答案】** (1) 由e<sup>a</sup> −a = 1 + $\frac{a^{2}}{2}$ + O(a³) 得b<sub>ₙ</sub> = ln(e<sup>aₙ</sup> −a<sub>ₙ</sub>) ∈(0, $\frac{3a_{_{n}}^{2}}{4}$)；$\frac{(2) b_{_{n}}}{a_{_{n}}}$ &lt; $\frac{\frac{3}{4}}{n^{2}}$，正项级数收敛⇒部分和极限存在
+
+**【解析】** (1) 由e<sup>aₙ</sup> = a<sub>ₙ</sub> + e<sup>bₙ</sup> 得e<sup>bₙ</sup> = e<sup>aₙ</sup> −a<sub>ₙ</sub>。因e<sup>a</sup> &gt; 1 + a（a &gt; 0），故e<sup>bₙ</sup> &gt; 1，b<sub>ₙ</sub> &gt; 0。
+
+- 下证e<sup>a</sup> −a &lt; e<sup>$\frac{3a^{2}}{4}$</sup>（0 &lt; a &lt; 1）：e<sup>a</sup> −a = 1 + $\frac{a^{2}}{2}$ + Σ<sub>k≥3</sub> $\frac{a^{k}}{k!}$，而Σ<sub>k≥3</sub>$\frac{a^{k}}{k!}$ ≤a³Σ<sub>k≥3</sub>$\frac{1}{k!}$ &lt; $\frac{a^{3}}{4}$（因为Σ<sub>k≥3</sub>$\frac{1}{k!}$ = e −$\frac{5}{2}$ ≈0.218 &lt; $\frac{1}{4}$）。
+
+- 又a &lt; 1 ⇒$\frac{a^{2}}{2}$ + $\frac{a^{3}}{4}$ &lt; $\frac{a^{2}}{2}$ + $\frac{a^{2}}{4}$ = $\frac{3a^{2}}{4}$，故e<sup>a</sup> −a &lt; 1 + $\frac{3a^{2}}{4}$ &lt; e<sup>$\frac{3a^{2}}{4}$</sup>（用了e<sup>u</sup> &gt; 1 + u，u =$\frac{3a^{2}}{4}$ &gt; 0）。
+
+- 取对数：b<sub>ₙ</sub> = ln(e<sup>aₙ</sup> −a<sub>ₙ</sub>) &lt; $\frac{3a_{_{n}}^{2}}{4}$。又0 &lt; a<sub>ₙ</sub> &lt; $\frac{1}{n^{2}}$ ≤1 满足上述条件，故0 &lt; b<sub>ₙ</sub> &lt; $\frac{3a_{_{n}}^{2}}{4}$。
+
+- (2) 记S<sub>ₙ</sub> = Σ<sub>k=1</sub><sup>n</sup> $\frac{b_{_{k}}}{a_{_{k}}}$。由(1)：0 &lt; $\frac{b_{_{k}}}{a_{_{k}}}$ &lt; ($\frac{3}{4}$)a<sub>ₖ</sub> &lt; $\frac{3}{4k^{2}}$，故{S<sub>ₙ</sub>} 单调递增，且S<sub>ₙ</sub> &lt; ($\frac{3}{4}$)Σ<sub>k=1</sub><sup>∞</sup>$\frac{1}{k^{2}}$= ($\frac{3}{4}$)·($\frac{\pi ^{2}}{6}$) = $\frac{\pi ^{2}}{8}$，有上界。
+
+- 由单调有界定理，{S<sub>ₙ</sub>} 收敛，即lim<sub>n→∞</sub>($\frac{b_{_{1}}}{a_{_{1}}}$ + … + $\frac{b_{_{n}}}{a_{_{n}}}$) 存在。
+
+## 15.
+
+**【答案】** (1) f″ &lt; 0 ⇒f′ 严格递减，Rolle 定理给零点，唯一；(2) 记M = f(x<sub>₀</sub>)，h = $\frac{M}{2}$，用两条切线把两端“尾巴”的面积压到$\frac{h^{2}}{2p}$、$\frac{h^{2}}{2q}$ 以下，而[x<sub>₁</sub>,x<sub>₂</sub>] 上“缺掉”的面积不少于$\frac{h^{2}}{2p}$ + $\frac{h^{2}}{2q}$
+
+**【解析】** (1) 由f″ &lt; 0，f′ 在[0,1] 上严格单调递减。由f(0) = f(1) = 0 及Rolle 定理，∃x<sub>₀</sub> ∈(0,1) 使f′(x<sub>₀</sub>) =0；严格递减保证零点唯一。
+
+- x ∈(0, x<sub>₀</sub>) 时f′(x) &gt; f′(x<sub>₀</sub>) = 0，f 严格增，f(x) &gt; f(0) = 0；x ∈(x<sub>₀</sub>, 1) 时f′(x) &lt; 0，f 严格减，f(x) &gt; f(1) =0。故x ∈(0,1) 时f(x) &gt; 0。
+
+- (2) 记M = f(x<sub>₀</sub>) &gt; 0，h = $\frac{M}{2}$。f 在[0,x<sub>₀</sub>] 上由0 严格增到M，在[x<sub>₀</sub>,1] 上由M 严格减到0，由介值定理，存在唯一x<sub>₁</sub> ∈(0,x<sub>₀</sub>)、x<sub>₂</sub> ∈(x<sub>₀</sub>,1) 使f(x<sub>₁</sub>) = f(x<sub>₂</sub>) = h。
+
+- 记p = f′(x<sub>₁</sub>) &gt; 0，q = −f′(x<sub>₂</sub>) &gt; 0。由f″ &lt; 0，曲线在任意点切线的下方：x &lt; x<sub>₁</sub> 时f(x) ≤h + p(x −x<sub>₁</sub>)；x &gt;x<sub>₂</sub> 时f(x) ≤h −q(x −x<sub>₂</sub>)。
+
+- 又x ∈[0,x<sub>₁</sub>) 时f′(x) &gt; p，故h = ∫<sub>0</sub><sup>x₁</sup> f′ &gt; p·x<sub>₁</sub>，即x<sub>₁</sub> &lt; $\frac{h}{p}$；同理x ∈(x<sub>₂</sub>,1] 时−f′(x) &gt; q，h = ∫<sub>x₂</sub><sup>1</sup>(−f′) &gt;q(1 −x<sub>₂</sub>)，即1 −x<sub>₂</sub> &lt; $\frac{h}{q}$。
+
+- 于是左尾巴∫<sub>0</sub><sup>x₁</sup> f ≤∫<sub>0</sub><sup>x₁</sup>[h + p(x −x<sub>₁</sub>)]dx = h x<sub>₁</sub> −($\frac{p}{2}$)x<sub>₁</sub>² &lt; h·($\frac{h}{p}$) −($\frac{p}{2}$)($\frac{h}{p}$)² = $\frac{h^{2}}{2p}$（函数u ↦hu −($\frac{p}{2}$)u² 在[0, $\frac{h}{p}$] 上严格增）。
+
+- 同理右尾巴∫<sub>x₂</sub><sup>1</sup> f ≤h(1 −x<sub>₂</sub>) −($\frac{q}{2}$)(1 −x<sub>₂</sub>)² &lt; $\frac{h^{2}}{2q}$。
+
+- 再看中间“缺口”：在[x<sub>₁</sub>, x<sub>₀</sub>] 上f(x) ≤h + p(x −x<sub>₁</sub>)，故M −f(x) ≥h −p(x −x<sub>₁</sub>)；而h = f(x<sub>₀</sub>) −f(x<sub>₁</sub>) = ∫<sub>x₁</sub><sup>x₀</sup>f′ ≤p(x<sub>₀</sub> −x<sub>₁</sub>)，即x<sub>₀</sub> −x<sub>₁</sub> ≥$\frac{h}{p}$。
+
+- 所以∫<sub>x₁</sub><sup>x₀</sup>(M −f) ≥∫<sub>x₁</sub><sup>x₁ + $\frac{h}{p}$</sup>[h −p(x −x<sub>₁</sub>)]dx = $\frac{h^{2}}{2p}$。同理（用f(x) ≤h −q(x −x<sub>₂</sub>)，x<sub>₂</sub> −x<sub>₀</sub> ≥$\frac{h}{q}$）得∫<sub>x₀</sub><sup>x₂</sup>(M −f) ≥$\frac{h^{2}}{2q}$。
+
+- 记D = ∫<sub>x₁</sub><sup>x₂</sup>(M −f) ≥$\frac{h^{2}}{2p}$ + $\frac{h^{2}}{2q}$，则∫<sub>0</sub><sup>1</sup> f = ∫<sub>0</sub><sup>x₁</sup> f + ∫<sub>x₂</sub><sup>1</sup> f + ∫<sub>x₁</sub><sup>x₂</sup> f &lt; $\frac{h^{2}}{2p}$ + $\frac{h^{2}}{2q}$ + [M(x<sub>₂</sub> −x<sub>₁</sub>)−D] ≤M(x<sub>₂</sub> −x<sub>₁</sub>)。
+
+- 即∫<sub>0</sub><sup>1</sup> f(x)dx &lt; f(x<sub>₀</sub>)(x<sub>₂</sub> −x<sub>₁</sub>)。证毕。

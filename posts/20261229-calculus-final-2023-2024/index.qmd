@@ -1,0 +1,228 @@
+---
+title: "2023-2024 学年微积分（甲）Ⅰ期末归档"
+date: '2026-12-29'
+category-path: [MATH, CALCULUS, 历年卷, 期末]
+categories: [期末, 历年卷]
+execute:
+  enabled: false
+---
+
+[返回期末复习入口](/posts/20261229-calculus-final-review/)
+
+[打印试题](/assets/exams/calculus-final/2023-2024/questions.pdf) · [参考解析 PDF](/assets/exams/calculus-final/2023-2024/solutions.pdf)
+
+题目及参考解析按上传资料整理。网页保留原资料的表达，公式排版可对照 PDF 阅读。
+
+## 试题
+
+
+（本卷共 15 题） · 试题
+
+**1．** lim<sub>x→0</sub> (cos x)<sup>csc²x</sup> = ______。
+
+**2．** 已知f(x) 可导，f(2) = 2，f′(2) = 3，设y = f(f(f(x)))，则$\frac{dy}{dx}$|<sub>x=2</sub> = ______。
+
+**3．** 曲线y = x arctan x 在x →−∞时的渐近线方程为______。
+
+**4．** 设y = y(x) 由{ x = 3t −sin t，y = e<sup>t</sup> −cos t } 确定，则$\frac{dy}{dx}$|<sub>t=0</sub> = ______，$\frac{d^{2}y}{dx^{2}}$|<sub>t=0</sub> = ______。
+
+**5．** 已知连续函数f(x) 满足∫<sub>0</sub><sup>1</sup> x²f(x)dx = 3，则∫<sub>0</sub><sup>1</sup> x(∫<sub>1</sub><sup>x</sup> f(t)dt)dx = ______。
+
+**6．** 设反常积分∫<sub>1</sub><sup>+∞</sup>(1 −cos($\frac{1}{x^{p}}$))dx 收敛，则p 的取值范围是______。
+
+**7．** 已知函数y = y(x) 由方程x³ + y³ −sin 3x + 6y = 0 确定，则dy|<sub>x=0</sub> = ______，$\frac{d^{2}y}{dx^{2}}$|<sub>x=0</sub> = ______。
+
+**8．** 曲线{ x = t + sin t，y = 2 + cos t }（0 ≤t ≤2π）的弧长是______。
+
+**9．** 计算函数极限lim<sub>x→0</sub> $\frac{ (\frac{1}{x})\ln (1 + x^{2}) −\sin  x }{x −\sin  x}$。
+
+**10．** 计算极限lim<sub>n→+∞</sub>Σ<sub>k=1</sub><sup>n</sup> $\frac{n}{n^{2} + k(k −1)}$。
+
+**11．** 求不定积分∫$\frac{3x^{2} + x + 1}{(x −1)(x^{2} + 2x + 2)}$ dx。
+
+**12．** 设n 为正整数，n ≠7，试比较(√n)<sup>√(n+1)</sup> 与(√(n+1))<sup>√n</sup> 的大小。
+
+**13．** 设平面有界区域D 由曲线y = arctan x 与直线x = 1 和x 轴围成。(1) 求D 的面积；(2) 求D 绕y 轴旋转所成旋转体的体积。
+
+**14．** 设0 &lt; a<sub>₁</sub> &lt; 1，a<sub>n+1</sub> = a<sub>ₙ</sub>(1 −a<sub>ₙ</sub>)，n = 1,2,3,…。(1) 证明a<sub>ₙ</sub> &lt; $\frac{1}{n + 1}$，n = 2,3,4,…；(2) 证明数列{n a<sub>ₙ</sub>} 收敛；(3) 计算lim<sub>n→+∞</sub>n a<sub>ₙ</sub>。
+
+**15．** 已知函数f(x) 在区间[0,1] 上有二阶导数，且f″(x) &gt; 0，f(0) = ∫<sub>0</sub><sup>1</sup> f(x)dx = 0。证明：(1) f(x) 在区间(0,1) 内存在唯一零点x<sub>₀</sub>；(2) 在(1) 的条件下，当x ∈(0, x<sub>₀</sub>) 时，f(x) &lt; 0；(3) ∫<sub>0</sub><sup>1</sup> xf(x)dx &gt;0。
+
+## 参考答案与解析
+
+
+2023-2024 学年 · 参考答案与解析
+
+## 1.
+
+**【答案】** e<sup>−$\frac{1}{2}$</sup>（即$\frac{1}{√e}$）
+
+**【解析】** 原式= e<sup>L</sup>，其中L = lim<sub>x→0</sub> $\frac{\ln  \cos  x}{\sin ^{2}x}$。
+
+- ln cos x = −$\frac{x^{2}}{2}$ + o(x²)，sin²x ~ x²，故L = $\frac{\lim  (−\frac{x^{2}}{2})}{x^{2}}$ = −$\frac{1}{2}$。
+
+- 所以原极限= e<sup>−$\frac{1}{2}$</sup>。
+
+## 2.
+
+**【答案】** 27
+
+**【解析】** 链式法则：y′ = f′(f(f(x)))·f′(f(x))·f′(x)。
+
+- x = 2 时f(2) = 2，故f(f(2)) = f(2) = 2，三层都在2 处取值。
+
+- y′|<sub>x=2</sub> = f′(2)·f′(2)·f′(2) = 3³ = 27。
+
+## 3.
+
+**【答案】** y = −($\frac{\pi }{2}$)x −1
+
+**【解析】** k = lim<sub>x→−∞</sub>$\frac{y}{x}$ = lim<sub>x→−∞</sub>arctan x = −$\frac{\pi }{2}$。
+
+- b = lim<sub>x→−∞</sub>(y −kx) = lim<sub>x→−∞</sub>x(arctan x + $\frac{\pi }{2}$)。
+
+- x &lt; 0 时arctan x = −$\frac{\pi }{2}$ −arctan($\frac{1}{x}$)，故arctan x + $\frac{\pi }{2}$ = −($\frac{1}{x}$) + $\frac{1}{3x^{3}}$ + …，于是x(arctan x + $\frac{\pi }{2}$)→−1。
+
+- 渐近线为y = −($\frac{\pi }{2}$)x −1。
+
+## 4.
+
+**【答案】** $\frac{dy}{dx}$|<sub>t=0</sub> = $\frac{1}{2}$；$\frac{d^{2}y}{dx^{2}}$|<sub>t=0</sub> = $\frac{1}{2}$
+
+**【解析】** $\frac{dx}{dt}$ = 3 −cos t，$\frac{dy}{dt}$ = e<sup>t</sup> + sin t，t = 0 时分别为2 和1，故$\frac{dy}{dx}$|<sub>t=0</sub> = $\frac{1}{2}$。
+
+- $\frac{dy}{dx}$ = $\frac{e^{t} + \sin  t}{3 −\cos  t}$，对t 求导在t = 0 处：$\frac{ (e^{t} + \cos  t)(3 −\cos  t) −(e^{t} + \sin  t)\sin  t }{3 −\cos  t}$² = $\frac{2\cdot 2 −1\cdot 0}{4}$ = 1。
+
+- $\frac{d^{2}y}{dx^{2}}$|<sub>t=0</sub> = $\frac{1}{\frac{dx}{dt}}$ = $\frac{1}{2}$。
+
+## 5.
+
+**【答案】** −$\frac{3}{2}$
+
+**【解析】** 令F(x) = ∫<sub>1</sub><sup>x</sup> f(t)dt，则F(1) = 0，F′ = f。
+
+- 分部积分：∫<sub>0</sub><sup>1</sup> xF(x)dx = [ ($\frac{x^{2}}{2}$)F(x) ]<sub>0</sub><sup>1</sup> −∫<sub>0</sub><sup>1</sup> ($\frac{x^{2}}{2}$)f(x)dx = ($\frac{1}{2}$)F(1) −($\frac{1}{2}$)·3 = −$\frac{3}{2}$。
+
+## 6.
+
+**【答案】** p &gt; $\frac{1}{2}$
+
+**【解析】** x →+∞时$\frac{1}{x^{p}}$ →0，1 −cos($\frac{1}{x^{p}}$) ~ ($\frac{1}{2}$)·$\frac{1}{x^{2p}}$。
+
+- 被积函数非负，由比较判别法，原积分收敛⟺∫<sub>1</sub><sup>+∞</sup>$\frac{dx}{x^{2p}}$ 收敛⟺2p &gt; 1 ⟺p &gt; $\frac{1}{2}$。
+
+## 7.
+
+**【答案】** dy|<sub>x=0</sub> = ($\frac{1}{2}$)dx；$\frac{d^{2}y}{dx^{2}}$|<sub>x=0</sub> = 0
+
+**【解析】** x = 0 时y³ + 6y = 0，因y² + 6 &gt; 0 得y(0) = 0。
+
+- 两边求导：3x² + 3y²y′ −3cos 3x + 6y′ = 0。代x = 0，y = 0：−3 + 6y′(0) = 0，y′(0) = $\frac{1}{2}$，故dy|<sub>x=0</sub> =($\frac{1}{2}$)dx。
+
+- 再求导：6x + 6y(y′)² + 3y²y″ + 9sin 3x + 6y″ = 0。代x = 0，y = 0，y′ = $\frac{1}{2}$：6y″(0) = 0，故y″(0) = 0。
+
+## 8.
+
+**【答案】** 8
+
+**【解析】** x′ = 1 + cos t，y′ = −sin t，ds = √((1 + cos t)² + sin²t)dt = √(2 + 2cos t)dt = 2|cos($\frac{t}{2}$)|dt。
+
+- s = ∫<sub>0</sub><sup>2π</sup> 2|cos($\frac{t}{2}$)|dt = 4∫<sub>0</sub><sup>π</sup>|cos u|du（令u = $\frac{t}{2}$）
+
+- = 4( ∫<sub>0</sub><sup>$\frac{\pi }{2}$</sup>cos u du −∫<sub>$\frac{\pi }{2}$</sub><sup>π</sup>cos u du ) = 4(1 + 1) = 8。
+
+## 9.
+
+**【答案】** −2
+
+**【解析】** Taylor 展开：($\frac{1}{x}$)ln(1 + x²) = ($\frac{1}{x}$)(x² −$\frac{x^{4}}{2}$ + …) = x −$\frac{x^{3}}{2}$ + o(x³)。
+
+- sin x = x −$\frac{x^{3}}{6}$ + o(x³)。
+
+- 分子= (x −$\frac{x^{3}}{2}$) −(x −$\frac{x^{3}}{6}$) + o(x³) = −$\frac{x^{3}}{3}$ + o(x³)；分母x −sin x = $\frac{x^{3}}{6}$ + o(x³)。
+
+- 极限= $\frac{−\frac{1}{3}}{\frac{1}{6}}$ = −2。
+
+## 10.
+
+**【答案】** $\frac{\pi }{4}$
+
+**【解析】** 提$\frac{1}{n}$：Σ<sub>k=1</sub><sup>n</sup> ($\frac{1}{n}$)·$\frac{1}{1 + \frac{k(k −1)}{n^{2}}}$。
+
+- 记x<sub>ₖ</sub> = $\frac{k}{n}$，则$\frac{k(k −1)}{n^{2}}$ = x<sub>ₖ</sub>² −$\frac{x_{_{k}}}{n}$；因0 ≤$\frac{x_{_{k}}}{n}$ ≤$\frac{1}{n}$ →0，该项影响一致地趋于0（可squeeze 证明）。
+
+- 由定积分定义（黎曼和），极限= ∫<sub>0</sub><sup>1</sup> $\frac{dx}{1 + x^{2}}$ = arctan x|<sub>0</sub><sup>1</sup> = $\frac{\pi }{4}$。
+
+## 11.
+
+**【答案】** ln|x −1| + ln(x² + 2x + 2) −arctan(x + 1) + C
+
+**【解析】** 部分分式：$\frac{3x^{2} + x + 1}{(x −1)(x^{2} + 2x + 2)}$ = $\frac{A}{x −1}$ + $\frac{Bx + C}{x^{2} + 2x + 2}$。
+
+- 去分母：3x² + x + 1 = A(x² + 2x + 2) + (Bx + C)(x −1)。令x = 1 得5 = 5A，A = 1；比较x² 系数：A + B= 3，B = 2；比较常数项：2A −C = 1，C = 1。
+
+- 故被积式= $\frac{1}{x −1}$ + $\frac{2x + 1}{x^{2} + 2x + 2}$ = $\frac{1}{x −1}$ + $\frac{2(x + 1) −1}{(x + 1)^{2} + 1}$。
+
+- 积分得ln|x −1| + ln(x² + 2x + 2) −arctan(x + 1) + C。
+
+## 12.
+
+**【答案】** 1 ≤n ≤6 时(√n)<sup>√(n+1)</sup> &lt; (√(n+1))<sup>√n</sup>；n ≥8 时(√n)<sup>√(n+1)</sup> &gt; (√(n+1))<sup>√n</sup>（n = 7 时也是“&gt;”）
+
+**【解析】** 两边取对数（均为正数）：(√(n+1))ln(√n) 与(√n)ln(√(n+1))，同除($\frac{1}{2}$)√n·√(n+1) 后等价于比较$\frac{\ln  n}{√n}$ 与$\frac{\ln (n + 1)}{√(n + 1)}$。
+
+- 设h(t) = $\frac{\ln  t}{√t}$（t &gt; 0），h′(t) = $\frac{1 −(\frac{1}{2})\ln  t}{t^{\frac{3}{2}}}$：t &lt; e² 时h′ &gt; 0，t &gt; e² 时h′ &lt; 0，h 在t = e² ≈7.39 处取最大值。
+
+- n ≤6 时n, n + 1 ≤7 &lt; e²，h 严格增，h(n) &lt; h(n + 1)；n ≥8 时n, n + 1 &gt; e²，h 严格减，h(n) &gt; h(n +1)。
+
+- 故1 ≤n ≤6 时(√n)<sup>√(n+1)</sup> &lt; (√(n+1))<sup>√n</sup>；n ≥8 时不等式反向。（n = 7 时数值上h(7) ≈0.73554 &gt; h(8) ≈0.73513，同样是“&gt;”。）
+
+## 13.
+
+**【答案】** $\frac{(1) \pi }{4}$ −($\frac{1}{2}$)ln 2；$\frac{(2) \pi ^{2}}{2}$ −π
+
+**【解析】** D 为0 ≤x ≤1，0 ≤y ≤arctan x。
+
+- (1) A = ∫<sub>0</sub><sup>1</sup> arctan x dx = [x arctan x]<sub>0</sub><sup>1</sup> −∫<sub>0</sub><sup>1</sup> $\frac{x}{1 + x^{2}}$dx = $\frac{\pi }{4}$ −($\frac{1}{2}$)ln 2。
+
+- (2) 柱壳法：V = 2π∫<sub>0</sub><sup>1</sup> x arctan x dx = 2π( [ ($\frac{x^{2}}{2}$)arctan x ]<sub>0</sub><sup>1</sup> −($\frac{1}{2}$)∫<sub>0</sub><sup>1</sup> $\frac{x^{2}}{1 + x^{2}}$dx )。
+
+- 而∫<sub>0</sub><sup>1</sup> $\frac{x^{2}}{1 + x^{2}}$dx = ∫<sub>0</sub><sup>1</sup>(1 −$\frac{1}{1 + x^{2}}$)dx = 1 −$\frac{\pi }{4}$。
+
+- 故V = 2π[ $\frac{\pi }{8}$ −($\frac{1}{2}$)(1 −$\frac{\pi }{4}$) ] = 2π($\frac{\pi }{4}$ −$\frac{1}{2}$) = $\frac{\pi ^{2}}{2}$ −π。
+
+## 14.
+
+**【答案】** (3) lim<sub>n→+∞</sub>n a<sub>ₙ</sub> = 1
+
+**【解析】** (1) n = 2：a<sub>₂</sub> = a<sub>₁</sub>(1 −a<sub>₁</sub>) ≤$\frac{1}{4}$ &lt; $\frac{1}{3}$，成立。设a<sub>ₙ</sub> &lt; $\frac{1}{n + 1}$（n ≥2），注意$\frac{1}{a_{n+1}}$ = $\frac{1}{a_{_{n}}(1−a_{_{n}})}$ = ($\frac{1}{a_{_{n}}}$)·$\frac{1}{1 −a_{_{n}}}$ &gt; ($\frac{1}{a_{_{n}}}$)(1 + a<sub>ₙ</sub>) &gt; $\frac{1}{a_{_{n}}}$ + 1（因为($\frac{1}{a_{_{n}}}$)·a<sub>ₙ</sub> = 1）。
+
+- 由归纳假设$\frac{1}{a_{_{n}}}$ &gt; n + 1，得$\frac{1}{a_{n+1}}$ &gt; n + 2，即a<sub>n+1</sub> &lt; $\frac{1}{n + 2}$。故对一切n ≥2，a<sub>ₙ</sub> &lt; $\frac{1}{n + 1}$。
+
+- (2) 由a<sub>ₙ</sub> &lt; $\frac{1}{n + 1}$ 知0 &lt; a<sub>ₙ</sub> &lt; 1（n ≥2），且(n + 1)a<sub>n+1</sub> = (n + 1)a<sub>ₙ</sub>(1 −a<sub>ₙ</sub>) ≥n a<sub>ₙ</sub> ⟺1 ≥(n + 1)a<sub>ₙ</sub>，由(1) 成立（严格不等号），故{n a<sub>ₙ</sub>} 从n = 2 起严格单调递增，又n a<sub>ₙ</sub> &lt; $\frac{n}{n + 1}$ &lt; 1 有上界。
+
+- 由单调有界定理，{n a<sub>ₙ</sub>} 收敛，记极限为L &gt; 0。
+
+- (3) 由$\frac{1}{a_{n+1}}$ −$\frac{1}{a_{_{n}}}$ = $\frac{1}{a_{_{n}}(1 −a_{_{n}})}$ −$\frac{1}{a_{_{n}}}$ = $\frac{1}{1 −a_{_{n}}}$ = 1 + $\frac{a_{_{n}}}{1 −a_{_{n}}}$，累加得$\frac{1}{a_{_{n}}}$ = $\frac{1}{a_{_{1}}}$ + (n −1) +Σ<sub>k=1</sub><sup>n−1</sup> $\frac{a_{_{k}}}{1 −a_{_{k}}}$。
+
+- 由n a<sub>ₙ</sub> →L 得a<sub>ₙ</sub> = $\frac{L}{n}$ + o($\frac{1}{n}$)，故$\frac{a_{_{k}}}{1 −a_{_{k}}}$ = $\frac{L}{k}$ + o($\frac{1}{k}$)，从而Σ<sub>k=1</sub><sup>n−1</sup> $\frac{a_{_{k}}}{1 −a_{_{k}}}$ = L·ln n +O(1)。
+
+- 于是$\frac{1}{a_{_{n}}}$ = n + L·ln n + O(1)，n a<sub>ₙ</sub> = $\frac{n}{n + L\cdot \ln  n + O(1)}$ = $\frac{1}{1 + \frac{L(\ln  n)}{n} + O(\frac{1}{n})}$ →1，故L = 1。
+
+## 15.
+
+**【答案】** 关键：f″ &gt; 0 ⇒f 严格凸⇒h(x) = $\frac{f(x)}{x}$ 在(0,1] 上严格递增，其零点唯一；第(3) 问用∫xf =∫(x −x<sub>₀</sub>)f，被积式恒正
+
+**【解析】** (1) 由f″ &gt; 0，f 在[0,1] 上严格凸。对0 &lt; x &lt; y ≤1，x = (1 −t)·0 + t·y（t = $\frac{x}{y}$ ∈(0,1)），f(x) &lt;(1 −t)f(0) + t f(y) = t f(y)，即$\frac{f(x)}{x}$ &lt; $\frac{f(y)}{y}$。故h(x) = $\frac{f(x)}{x}$ 在(0,1] 上严格递增，f 在(0,1] 内至多一个零点。
+
+- 若f 在(0,1] 内没有零点，则h 在(0,1] 上不变号（严格增减函数若既有正值又有负值必有零点），即f 在(0,1] 上恒正或恒负，从而∫<sub>0</sub><sup>1</sup> f(x)dx ≠0（因f 连续且f(0) = 0），与∫<sub>0</sub><sup>1</sup> f = 0 矛盾。
+
+- 故f 在(0,1) 内恰有一个零点x<sub>₀</sub>。
+
+- (2) 对x ∈(0, x<sub>₀</sub>)，由h 严格递增：h(x) &lt; h(x<sub>₀</sub>) = 0，故f(x) = x·h(x) &lt; 0（同理x ∈(x<sub>₀</sub>, 1] 时f(x) &gt; 0）。
+
+- (3) 因∫<sub>0</sub><sup>1</sup> f(x)dx = 0，∫<sub>0</sub><sup>1</sup> xf(x)dx = ∫<sub>0</sub><sup>1</sup>(x −x<sub>₀</sub>)f(x)dx。
+
+- x ∈(0, x<sub>₀</sub>) 时x −x<sub>₀</sub> &lt; 0，f(x) &lt; 0，乘积为正；x ∈(x<sub>₀</sub>, 1] 时x −x<sub>₀</sub> &gt; 0，f(x) &gt; 0，乘积亦为正（仅在x = x<sub>₀</sub>处为0）。
+
+- 被积函数连续、非负且在(0,x<sub>₀</sub>)（或(x<sub>₀</sub>,1)）上连续正值，故积分严格大于0，即∫<sub>0</sub><sup>1</sup> xf(x)dx &gt; 0。

@@ -1,0 +1,206 @@
+---
+title: "2017-2018 学年微积分（甲）Ⅰ期末归档"
+date: '2026-12-29'
+category-path: [MATH, CALCULUS, 历年卷, 期末]
+categories: [期末, 历年卷]
+execute:
+  enabled: false
+---
+
+[返回期末复习入口](/posts/20261229-calculus-final-review/)
+
+[打印试题](/assets/exams/calculus-final/2017-2018/questions.pdf) · [参考解析 PDF](/assets/exams/calculus-final/2017-2018/solutions.pdf)
+
+题目及参考解析按上传资料整理。网页保留原资料的表达，公式排版可对照 PDF 阅读。
+
+## 试题
+
+
+（本卷共 14 题） · 试题
+
+**1．** （8 分）设a，b 为实常数，已知函数f(x) = (2017 + x)<sup>x</sup> + b（x ≥0），f(x) = a(1 −x)<sup>$\frac{1}{x}$</sup>（x &lt;0），在x = 0 处可导，试求a、b 的值。
+
+**2．** （7 分）计算极限：lim<sub>x→+∞</sub>( ∛(x³ + x² + 1) −∜(x⁴ + 1) )。
+
+**3．** （5 分）设f(x) = arctan x，试求f<sup>(2018)</sup>(0) 的值。
+
+**4．** （5 分）用ε−N 语言证明：lim<sub>n→+∞</sub>$\frac{2n^{2} + 1}{3n^{2} + 4}$ = $\frac{2}{3}$。
+
+**5．** （5 分）设f(t) = sin($\frac{1}{t}$)（t ≠0），f(t) = 1（t = 0），又设F(x) = ∫<sub>0</sub><sup>x</sup> f(t)dt，试求F′(0) 的值。
+
+**6．** （10 分）设可导函数y = y(x) 满足方程x<sup>y</sup> + y<sup>x</sup> = 2，试求dy |<sub>x=1</sub>。
+
+**7．** （10 分）设y = y(x) 由参数方程x = t −sin t，y = 1 −cos t，t ∈(0,1) 决定，试求y′(x)、y″(x)。
+
+**8．** （7 分）求不定积分∫arctan√($\frac{1 −x}{1 + x}$) dx，x ∈(−1,1)。
+
+**9．** （8 分）求函数y = x³ −3|x| + 1 的极值。
+
+**10．** （8 分）计算反常积分∫<sub>1</sub><sup>+∞</sup>$\frac{\arctan  x}{x^{2}}$ dx 的值。
+
+**11．** （7 分）从半径为r &gt; 0 的圆形铁皮中剪去一个顶点在圆心的扇形，使卷起所得的漏斗具有最大的容积，问此时应剪去的扇形的中心角为多少？
+
+**12．** （5 分）设c &lt; d 是两个实数，f 是开区间(c,d) 上的二阶可导函数，且∀x ∈(c,d)，f″(x) &gt; 0。试证：∀x<sub>₁</sub>，x<sub>₂</sub> ∈(c,d)，且x<sub>₁</sub> &lt; x<sub>₂</sub>，有f($\frac{x_{_{1}} + x_{_{2}}}{2}$) ≤($\frac{1}{x_{_{2}} −x_{_{1}}}$)∫<sub>x₁</sub><sup>x₂</sup> f(t)dt ≤$\frac{f(x_{_{1}}) + f(x_{_{2}})}{2}$。
+
+**13．** （7 分）(1) 证明：∀n ∈N，∫<sub>0</sub><sup>$\frac{\pi }{2}$</sup>(sin x)<sup>n</sup>dx = ∫<sub>0</sub><sup>$\frac{\pi }{2}$</sup>(cos x)<sup>n</sup>dx；(2) 记I<sub>ₙ</sub> = ∫<sub>0</sub><sup>$\frac{\pi }{2}$</sup>(sin x)<sup>n</sup>dx，证明∀n ∈N，n ≥2，有I<sub>ₙ</sub> = ($\frac{n −1}{n}$)I<sub>n−2</sub>；(3) 证明：∀n ∈N+，I<sub>2n</sub> = [$\frac{(2n −1)!!}{(2n)!!}$]·($\frac{\pi }{2}$)，∀n∈N，I<sub>2n+1</sub> = $\frac{(2n)!!}{(2n + 1)!!}$；(4) 证明Wallis 公式：lim<sub>n→+∞</sub>$\frac{(n!)^{2}2^{2n}}{(2n)!√n}$ = √π。
+
+**14．** （8 分）(1) ∀n ∈Z+，令a<sub>ₙ</sub> = $\frac{n!e^{n}}{n^{n+\frac{1}{2}}}$，试证明正数数列{a<sub>ₙ</sub>} 单调递减。从而由单调有界数列必有极限得数列{a<sub>ₙ</sub>} 收敛，记其极限为α；(2) ∀n ∈Z+，令b<sub>ₙ</sub> = a<sub>ₙ</sub> e<sup>−$\frac{1}{4n}$</sup>，试证明数列{b<sub>ₙ</sub>} 单调递增。又lim<sub>n→+∞</sub>b<sub>ₙ</sub> = α，由此可得α &gt; 0；(3) 利用Wallis 公式证明α = √(2π)；(4) 证明最简形式的Stirling 公式：n! ~ √(2πn)($\frac{n}{e}$)<sup>n</sup>（n →∞）。
+
+## 参考答案与解析
+
+
+2017-2018 学年 · 参考答案与解析
+
+## 1.
+
+**【答案】** a = −2e·ln2017，b = −2ln2017 −1
+
+**【解析】** 连续性：f(0+) = lim<sub>x→0+</sub>[(2017 + x)<sup>x</sup> + b] = e<sup>0</sup> + b = 1 + b；f(0−) = lim<sub>x→0−</sub>a(1 −x)<sup>$\frac{1}{x}$</sup> = a·e<sup>lim</sup> <sup>$\frac{\ln (1−x)}{x}$</sup> = $\frac{a}{e}$。故1 + b = $\frac{a}{e}$。
+
+- 左导数：x→0−时(1 −x)<sup>$\frac{1}{x}$</sup> = e<sup>−1</sup>(1 −$\frac{x}{2}$ + o(x))，故f′<sub>₋</sub>(0) = $\frac{\lim  [a e^{−1}(1 −\frac{x}{2}) −\frac{a}{e}]}{x}$ = −$\frac{a}{2e}$。
+
+- 右导数：x→0+ 时(2017 + x)<sup>x</sup> = e<sup>x ln(2017 + x)</sup> = e<sup>x ln2017 + o(x)</sup> = 1 + x ln2017 + o(x)，f(0) = 1 + b，故f′<sub>₊</sub>(0)= ln2017。
+
+- f′(0) 存在⇒−$\frac{a}{2e}$ = ln2017，得a = −2e·ln2017；再由1 + b = $\frac{a}{e}$ = −2ln2017 得b = −2ln2017 −1。
+
+## 2.
+
+**【答案】** $\frac{1}{3}$
+
+**【解析】** ∛(x³ + x² + 1) = x(1 + $\frac{1}{x}$ + $\frac{1}{x^{3}}$)<sup>$\frac{1}{3}$</sup> = x[1 + $\frac{1}{3x}$ −$\frac{1}{9x^{2}}$ + o($\frac{1}{x^{2}}$)] = x + $\frac{1}{3}$ −$\frac{1}{9x}$ +o($\frac{1}{x}$)。
+
+- ∜(x⁴ + 1) = x(1 + $\frac{1}{x^{4}}$)<sup>$\frac{1}{4}$</sup> = x + $\frac{1}{4x^{3}}$ + o($\frac{1}{x^{3}}$)。
+
+- 两者相减→$\frac{1}{3}$。
+
+## 3.
+
+**【答案】** 0
+
+**【解析】** arctan x = Σ<sub>n=0</sub><sup>∞</sup>$\frac{(−1)^{n}x^{2n+1}}{2n+1}$，只含奇次幂，x<sup>2018</sup> 的系数为0。
+
+- 故f<sup>(2018)</sup>(0) = 2018!·0 = 0。
+
+## 4.
+
+**【答案】** 取N = ⌈√($\frac{5}{9\varepsilon }$)⌉
+
+**【解析】** |$\frac{2n^{2} + 1}{3n^{2} + 4}$ −$\frac{2}{3}$| = $\frac{|3(2n^{2} + 1) −2(3n^{2} + 4)|}{3(3n^{2} + 4)}$ = $\frac{5}{3(3n^{2} + 4)}$ ≤$\frac{5}{9n^{2}}$。
+
+- ∀ε &gt; 0，取N = ⌈√($\frac{5}{9\varepsilon }$)⌉，当n &gt; N 时$\frac{5}{9n^{2}}$ &lt; ε，即|$\frac{2n^{2}+1}{3n^{2}+4}$ −$\frac{2}{3}$| &lt; ε。故极限为$\frac{2}{3}$。
+
+## 5.
+
+**【答案】** F′(0) = 0
+
+**【解析】** F′(0) = lim<sub>x→0</sub> $\frac{F(x) −F(0)}{x}$ = lim<sub>x→0</sub> ($\frac{1}{x}$)∫<sub>0</sub><sup>x</sup> sin($\frac{1}{t}$)dt。
+
+- 令u = $\frac{1}{t}$：($\frac{1}{x}$)∫<sub>0</sub><sup>x</sup> sin($\frac{1}{t}$)dt = ($\frac{1}{x}$)∫<sub>$\frac{1}{x}$</sub><sup>+∞</sup>$\frac{\sin  u}{u^{2}}$ du（x&gt;0；x&lt;0 同理）。
+
+- 分部积分：∫<sub>$\frac{1}{x}$</sub><sup>+∞</sup>$\frac{\sin  u}{u^{2}}$ du = [−$\frac{\cos  u}{u^{2}}$]... = x²cos($\frac{1}{x}$) −2∫<sub>$\frac{1}{x}$</sub><sup>+∞</sup>$\frac{\cos  u}{u^{3}}$ du，第二项绝对值≤2x²，故整个积分O(x²)，除以x 后→0。
+
+- f 有界（|f| ≤1）不影响结论，故F′(0) = 0。
+
+## 6.
+
+**【答案】** dy|<sub>x=1</sub> = −dx（即y′(1) = −1）
+
+**【解析】** x = 1 代入：1 + y = 2，得y(1) = 1。
+
+- 对x 求导：(x<sup>y</sup>)′ = x<sup>y</sup>(y′ln x + $\frac{y}{x}$)；(y<sup>x</sup>)′ = y<sup>x</sup>(ln y + x·$\frac{y' }{y}$)。
+
+- 在(1,1) 处：x<sup>y</sup> = 1，y<sup>x</sup> = 1，ln x = ln y = 0，得1·(0 + 1) + 1·(0 + y′) = 0，即1 + y′ = 0，y′(1) = −1。
+
+- 故dy|<sub>x=1</sub> = y′(1)dx = −dx。
+
+## 7.
+
+**【答案】** y′(x) = cot($\frac{t}{2}$)；y″(x) = −$\frac{1}{4\sin ^{4}(\frac{t}{2})}$
+
+**【解析】** $\frac{dx}{dt}$ = 1 −cos t，$\frac{dy}{dt}$ = sin t，故y′ = $\frac{\sin  t}{1 −\cos  t}$ = cot($\frac{t}{2}$)。
+
+- y″ = $\frac{\frac{d}{dt} \cot (\frac{t}{2})}{\frac{dx}{dt}}$ = $\frac{−(\frac{1}{2})\csc ^{2}(\frac{t}{2})}{1 −\cos  t}$ = −$\frac{\frac{1}{2}}{\sin ^{2}(\frac{t}{2})\cdot 2\sin ^{2}(\frac{t}{2})}$ =−$\frac{1}{4\sin ^{4}(\frac{t}{2})}$。
+
+## 8.
+
+**【答案】** ($\frac{1}{2}$)[ x·arccos x −√(1 −x²) ] + C
+
+**【解析】** 令x = cos 2θ，则√($\frac{1 −x}{1 + x}$) = tan θ，arctan√($\frac{1−x}{1+x}$) = θ = ($\frac{1}{2}$)arccos x。
+
+- 原式= ($\frac{1}{2}$)∫arccos x dx = ($\frac{1}{2}$)[ x arccos x −√(1 −x²) ] + C（分部积分）。
+
+## 9.
+
+**【答案】** 极大值y(0) = 1；极小值y(1) = −1
+
+**【解析】** x &gt; 0：y = x³ −3x + 1，y′ = 3x² −3 = 0 →x = 1，y″ = 6x &gt; 0，极小值y(1) = −1。
+
+- x &lt; 0：y = x³ + 3x + 1，y′ = 3x² + 3 &gt; 0，无驻点，函数递增。
+
+- x = 0 处y′<sub>₋</sub>(0) = 3 &gt; 0，y′<sub>₊</sub>(0) = −3 &lt; 0，且y 在0 两侧都小于y(0) = 1，故x = 0 为极大值点，极大值y(0)= 1。
+
+## 10.
+
+**【答案】** $\frac{\pi }{4}$ + ($\frac{1}{2}$)ln2
+
+**【解析】** 分部：∫$\frac{\arctan  x}{x^{2}}$ dx = −$\frac{\arctan  x}{x}$ + ∫$\frac{dx}{x(1 + x^{2})}$。
+
+- [−$\frac{\arctan  x}{x}$]<sub>₁</sub><sup>+∞</sup>= 0 −(−$\frac{\pi }{4}$) = $\frac{\pi }{4}$。
+
+- ∫<sub>1</sub><sup>+∞</sup>$\frac{dx}{x(1+x^{2})}$ = ∫<sub>1</sub><sup>+∞</sup>($\frac{1}{x}$ −$\frac{x}{1+x^{2}}$)dx = [ln x −($\frac{1}{2}$)ln(1+x²)]<sub>₁</sub><sup>+∞</sup>= 0 −(−($\frac{1}{2}$)ln2) =($\frac{1}{2}$)ln2。
+
+- 合计$\frac{\pi }{4}$ + ($\frac{1}{2}$)ln2。
+
+## 11.
+
+**【答案】** 剪去角为2π(1 −√($\frac{2}{3}$))，即约66.1°（剩余2π√($\frac{2}{3}$) ≈293.9°）
+
+**【解析】** 设留下卷成漏斗的扇形圆心角为θ（0 &lt; θ &lt; 2π），则漏斗母线l = r，底面半径ρ = $\frac{r\theta }{2\pi }$，高h= √(r² −ρ²)。
+
+- V = ($\frac{1}{3}$)πρ²h = $\frac{r^{3}}{12\pi }$·θ²·√(1 −$\frac{\theta ^{2}}{4\pi ^{2}}$)，只需使θ⁴(1 −$\frac{\theta ^{2}}{4\pi ^{2}}$) 最大。
+
+- 求导：4θ³(1 −$\frac{\theta ^{2}}{4\pi ^{2}}$) −$\frac{\theta ^{5}}{2\pi ^{2}}$ = 0 →θ² = $\frac{8\pi ^{2}}{3}$ →θ = 2π√($\frac{2}{3}$)。
+
+- 故应剪去2π −θ = 2π(1 −√($\frac{2}{3}$))（≈1.153 rad ≈66.1°）。
+
+## 12.
+
+**【答案】** Hermite–Hadamard 不等式，用凸函数的切线（下界）与割线（上界）夹逼
+
+**【解析】** f″ &gt; 0 ⇒f 严格凸。记m = $\frac{x_{_{1}} + x_{_{2}}}{2}$。凸函数在m 处的切线在图像下方：f(t) ≥f(m) + f′(m)(t −m)，两边在[x<sub>₁</sub>, x<sub>₂</sub>] 上积分得∫<sub>x₁</sub><sup>x₂</sup> f(t)dt ≥(x<sub>₂</sub> −x<sub>₁</sub>)f(m)（切线一次项积分为0），即左不等式。
+
+- 凸函数图像在弦下方：对t = (1 −λ)x<sub>₁</sub> + λx<sub>₂</sub>（λ∈[0,1]），f(t) ≤(1 −λ)f(x<sub>₁</sub>) + λf(x<sub>₂</sub>)，积分得∫<sub>x₁</sub><sup>x₂</sup> f(t)dt ≤$\frac{(x_{_{2}} −x_{_{1}})(f(x_{_{1}}) + f(x_{_{2}}))}{2}$，即右不等式。
+
+## 13.
+
+**【答案】** 见解析（换元+ 分部积分+ 递推+ 夹逼）
+
+**【解析】** (1) 令x = $\frac{\pi }{2}$ −t，得∫<sub>0</sub><sup>$\frac{\pi }{2}$</sup>(sin x)<sup>n</sup>dx = ∫<sub>0</sub><sup>$\frac{\pi }{2}$</sup>(cos t)<sup>n</sup>dt。
+
+- (2) I<sub>ₙ</sub> = ∫<sub>0</sub><sup>$\frac{\pi }{2}$</sup> sin<sup>n−1</sup>x d(−cos x) = [−sin<sup>n−1</sup>x·cos x]<sub>₀</sub><sup>$\frac{\pi }{2}$</sup> + (n −1)∫<sub>0</sub><sup>$\frac{\pi }{2}$</sup> sin<sup>n−2</sup>x cos²x dx = 0 + (n −1)(I<sub>n−2</sub> −I<sub>ₙ</sub>) ⇒I<sub>ₙ</sub> = $\frac{n−1}{n}$·I<sub>n−2</sub>。
+
+- (3) I<sub>₀</sub> = $\frac{\pi }{2}$，I<sub>₁</sub> = 1，反复用(2) 得I<sub>2n</sub> = $\frac{(2n−1)!!}{(2n)!!}$·$\frac{\pi }{2}$，I<sub>2n+1</sub> = $\frac{(2n)!!}{(2n+1)!!}$。
+
+- (4) 0 &lt; sin x &lt; 1 于(0, $\frac{\pi }{2}$) ⇒I<sub>2n+1</sub> &lt; I<sub>2n</sub> &lt; I<sub>2n−1</sub>，故$\frac{I_{2n}}{I_{2n−1}}$ →1（夹逼）。
+
+- 而$\frac{I_{2n}}{I_{2n+1}}$ = (2n+1)·[$\frac{I_{2n}}{I_{2n}\cdot ...}$] 计算得$\frac{I_{2n}}{I_{2n+1}}$ = (2n+1)[ $\frac{(2n−1)!!}{(2n)!!}$ ]²·($\frac{\pi }{2}$) →1 ，即[$\frac{(2n)!!}{(2n−1)!!}$]² ~ π(n + $\frac{1}{2}$)。
+
+- 又(2n)!! = 2<sup>n</sup>n! ，(2n−1)!! = $\frac{(2n)!}{2^{n}n!}$ ，代入得$\frac{[\frac{(2n)!}{n!}^{2}]^{2}}{\cdots }$ 化简得$\frac{(n!)^{2}2^{2n}}{(2n)!√n}$ =$\frac{(2n)!!}{(2n−1)!!√n}$ →√π。
+
+## 14.
+
+**【答案】** 见解析；α = lim a<sub>ₙ</sub> = √(2π)
+
+**【解析】** $\frac{(1) a_{_{n}}}{a_{n+1}}$ = ($\frac{1}{e}$)(1 + $\frac{1}{n}$)<sup>n+$\frac{1}{2}$</sup>。取对数：(n + $\frac{1}{2}$)ln(1 + $\frac{1}{n}$) −1；由ln(1+$\frac{1}{n}$) &gt; $\frac{2}{2n+1}$得(n+$\frac{1}{2}$)ln(1+$\frac{1}{n}$) &gt; 1，故$\frac{a_{_{n}}}{a_{n+1}}$ &gt; 1，{a<sub>ₙ</sub>} 递减，a<sub>ₙ</sub> &gt; 0 有下界⇒收敛于α。
+
+- $\frac{(2) b_{n+1}}{b_{_{n}}}$ = ($\frac{a_{n+1}}{a_{_{n}}}$)e<sup>$\frac{1}{4n}$ −$\frac{1}{4(n+1)}$</sup>。需证(n+$\frac{1}{2}$)ln(1+$\frac{1}{n}$) −1 &lt; $\frac{1}{4n(n+1)}$，而左端= $\frac{1}{12n^{2}}$+ O($\frac{1}{n^{3}}$) &lt; $\frac{1}{4n^{2}}$ ≤$\frac{1}{4n(n+1)}$ 足够（或直接展开验证），故{b<sub>ₙ</sub>} 递增。
+
+- b<sub>₁</sub> = a<sub>₁</sub> e<sup>−$\frac{1}{4}$</sup> = e<sup>$\frac{3}{4}$</sup> &gt; 0，b<sub>ₙ</sub> ↑且b<sub>ₙ</sub> →α ⇒α ≥b<sub>₁</sub> &gt; 0。
+
+- (3) 比较a<sub>2n</sub> 与a<sub>ₙ</sub>²：$\frac{a_{2n}}{a_{_{n}}^{2}}$ = $\frac{(2n)!}{ (n!)^{2}2^{2n+\frac{1}{2}}√n }$ = $\frac{1}{ √2\cdot √n\cdot \frac{2^{2n}(n!)^{2}}{(2n)!} }$。
+
+- 而由Wallis 公式$\frac{2^{2n}(n!)^{2}}{(2n)!}$ = $\frac{(2n)!!}{(2n−1)!!}$ ~ √(π n)，故$\frac{a_{2n}}{a_{_{n}}^{2}}$ →$\frac{1}{√(2\pi )}$。
+
+- 左边→$\frac{\alpha }{\alpha ^{2}}$ = $\frac{1}{\alpha }$，故α = √(2π)。
+
+- (4) a<sub>ₙ</sub> →√(2π) 即$\frac{n!e^{n}}{n^{n+\frac{1}{2}}}$ →√(2π)，亦即n! ~ √(2πn)($\frac{n}{e}$)<sup>n</sup>。

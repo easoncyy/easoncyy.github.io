@@ -1,0 +1,51 @@
+---
+title: "微积分（甲）Ⅰ期末复习入口"
+description: "2012–2026 十四套期末卷、按年题目与解析及打印合订本。"
+date: '2026-12-29'
+category-path: [MATH, CALCULUS, 历年卷, 期末]
+categories: [期末, 复习指南]
+---
+
+## 打印与在线复习
+
+[下载打印合订本](/assets/exams/calculus-final/combined.pdf) · [期中复习指南](/posts/20261027-calculus-midterm-review-guide/)
+
+按学年收录 2012–2013 至 2025–2026 共 14 套期末卷。每年均可在线阅读题目与参考解析，也可分别下载试题和答案。
+
+## 年度试卷
+
+| 学年 | 在线归档 | 打印文件 |
+| --- | --- | --- |
+| 2012-2013 | [题目与解析](/posts/20261229-calculus-final-2012-2013/) | [试题](/assets/exams/calculus-final/2012-2013/questions.pdf) · [答案](/assets/exams/calculus-final/2012-2013/solutions.pdf) |
+| 2013-2014 | [题目与解析](/posts/20261229-calculus-final-2013-2014/) | [试题](/assets/exams/calculus-final/2013-2014/questions.pdf) · [答案](/assets/exams/calculus-final/2013-2014/solutions.pdf) |
+| 2014-2015 | [题目与解析](/posts/20261229-calculus-final-2014-2015/) | [试题](/assets/exams/calculus-final/2014-2015/questions.pdf) · [答案](/assets/exams/calculus-final/2014-2015/solutions.pdf) |
+| 2015-2016 | [题目与解析](/posts/20261229-calculus-final-2015-2016/) | [试题](/assets/exams/calculus-final/2015-2016/questions.pdf) · [答案](/assets/exams/calculus-final/2015-2016/solutions.pdf) |
+| 2016-2017 | [题目与解析](/posts/20261229-calculus-final-2016-2017/) | [试题](/assets/exams/calculus-final/2016-2017/questions.pdf) · [答案](/assets/exams/calculus-final/2016-2017/solutions.pdf) |
+| 2017-2018 | [题目与解析](/posts/20261229-calculus-final-2017-2018/) | [试题](/assets/exams/calculus-final/2017-2018/questions.pdf) · [答案](/assets/exams/calculus-final/2017-2018/solutions.pdf) |
+| 2018-2019 | [题目与解析](/posts/20261229-calculus-final-2018-2019/) | [试题](/assets/exams/calculus-final/2018-2019/questions.pdf) · [答案](/assets/exams/calculus-final/2018-2019/solutions.pdf) |
+| 2019-2020 | [题目与解析](/posts/20261229-calculus-final-2019-2020/) | [试题](/assets/exams/calculus-final/2019-2020/questions.pdf) · [答案](/assets/exams/calculus-final/2019-2020/solutions.pdf) |
+| 2020-2021 | [题目与解析](/posts/20261229-calculus-final-2020-2021/) | [试题](/assets/exams/calculus-final/2020-2021/questions.pdf) · [答案](/assets/exams/calculus-final/2020-2021/solutions.pdf) |
+| 2021-2022 | [题目与解析](/posts/20261229-calculus-final-2021-2022/) | [试题](/assets/exams/calculus-final/2021-2022/questions.pdf) · [答案](/assets/exams/calculus-final/2021-2022/solutions.pdf) |
+| 2022-2023 | [题目与解析](/posts/20261229-calculus-final-2022-2023/) | [试题](/assets/exams/calculus-final/2022-2023/questions.pdf) · [答案](/assets/exams/calculus-final/2022-2023/solutions.pdf) |
+| 2023-2024 | [题目与解析](/posts/20261229-calculus-final-2023-2024/) | [试题](/assets/exams/calculus-final/2023-2024/questions.pdf) · [答案](/assets/exams/calculus-final/2023-2024/solutions.pdf) |
+| 2024-2025 | [题目与解析](/posts/20261229-calculus-final-2024-2025/) | [试题](/assets/exams/calculus-final/2024-2025/questions.pdf) · [答案](/assets/exams/calculus-final/2024-2025/solutions.pdf) |
+| 2025-2026 | [题目与解析](/posts/20261229-calculus-final-2025-2026/) | [试题](/assets/exams/calculus-final/2025-2026/questions.pdf) · [答案](/assets/exams/calculus-final/2025-2026/solutions.pdf) |
+
+## 复习顺序
+
+先按知识模块补齐基础，再做完整试卷。较早年份用于专项练习，最近两套可留作限时模拟。每次核对时记录第一处错误，次日遮住答案重做。
+
+| 模块 | 复查重点 |
+| --- | --- |
+| 极限与连续 | 等价替换的条件、左右极限、定义证明的量词 |
+| 导数与微分 | 隐函数与参数方程、高阶导数、分段点 |
+| 中值定理与证明 | 区间、连续可导条件、辅助函数 |
+| 积分计算 | 换元后的积分限、反常端点、原函数的适用区间 |
+| 积分应用 | 面积与体积的区域、分段、变量与微分一致 |
+| 级数 | 收敛条件、端点检验、和函数的适用范围 |
+
+## 错题复查
+
+换元后逐一核对变量、微分和积分限。跨越奇点时先分段并判断收敛。使用反正切加法时检查分支。证明题先写定理条件，再完成论证。
+
+资料来源为本次上传的按年份压缩包及打印合订本。参考解析沿用资料内容，尚未逐题重新校算。个别公式沿用原资料的 HTML 上下标，打印时可使用对应 PDF。
