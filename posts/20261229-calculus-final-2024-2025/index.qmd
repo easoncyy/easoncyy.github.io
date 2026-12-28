@@ -1,6 +1,6 @@
 ---
 title: "2024-2025 学年微积分（甲）Ⅰ期末归档"
-date: '2026-12-29'
+date: '2026-12-28'
 category-path: [MATH, CALCULUS, 历年卷, 期末]
 categories: [期末, 历年卷]
 execute:
@@ -222,3 +222,4 @@ execute:
 - 记D = ∫<sub>x₁</sub><sup>x₂</sup>(M −f) ≥$\frac{h^{2}}{2p}$ + $\frac{h^{2}}{2q}$，则∫<sub>0</sub><sup>1</sup> f = ∫<sub>0</sub><sup>x₁</sup> f + ∫<sub>x₂</sub><sup>1</sup> f + ∫<sub>x₁</sub><sup>x₂</sup> f &lt; $\frac{h^{2}}{2p}$ + $\frac{h^{2}}{2q}$ + [M(x<sub>₂</sub> −x<sub>₁</sub>)−D] ≤M(x<sub>₂</sub> −x<sub>₁</sub>)。
 
 - 即∫<sub>0</sub><sup>1</sup> f(x)dx &lt; f(x<sub>₀</sub>)(x<sub>₂</sub> −x<sub>₁</sub>)。证毕。
+

@@ -1,6 +1,6 @@
 ---
 title: "2014-2015 学年微积分（甲）Ⅰ期末归档"
-date: '2026-12-29'
+date: '2026-12-28'
 category-path: [MATH, CALCULUS, 历年卷, 期末]
 categories: [期末, 历年卷]
 execute:
@@ -212,3 +212,4 @@ execute:
 - ∫<sub>0</sub><sup>2π</sup> $\frac{\sin  x}{x}$ dx ≥sin α·∫<sub>α</sub><sup>π−α</sup>[ $\frac{1}{t}$ −$\frac{1}{2\pi  −t}$ ]dt = sin α·[ ln t + ln(2π −t) ]<sub>α</sub><sup>π−α</sup>
 
 - = sin α·ln[ $\frac{(\pi  −\alpha )(\pi  + \alpha )}{\alpha (2\pi  −\alpha )}$ ] = sin α·ln[ $\frac{\pi ^{2} −\alpha ^{2}}{\alpha (2\pi  −\alpha )}$ ]。
+

@@ -1,6 +1,6 @@
 ---
 title: "2016-2017 学年微积分（甲）Ⅰ期末归档"
-date: '2026-12-29'
+date: '2026-12-28'
 category-path: [MATH, CALCULUS, 历年卷, 期末]
 categories: [期末, 历年卷]
 execute:
@@ -214,3 +214,4 @@ execute:
 - g′(x) = sec²x −1 −x² −($\frac{2}{3}$)x⁴ −($\frac{1}{9}$)x⁶ = tan²x −x²(1 + $\frac{2x^{2}}{3}$ + $\frac{x^{4}}{9}$) = tan²x −x²(1 + $\frac{x^{2}}{3}$)²。
 
 - 由tan x &gt; x + $\frac{x^{3}}{3}$ = x(1 + $\frac{x^{2}}{3}$) &gt; 0 得g′(x) &gt; 0，故g(x) &gt; g(0) = 0，即原不等式成立。
+

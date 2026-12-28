@@ -1,6 +1,6 @@
 ---
 title: "2017-2018 学年微积分（甲）Ⅰ期末归档"
-date: '2026-12-29'
+date: '2026-12-28'
 category-path: [MATH, CALCULUS, 历年卷, 期末]
 categories: [期末, 历年卷]
 execute:
@@ -204,3 +204,4 @@ execute:
 - 左边→$\frac{\alpha }{\alpha ^{2}}$ = $\frac{1}{\alpha }$，故α = √(2π)。
 
 - (4) a<sub>ₙ</sub> →√(2π) 即$\frac{n!e^{n}}{n^{n+\frac{1}{2}}}$ →√(2π)，亦即n! ~ √(2πn)($\frac{n}{e}$)<sup>n</sup>。
+

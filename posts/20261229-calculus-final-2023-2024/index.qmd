@@ -1,6 +1,6 @@
 ---
 title: "2023-2024 学年微积分（甲）Ⅰ期末归档"
-date: '2026-12-29'
+date: '2026-12-28'
 category-path: [MATH, CALCULUS, 历年卷, 期末]
 categories: [期末, 历年卷]
 execute:
@@ -226,3 +226,4 @@ execute:
 - x ∈(0, x<sub>₀</sub>) 时x −x<sub>₀</sub> &lt; 0，f(x) &lt; 0，乘积为正；x ∈(x<sub>₀</sub>, 1] 时x −x<sub>₀</sub> &gt; 0，f(x) &gt; 0，乘积亦为正（仅在x = x<sub>₀</sub>处为0）。
 
 - 被积函数连续、非负且在(0,x<sub>₀</sub>)（或(x<sub>₀</sub>,1)）上连续正值，故积分严格大于0，即∫<sub>0</sub><sup>1</sup> xf(x)dx &gt; 0。
+

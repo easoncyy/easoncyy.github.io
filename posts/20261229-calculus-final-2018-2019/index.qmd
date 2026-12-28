@@ -1,6 +1,6 @@
 ---
 title: "2018-2019 学年微积分（甲）Ⅰ期末归档"
-date: '2026-12-29'
+date: '2026-12-28'
 category-path: [MATH, CALCULUS, 历年卷, 期末]
 categories: [期末, 历年卷]
 execute:
@@ -182,3 +182,4 @@ execute:
 - ($\frac{1}{n}$)Σ [$\frac{\frac{i}{n}}{√(\frac{i}{n})\cdot √(1+\frac{1}{n})}$] ≤a<sub>ₙ</sub> ≤($\frac{1}{n}$)Σ $\frac{\frac{i}{n}}{√(\frac{i}{n})}$。
 
 - 两端都是∫<sub>₀</sub><sup>¹</sup> $\frac{x}{√x}$ dx = ∫<sub>₀</sub><sup>¹</sup> √x dx = $\frac{2}{3}$ 的Riemann 和，且√(1+$\frac{1}{n}$) →1，由夹逼定理a<sub>ₙ</sub> →$\frac{2}{3}$。
+

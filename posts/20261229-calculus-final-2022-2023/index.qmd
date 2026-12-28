@@ -1,6 +1,6 @@
 ---
 title: "2022-2023 学年微积分（甲）Ⅰ期末归档"
-date: '2026-12-29'
+date: '2026-12-28'
 category-path: [MATH, CALCULUS, 历年卷, 期末]
 categories: [期末, 历年卷]
 execute:
@@ -186,3 +186,4 @@ execute:
 - 代回：∫<sub>0</sub><sup>1</sup> fg dx = g(1)F(1) −(g(1) −g(0))F(ξ) = g(0)F(ξ) + g(1)[F(1) −F(ξ)]
 
 - = g(0)∫<sub>0</sub><sup>ξ</sup> f(x)dx + g(1)∫<sub>ξ</sub><sup>1</sup> f(x)dx。得证。
+

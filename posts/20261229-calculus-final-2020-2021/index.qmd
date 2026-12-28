@@ -1,6 +1,6 @@
 ---
 title: "2020-2021 学年微积分（甲）Ⅰ期末归档"
-date: '2026-12-29'
+date: '2026-12-28'
 category-path: [MATH, CALCULUS, 历年卷, 期末]
 categories: [期末, 历年卷]
 execute:
@@ -166,3 +166,4 @@ execute:
 - 取x = 1：0 = f(1) = f(x*) + f′(x*)(1 −x*) + ($\frac{1}{2}$)f″(η<sub>₂</sub>)(1 −x*)²，η<sub>₂</sub> ∈(x*, 1)；得f″(η<sub>₂</sub>) = $\frac{2}{1 −x*}$²。
 
 - 因为x* 与1 −x* 的较小者≤$\frac{1}{2}$，故$\frac{1}{x*^{2}}$ 与$\frac{1}{1−x*}$² 中至少一个≥4，相应的f″(η) ≥2·4 = 8。取x<sub>₀</sub> 为该点即得。
+

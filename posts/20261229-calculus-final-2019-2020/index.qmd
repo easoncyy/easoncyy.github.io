@@ -1,6 +1,6 @@
 ---
 title: "2019-2020 学年微积分（甲）Ⅰ期末归档"
-date: '2026-12-29'
+date: '2026-12-28'
 category-path: [MATH, CALCULUS, 历年卷, 期末]
 categories: [期末, 历年卷]
 execute:
@@ -186,3 +186,4 @@ execute:
 - F 在[0,1] 上连续，故在[0,1] 上取到最小值；由上面两式最小值不在端点x = 0 或x = 1 取到，必在内部x<sub>₀</sub> ∈(0,1) 取到。
 
 - 由Fermat 引理F′(x<sub>₀</sub>) = 0，即f′(x<sub>₀</sub>) = λ。
+

@@ -1,6 +1,6 @@
 ---
 title: "2012-2013 学年微积分（甲）Ⅰ期末归档"
-date: '2026-12-29'
+date: '2026-12-28'
 category-path: [MATH, CALCULUS, 历年卷, 期末]
 categories: [期末, 历年卷]
 execute:
@@ -204,3 +204,4 @@ execute:
 - (2) a<sub>n+1</sub> ≤a<sub>ₙ</sub>（被积函数tan<sup>n+1</sup>x ≤tan<sup>n</sup>x），且0 &lt; a<sub>ₙ</sub> &lt; $\frac{1}{2(n−1)}$ →0，由Leibniz 判别法∑(−1)<sup>n</sup>a<sub>ₙ</sub> 收敛。
 
 - 又a<sub>ₙ</sub> &gt; $\frac{1}{2(n+1)}$，而∑$\frac{1}{n+1}$ 发散，故∑a<sub>ₙ</sub> 发散，原级数条件收敛。
+

@@ -1,6 +1,6 @@
 ---
 title: "2025-2026 学年微积分（甲）Ⅰ期末归档"
-date: '2026-12-29'
+date: '2026-12-28'
 category-path: [MATH, CALCULUS, 历年卷, 期末]
 categories: [期末, 历年卷]
 execute:
@@ -220,3 +220,4 @@ execute:
 - e<sup>aₙ₊₁</sup> −e<sup>aₙ</sup> = e<sup>aₙ</sup>(e<sup>δₙ</sup> −1)，而δ<sub>ₙ</sub> →0 时e<sup>δₙ</sup> −1 ~ δ<sub>ₙ</sub>。
 
 - 故n²(e<sup>aₙ₊₁</sup> −e<sup>aₙ</sup>) = e<sup>aₙ</sup>·$\frac{e^{\delta _{n}} −1}{\delta _{_{n}}}$·n²δ<sub>ₙ</sub> →2·1·($\frac{1}{4}$) = $\frac{1}{2}$。
+
