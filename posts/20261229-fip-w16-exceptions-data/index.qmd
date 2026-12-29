@@ -1,0 +1,479 @@
+---
+title: "FIP W16 · 异常与数据"
+date: "2026-12-29"
+category-path: ["AI", "FIP", "学习笔记"]
+categories: ["学习笔记", "异常处理", "数据处理"]
+description: "异常处理、文件与数据操作，以及算法和数据结构的课程复习梳理。"
+execute: {"enabled": false}
+toc-depth: 3
+---
+
+## 理论课内容
+
+本周内容涉及较多比较零碎的知识点。
+### 异常信息
+程序报错时，先读`traceback`最后一行的 **异常类型和信息**，再向上找到自己代码中出错的位置。
+
+| 操作 | 异常 |
+|---|---|
+| `d[k]`，键不存在 | `KeyError` |
+| 打开不存在的文件 | `FileNotFoundError` |
+| `int('3.5')` | `ValueError` |
+| 导入未安装的模块 | `ModuleNotFoundError` |
+| 列表下标越界 | `IndexError` |
+| 对象不支持该操作 | `TypeError` |
+
+#### `try`与`except`
+
+```python
+sensor = {"S-042": 28.1}
+try:
+    print(sensor["S-999"])
+except KeyError:
+    print("未找到")
+```
+
+`try` 中发生异常后，剩余语句不再执行，转入匹配的 `except`；匹配范围包含该类型的子类。没有匹配项，异常继续向外传播。
+
+```python
+try:
+    with open("fox.txt", encoding="utf-8") as f:
+        text = f.read()
+except FileNotFoundError as e:
+    print(e)
+```
+
+使用`as e` 可以将 **异常对象** 绑定到`e`，可用于读取其中的信息。
+
+多类异常可分别写多个 `except`，也可写在圆括号 `except (ValueError, TypeError):` 里统一处理。
+
+字典首次缺键直接用 `count[word] = count.get(word, 0) + 1`。裸 `except: pass` 会捕获任何异常，并把中断一起吞掉；例如空字典执行 `count['the'] += 1`，捕获后如果不处理，字典仍为空。
+
+#### `raise`：主动抛出异常
+
+```python
+def safe_div(a, b):
+    if b == 0:
+        raise ValueError("分母为零")
+    return a / b
+```
+
+`raise` 用于报告不满足函数要求的情况。调用方可以捕获，也可以让异常继续传播；在 `except` 中单独写 `raise`，表示重新抛出当前异常。
+
+| 部分 | 执行时机 |
+|---|---|
+| `try` | 尝试执行的代码 |
+| `except` | 出现匹配异常时 |
+| `else` | try正常执行完，没有异常时 |
+| `finally` | 离开时执行，常用于清理资源 |
+
+#### assert：把预期写成断言
+
+```python
+def mean(xs):
+    assert len(xs) > 0
+    return sum(xs) / len(xs)
+
+assert abs(mean([2, 4, 6]) - 4) < 1e-9
+```
+
+`assert 条件, 信息`：条件为真继续执行，为假抛出 `AssertionError`。断言经常写在函数最前面用于检验参数是否在合规范围内。
+常用于样例验收和检查程序内部假设，这被称为接口测试。用户输入检查用 `raise ValueError`；优化模式可关闭assert。
+
+### `*`：打包与解包
+
+#### 定义处：收集参数
+
+```python
+def total(*args):
+    s = 0
+    for x in args:
+        s += x
+    return s
+
+total(1, 2, 3)   # 6，args为(1,2,3)
+total()          # 0，args为()
+
+def show(**kwargs):
+    for k, v in kwargs.items():
+        print(k, v)
+
+show(name="Ada", score=91)
+```
+
+`*args` 中`arg`是除了字典之外的容器，收集位置实参，得到 **元组** ；`**kwargs` 收集关键字实参，得到字典。
+
+需要注意的是如果定义时带`*`的参数如果不是在最后一位，那后面的参数只能通过关键字的方法赋值。
+
+#### 调用处：拆开参数
+
+```python
+xs = [1, 2, 3]
+total(*xs)    # 等价于total(1,2,3)
+
+info = {"name": "Ada", "score": 91}
+show(**info)  # 等价于show(name="Ada",score=91)
+```
+
+| 写法 | 作用 |
+|---|---|
+| `f(*xs)` | 将可迭代对象拆为位置实参 |
+| `f(**d)` | 将映射拆为关键字实参，键为字符串 |
+| `def f(*args)` | 将额外位置实参收为元组 |
+| `def f(**kwargs)` | 将额外关键字实参收为字典 |
+
+关键字要与函数参数匹配，或由 `**kwargs` 接收；同一参数重复传值会报 `TypeError`。`heapq.merge(*runs)` 将各段分别作为实参，`merge(runs)` 则把外层列表当作一路。
+
+#### 赋值处：带星号目标
+
+```python
+head, *rest = [1, 2, 3, 4]  # head=1，rest=[2,3,4]
+head, *rest = [9]           # head=9，rest=[]
+first, *middle, last = [1, 2, 3, 4]
+# first=1，middle=[2,3]，last=4
+```
+
+带星号的目标收为 **列表**，可以为空；不带星号的目标仍需有足够元素。`head,*rest=[]` 会因缺少head而报错。
+
+### 四层命名空间：LEGB
+
+名字按从内到外的顺序查找：**Local → Enclosing → Global → Built-in**。
+
+| 层次 | 位置 |
+|---|---|
+| Local | 当前函数的局部名字 |
+| Enclosing | 外层函数的名字，可有多层 |
+| Global | 当前模块顶层的名字 |
+| Built-in | `len`、`print`、`sum` 等内置名字 |
+
+```python
+x = "global"
+def outer():
+    x = "enclosing"
+    def inner():
+        x = "local"
+        print(x)
+    inner()
+    print(x)
+
+outer()
+print(x)
+# local
+# enclosing
+# global
+```
+
+内层赋值默认创建自己的局部绑定，不改变外层同名变量。找不到名字抛出 `NameError`；局部变量在赋值前被读取则是 `UnboundLocalError`。
+
+#### `global`与`nonlocal`
+
+```python
+count = 0
+def bump():
+    global count
+    count += 1
+
+def make_counter():
+    n = 0
+    def inc():
+        nonlocal n
+        n += 1
+        return n
+    return inc
+
+c = make_counter()
+c()    # 1
+c()    # 2
+```
+
+| 操作                                     | 声明                   |
+| -------------------------------------- | -------------------- |
+| 重新绑定模块全局名字                             | `global`             |
+| 重新绑定外层函数已有名字                           | `nonlocal`           |
+| 读取外层名字                                 | 不需要                  |
+| `result.append(...)` 修改列表内容            | 不需要，由于是调整指向对象        |
+| `result = result + [...]` 重新绑定外层result | 需要 `nonlocal result` |
+
+`n += 1` 包含读取与重新赋值，默认按局部变量处理；要修改外层计数器就声明对应作用域。`len=3` 会遮住内置函数，之后 `len(xs)` 相当于调用整数。
+
+### JSON：结构化数据读写
+> Who's JSON?
+
+JSON用文本表示嵌套数据，常见结构为对象、数组、字符串和数值。
+
+```json
+{
+  "course": "FIP",
+  "students": [
+    {"name": "Ada", "score": 91},
+    {"name": "Bob", "score": 84}
+  ]
+}
+```
+
+| JSON | Python |
+|---|---|
+| object | `dict` |
+| array | `list` |
+| string | `str` |
+| number | `int` / `float` |
+| `true` / `false` | `True` / `False` |
+| `null` | `None` |
+
+JSON键和字符串使用双引号。读入后直接按字典、列表索引：`data['students'][0]['score']` 为整数91。
+
+#### 文件与字符串
+
+```python
+import json
+
+with open("grades.json", encoding="utf-8") as f:
+    data = json.load(f)
+
+with open("out.json", "w", encoding="utf-8") as f:
+    json.dump(data, f, ensure_ascii=False, indent=2)
+
+text = json.dumps(data, ensure_ascii=False)
+restored = json.loads(text)
+```
+
+| 函数                  | 输入            | 结果          |
+| ------------------- | ------------- | ----------- |
+| `json.load(f)`      | 文件对象          | Python对象    |
+| `json.loads(s)`     | JSON字符串       | Python对象    |
+| `json.dump(data,f)` | Python对象、文件对象 | 写入文件，返回None |
+| `json.dumps(data)`  | Python对象      | JSON字符串     |
+|                     |               |             |
+
+后缀s表示string。`load` 接文件对象，不是文件路径。`ensure_ascii=False` 保留中文字符，`indent=2` 设置排版缩进；`encoding` 决定文件编码，和JSON转义是两件事。模式 `w` 覆盖写，离开with后文件关闭。
+
+### `zip`与`Counter`
+
+#### `zip`：按位置对齐
+
+```python
+names = ["Ada", "Bob", "Cy"]
+scores = [91, 84, 77]
+for name, score in zip(names, scores):
+    print(name, score)
+```
+
+`zip` 返回 **迭代器**，每次给出一个元组，默认到最短输入耗尽为止。
+
+```python
+list(zip([1, 2, 3], ["a", "b"]))
+# [(1,'a'), (2,'b')]
+
+rows = [[1, 2, 3], [4, 5, 6]]
+list(zip(*rows))
+# [(1,4), (2,5), (3,6)]
+```
+
+`*rows` 把两行拆成两个实参，zip按列取值，实现转置；每行长度不同时，默认只保留共同长度。
+
+#### Counter：计数专用字典
+
+```python
+from collections import Counter
+
+count = Counter("aba")
+count['a']           # 2
+count['b']           # 1
+count['x']           # 0
+count.most_common(2) # [('a',2), ('b',1)]
+```
+
+`Counter` 是dict的子类，从可迭代对象统计各元素出现次数；缺键读取为0，不会自动插入。`most_common(n)` 返回频次最高的n个 `(元素,次数)`，同频按首次出现顺序排列。
+
+与手写词频等价：
+
+```python
+count = {}
+for word in words:
+    count[word] = count.get(word, 0) + 1
+```
+
+```python
+import json
+from collections import Counter
+
+text = '{"w": ["a", "b", "a"]}'
+data = json.loads(text)
+print(Counter(data["w"]).most_common(1))
+# [('a', 2)]
+```
+
+### `import`与模块
+
+#### 三种导入方式
+
+| 写法 | 当前得到的名字 | 调用 |
+|---|---|---|
+| `import math` | `math` | `math.sqrt(x)` |
+| `from math import sqrt` | `sqrt` | `sqrt(x)` |
+| `import numpy as np` | `np` | `np.array(...)` |
+
+`as` 起别名，不改变模块。`from math import sqrt,pi` 可同时引入多个名字。直接导入sqrt后再定义同名函数，会覆盖当前绑定；使用 `math.sqrt` 将函数保留在模块命名空间中。
+
+`from collections import Counter` 后写 `Counter(xs)`；只执行 `import numpy as np` 时，当前名字是np。`import *` 难以看出引入哪些名字，课件使用明确导入。
+
+#### `__name__`与程序入口
+
+```python
+# stats.py
+def mean(xs):
+    return sum(xs) / len(xs)
+
+print("loaded", __name__)
+
+if __name__ == "__main__":
+    print(mean([2, 4, 6]))
+```
+
+| 执行方式 | `__name__` | 本例输出 |
+|---|---|---|
+| `python stats.py` | `"__main__"` | `loaded __main__`，下一行 `4.0` |
+| 首次 `import stats` | `"stats"` | `loaded stats` |
+
+导入会执行模块顶层代码，主入口条件块只在直接运行时执行。把演示、读输入和创建进程池等启动操作放在主入口中，函数定义保留在模块顶层。自己的文件名与标准库同名，如 `json.py`，会影响模块查找。
+
+### 海象运算符`:=`
+
+```python
+if (n := len(xs)) > 0:
+    print(n)
+```
+
+先把长度赋给n，再判断是否大于0。`:=` 是赋值表达式，`=` 是赋值语句，`==` 是相等比较。
+
+## 期末考试
+### 考试题型
+1. 选择题
+2. 填空题（注意半角全角）（4题）
+	1. 程序结果
+	2. 算法手算
+3. 程序填空题
+4. 函数题
+
+### 考试过程
+- 带有照片的证件
+- 使用机房的计算机
+- 使用OMS监考系统
+- 第I阶段60分钟，包含选择、填空和程序填空，不能提前结束，不能使用OMS以外的其他软件（建议每做一题就提交，防止数据丢失）
+- 第II阶段60分钟，包含函数题，可以提前结束，可以使用计算机上的任何软件，不能联网
+
+### 算法
+| 策略      | 本课代表              |
+| ------- | ----------------- |
+| 枚举      | 素数、区间素数、虫食算       |
+| 减治      | 辗转相除、二分求根、二分查找    |
+| 迭代逼近    | 牛顿法、弦截法           |
+| 模拟      | 蒙特卡洛              |
+| 查找      | 线性、二分、哈希、BST      |
+| 递归 / 分治 | 汉诺塔、归并            |
+| 搜索 / 回溯 | DFS、BFS、全排列、N 皇后  |
+| 贪心      | 哈夫曼、Prim、Dijkstra |
+不会考很多涉及数学的东西，重点在于算法。下面的东西更重要一点。
+
+#### 枚举与减治（W2）（没啥好考）
+
+枚举：解空间不大时，逐个验证。没有更好办法时，这是正确性的底线。
+
+| 问题   | 做法                        | 要点                               |
+| ---- | ------------------------- | -------------------------------- |
+| 判断素数 | 试除 $[2,x)$，再收到 $\sqrt{x}$ | `for-else`；合数必有因子 $\le \sqrt{x}$ |
+| 区间素数 | 外层枚举区间，内层判素               | 双重循环                             |
+| 虫食算  | 枚举各位数字再验证                 | 先用边界缩小范围                         |
+
+减治：当前问题化成一个更小的同类问题。
+
+|问题|做法|要点|
+|---|---|---|
+|最大公约数|辗转相除|条件 `while`；同步赋值|
+|方程求根|二分区间|浮点比较；公式写死在程序里|
+#### 迭代与模拟（W3）
+
+迭代逼近：从一个猜测走到下一个猜测。
+
+|问题|做法|要点|
+|---|---|---|
+|牛顿法|切线与 \(x\) 轴交点作下一猜|局部收敛；导数过小要停|
+|弦截法|割线代替切线|不必求导|
+
+模拟：按规则把过程走一遍。
+
+| 问题          | 做法           | 要点              |
+| ----------- | ------------ | --------------- |
+| 蒙特卡洛估 $\pi$ | 随机投点，用频率估面积  | `random`；次数越多越稳 |
+| 大数加减        | 字符串存每一位，模拟竖式 | `%` / `//`；缺位补0 |
+
+#### 查找（W4、W5、W7、W11）
+
+同一件事，前提不同，代价不同。
+
+| 算法        | 前提    | 代价直觉                         | 周次        |
+| --------- | ----- | ---------------------------- | --------- |
+| 线性查找 / 最值 | 无序也可  | 扫一遍，$O(n)$                   | W4        |
+| 二分查找      | 已经有序  | 每次折半，$O(\log n)$             | W4循环；W7递归 |
+| 哈希查找      | 键能算哈希 | 平均 $O(1)$；冲突要处理              | W5        |
+| BST查找     | 左小右大  | 平衡时 $O(\log n)$；退化成链则 $O(n)$ | W11       |
+#### 递归（W6–W7）
+（比较难考，但一定会考，有一道函数题强迫你一定用递归，而且一定要加记忆化优化，否则会超时）
+相信子问题已经解决。四件事：Base Case、推进、信任、复利。
+
+| 问题                  | 形态                   | 要点                       |
+| ------------------- | -------------------- | ------------------------ |
+| 汉诺塔                 | 把 $n-1$ 搬开，再搬最大，再搬回来 | 调用栈                      |
+| 阶乘                  | 线性递归                 | 递进与回归                    |
+| 斐波那契                | 树状递归                 | 重叠子问题；记忆化 / `@lru_cache` |
+| GCD                 | 尾递归                  | 可机械改回W2的循环               |
+| 杨辉三角 `pascal(n, k)` | 树状递归                 | 规模减1，要记忆化                |
+#### 分治（W7）
+
+拆成几个子问题，分别解决，再合并。
+
+| 问题   | 合并时做什么    | 代价           |
+| ---- | --------- | ------------ |
+| 归并排序 | 双指针合并两段有序 | $O(n\log n)$ |
+
+#### 图算法（W14）
+（Prim和Dijkstra不要求会写，但是要求手算，而且一定会考到）
+W13的DFS / BFS搬到邻接表上，用来走图、数连通分量。
+
+贪心：优先队列逐点扩展，换“键”就换问题。
+
+|算法|要什么|键是什么|要点|
+|---|---|---|---|
+|Prim|最小生成树|连到已选集合的最短边|滚雪球；懒删除|
+|Dijkstra|单源最短路|从起点来的当前距离|松弛；出队即定案|
+
+本课图上的生成树与最短路，讲Prim与Dijkstra。
+
+#### 算法对照：先看前提
+
+| 你要做的事     | 先问                    | 本课会用的              |
+| --------- | --------------------- | ------------------ |
+| 在一堆数里找    | 有序吗？要反复查吗？            | 线性 / 二分 / 哈希 / BST |
+| 把序列排好     | 要稳定、要 $O(n\log n)$ 吗？ | 归并；快排在研讨           |
+| 方程或数值     | 要精确根，还是近似？            | 二分求根、牛顿、弦截、蒙特卡洛    |
+| 格子或关系网里走路 | 要任意一条，还是边数最少？         | DFS / BFS          |
+| 要全部方案     | 选了还能撤吗？               | 回溯 + 剪枝            |
+| 带权图       | 要连通最省，还是到各点最近？        | Prim / Dijkstra    |
+#### 算法手算
+
+二分表、哈希冲突、递归树、栈和队列的进出、堆的上滤下滤、DFS/BFS轨迹、Prim/Dijkstra的距离表。
+
+### 数据结构
+
+数据怎么组织，决定了怎么存、怎么找、怎么改。下面按形状分类；括号里是周次。
+
+|类别|本课代表|
+|---|---|
+|序列容器|`str`、`list`、`tuple`|
+|映射与集合|`dict`、`set`、`Counter`|
+|哈希表|开链、线性探测|
+|简单线性|数组、链表、栈、队列|
+|受限线性|循环队列、双端队列、单调队列、优先队列|
+|数值|向量、矩阵、`ndarray`|
+|层次|树、二叉树、BST、堆、哈夫曼树|
+|网状|图、邻接表、邻接矩阵|
