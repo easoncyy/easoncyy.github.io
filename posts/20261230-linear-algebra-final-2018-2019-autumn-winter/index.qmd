@@ -1,0 +1,68 @@
+---
+title: "2018-2019 学年秋冬学期线性代数（甲）期末整理卷"
+date: '2026-12-30'
+category-path: [MATH, LINEAR ALGEBRA, 历年卷, 期末]
+categories: [期末, 历年卷]
+execute:
+  enabled: false
+---
+
+[返回期末复习入口](/posts/20261230-linear-algebra-final-review/) · [下载试题 PDF](/assets/exams/linear-algebra-final/2018-2019-autumn-winter/questions.pdf)
+
+本卷为整理卷，按上传合订本及对应本地源稿整理。原资料未附参考解析。
+
+## 试题
+
+**一、（15 分）**设有 $n$ 阶行列式如下：
+
+$$D_{n} = \left| \begin{matrix}
+a_{1} & 1 & 0 & \cdots & 0 \\
+ - 1 & a_{2} & 1 & \cdots & 0 \\
+0 & - 1 & a_{3} & 1 & \cdots \\
+ \vdots & & & \ddots & 1 \\
+0 & 0 & \cdots & - 1 & a_{n}
+\end{matrix} \right|,$$
+
+其中 $a_{1},\cdots,a_{n}$ 为任意实常数。(1) 证明：$\forall n \geq 3$，$D_{n} = a_{n}D_{n - 1} + D_{n - 2}$；(2) 当 $a_{1} = \cdots = a_{n} = 0$ 时，计算 $D_{n}$ 的值；(3) 当 $a_{1} = \cdots = a_{n} = 1$ 时，计算 $D_{n}$ 的值。
+
+**二、（15 分）**设 $V$ 为所有二阶实对称矩阵组成的集合，已知 $V$ 关于矩阵加法和矩阵数乘构成一个实线性空间，试证明：$\alpha_{1} = \begin{pmatrix}
+1 & 0 \\
+0 & - 1
+\end{pmatrix},\alpha_{2} = \begin{pmatrix}
+0 & 1 \\
+1 & 0
+\end{pmatrix},\alpha_{3} = \begin{pmatrix}
+1 & 1 \\
+1 & 1
+\end{pmatrix}$ 是 $V$ 的一组基。
+
+**三、（15 分）**解线性方程组 $\left\{ \begin{matrix}
+2x_{1} + 5x_{2} + x_{3} + 3x_{4} = 2 \\
+4x_{1} + 6x_{2} + 3x_{3} + 5x_{4} = 4 \\
+4x_{1} + 14x_{2} - 2x_{3} + 7x_{4} = 4 \\
+2x_{1} - 3x_{2} + 3x_{3} + \lambda x_{4} = 7
+\end{matrix} \right.\$，其中 $\lambda$ 为实参数。
+
+**四、（10 分）**设 $A$ 是一个 $n(n \geq 3)$ 阶方阵，试求所有满足 $(A^{\ast})^{\ast} = A$ 的方阵 $A$。
+
+**五、（15 分）**设 $R\lbrack x\rbrack_{3}$ 是次数小于等于 $3$ 的实系数多项式和零多项式组成的集合，已知 $R\lbrack x\rbrack_{3}$ 关于多项式加法和实数与多项式的乘法构成一个实线性空间。设 $W = \{ k_{1}x + k_{2}(1 + x^{2})\,|\, k_{1},k_{2} \in R\}$。
+
+\(1\) 证明 $W$ 是 $R\lbrack x\rbrack_{3}$ 的一个子空间；
+
+\(2\) 若在 $W$ 上定义一个内积：
+
+$$\forall\alpha(x),\beta(x) \in W,(\alpha(x),\beta(x)) = \int_{0}^{1}{\alpha(x})\beta(x)\, dx,$$
+
+试将 $W$ 的一组基 $x$ 与 $1 + x^{2}$ 化为 $W$ 的一组标准正交基 $\eta_{1},\eta_{2}$；
+
+\(3\) 求基 $x,\, 1 + x^{2}$ 到基 $\eta_{1},\eta_{2}$ 的过渡矩阵。
+
+**六、（15 分）**设有实二次型 $f(x_{1},x_{2},x_{3},x_{4}) = 2x_{1}x_{2} + 2x_{3}x_{4} + {tx}_{3}^{2} + 2x_{4}^{2}$，其中 $t$ 为参数。
+
+\(1\) 写出二次型 $f$ 对应的矩阵 $A$；
+
+\(2\) 若 $3$ 是 $A$ 的一个特征值，试求出 $t$ 的值；(3) 设 $B = A^{T}A$，问 $t$ 取何值时 $B$ 不是正定的？
+
+**七、（8 分）**设 $A$ 为 $n$ 阶实对称矩阵，且 $|A| < 0$，试证明存在一个 $n$ 维实列向量 $X$，使得 $X^{T}AX < 0$。
+
+**八、（7 分）**设 $A,B$ 是两个 $m \times n$ 阶矩阵且存在两个方阵 $C,D$ 使得 $A = BC$，$B = AD$，试证明：存在可逆矩阵 $M$ 使得 $B = AM$。

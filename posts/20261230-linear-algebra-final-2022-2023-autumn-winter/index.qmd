@@ -1,0 +1,66 @@
+---
+title: "2022-2023 学年秋冬学期线性代数（甲）期末整理卷"
+date: '2026-12-30'
+category-path: [MATH, LINEAR ALGEBRA, 历年卷, 期末]
+categories: [期末, 历年卷]
+execute:
+  enabled: false
+---
+
+[返回期末复习入口](/posts/20261230-linear-algebra-final-review/) · [下载试题 PDF](/assets/exams/linear-algebra-final/2022-2023-autumn-winter/questions.pdf)
+
+本卷为整理卷，按上传合订本及对应本地源稿整理。原资料未附参考解析。
+
+## 试题
+
+**一、（10 分）**设矩阵 $A = (a_{ij})_{n \times n}$ 满足 $\forall 1 \leq i,\, j \leq n$，$a_{ij} = |i - j|$，求 $A$ 的行列式 $D_{n}$。
+
+**二、（20 分）**已知向量 $\alpha_{1} = (6,4,1, - 1,2)^{T}$，$\alpha_{2} = (1,0,2,3, - 4)^{T}$，$\alpha_{3} = (7,4,3,2, - 2)^{T}$，$\alpha_{4} = (5,4, - 1, - 4,6)^{T}$。(1) 求向量组 $\alpha_{1},\alpha_{2},\alpha_{3},\alpha_{4}$ 的秩；(2) 设 $L$ 是向量组 $\alpha_{1},\alpha_{2},\alpha_{3},\alpha_{4}$ 构成的向量空间，且已知 (I) $(\alpha_{1},\alpha_{2})$ 和 (II) $(\alpha_{3},\alpha_{4})$ 是 $L$ 的两组基，求基 (I) 到基 (II) 的过渡矩阵 $M$。
+
+**三、（10 分）**已知 $\alpha_{1},\alpha_{2}$ 为三元非齐次线性方程组 $Ax = b$ 的两个解，其中系数矩阵 $A$ 的秩为 $2$，且满足 $\alpha_{1} + \alpha_{2} = (1,1,1)^{T}$，$2\alpha_{2} + \alpha_{1} = (1,0,1)^{T}$，求方程 $Ax = b$ 的通解。
+
+**四、（20 分）**设矩阵 $A = \begin{pmatrix}
+1 & - 1 & 1 \\
+2 & 4 & - 2 \\
+ - 3 & - 3 & 5
+\end{pmatrix}$。
+
+\(1\) 求 $A$ 的所有特征值；
+
+\(2\) 求 $A$ 的所有特征向量；
+
+\(3\) 求一个可逆矩阵 $P$，使得 $P^{- 1}AP$ 是一个对角矩阵；(4) 求 $A^{100}$。
+
+**五、（15 分）**已知线性空间 $V = {\mathbb{R}}^{2 \times 2}$ 中定义的加法和数乘分别是实矩阵的加法和数乘法，线性空间 $W = \left\{ X \in {\mathbb{R}}^{2 \times 2}\,|\, X = \begin{pmatrix}
+a & c \\
+ - c & b
+\end{pmatrix},a,b,c \in {\mathbb{R}} \right\}$。证明：
+
+\(1\) $W$ 是 $V$ 的子空间；
+
+\(2\) $\alpha_{1} = \begin{pmatrix}
+1 & 1 \\
+ - 1 & 1
+\end{pmatrix}$，$\alpha_{2} = \begin{pmatrix}
+1 & 0 \\
+0 & 1
+\end{pmatrix}$，$\alpha_{3} = \begin{pmatrix}
+1 & 0 \\
+0 & - 1
+\end{pmatrix}$ 是 $W$ 的一组基；
+
+\(3\) 定义线性空间 $W$ 上的内积：$\forall A,B \in W$，$A = \begin{pmatrix}
+a_{1} & b_{1} \\
+c_{1} & d_{1}
+\end{pmatrix}$，$B = \begin{pmatrix}
+a_{2} & b_{2} \\
+c_{2} & d_{2}
+\end{pmatrix}$，$(A,B) = a_{1}a_{2} + 2b_{1}b_{2} + 3c_{1}c_{2} + 4d_{1}d_{2}$，试用施密特正交化方法将基 $\alpha_{1},\alpha_{2},\alpha_{3}$ 转化为 $W$ 的一组标准正交基 $\eta_{1},\eta_{2},\eta_{3}$。
+
+**六、（10 分）**已知二次型 $f(x_{1},x_{2},x_{3}) = 2x_{1}^{2} + x_{2}^{2} + x_{3}^{2} + 2{tx}_{1}x_{2} + 2x_{1}x_{3}$，则当 $t$ 为何值时，二次型 $f(x_{1},x_{2},x_{3})$ 正定？
+
+**七、（7 分）**已知 $A$ 为 $n$ 阶方阵，$\alpha_{1},\alpha_{2},\alpha_{3}$ 是齐次线性方程组 $Ax = \theta$ 的基础解系，其中 $\theta$ 为 $n$ 维零向量，$\beta$ 为 $n$ 维列向量，证明：$\beta$ 不是 $Ax = \theta$ 的解当且仅当向量组 $\beta,\beta + \alpha_{1},\beta + \alpha_{2},\beta + \alpha_{3}$ 线性无关。
+
+**八、（8 分）** (1) 已知 $A$ 为 $2023$ 阶方阵，且满足 $r(A) = 1$，$tr(A) = 1$，求证：$A$ 可相似对角化。
+
+\(2\) 设 $A$ 是实对称矩阵，$B$ 是实反对称矩阵，且满足 $AB = BA$，$|A - B| \neq 0$，求证：$(A + B)(A - B)^{- 1}$ 是正交矩阵。

@@ -1,0 +1,97 @@
+---
+title: "2016-2017 学年秋冬学期线性代数（甲）期末整理卷"
+date: '2026-12-30'
+category-path: [MATH, LINEAR ALGEBRA, 历年卷, 期末]
+categories: [期末, 历年卷]
+execute:
+  enabled: false
+---
+
+[返回期末复习入口](/posts/20261230-linear-algebra-final-review/) · [下载试题 PDF](/assets/exams/linear-algebra-final/2016-2017-autumn-winter/questions.pdf)
+
+本卷为整理卷，按上传合订本及对应本地源稿整理。原资料未附参考解析。
+
+## 试题
+
+**一、（10 分）**计算行列式
+
+$$D = \left| \begin{matrix}
+\cos\frac{\alpha - \beta}{2} & \sin\frac{\alpha + \beta}{2} & \cos\frac{\alpha + \beta}{2} \\
+\cos\frac{\beta - \gamma}{2} & \sin\frac{\beta + \gamma}{2} & \cos\frac{\beta + \gamma}{2} \\
+\cos\frac{\gamma - \alpha}{2} & \sin\frac{\gamma + \alpha}{2} & \cos\frac{\gamma + \alpha}{2}
+\end{matrix} \right|$$
+
+**二、（15 分）**已知矩阵 $A$ 的伴随矩阵 $A^{\ast} = \begin{pmatrix}
+1 & 0 & 0 \\
+1 & 1 & 0 \\
+1 & 1 & 1
+\end{pmatrix}$，而且 $A^{- 1} + E$ 可逆。如果矩阵 $X$ 满足 $A^{- 1}XA + XA + 2E = O$，求矩阵 $X$。
+
+**三、（15 分）**解线性方程组 $\left\{ \begin{matrix}
+x + y + z = 1 \\
+ax + by + cz = d \\
+a^{2}x + b^{2}y + c^{2}z = d^{2}
+\end{matrix} \right.\$
+
+**四、（15 分）**(1) 设 $n$ 阶矩阵 $A$ 的特征值为 $\lambda_{1},\lambda_{2},\cdots,\lambda_{n}$，求矩阵 $C = \begin{pmatrix}
+O & A \\
+A & O
+\end{pmatrix}$ 的特征值；
+
+\(2\) 已知 $\sum_{k = 1}^{n}a_{k} = 0$，求 $n$ 阶矩阵
+
+$$A = \begin{pmatrix}
+a_{1}^{2} + 1 & a_{1}a_{2} + 1 & \cdots & a_{1}a_{n} + 1 \\
+a_{2}a_{1} + 1 & a_{2}^{2} + 1 & \cdots & a_{2}a_{n} + 1 \\
+ \vdots & \vdots & \ddots & \vdots \\
+a_{n}a_{1} + 1 & a_{n}a_{2} + 1 & \cdots & a_{n}^{2} + 1
+\end{pmatrix}$$
+
+的特征值。
+
+**五、（15 分）**已知 $A = \begin{pmatrix}
+  A_{1} \\
+  A_{2}
+  \end{pmatrix}$ 为实可逆矩阵，其中 $A_{1},A_{2}$ 分别为 $p \times n$、$(n - p) \times n$ 矩阵。
+
+(1)求二次型 $f(x_{1},x_{2},\cdots,x_{n}) = X^{T}(A_{1}^{T}A_{1} - A_{2}^{T}A_{2})X$ 的正惯性指数和负惯性指数；
+
+\(2\) 求证矩阵 $A_{1}^{T}A_{1} - A_{2}^{T}A_{2}$ 可逆。
+
+**六、（15 分）**设 $R\lbrack x\rbrack$ 是实系数多项式全体，定义其上内积函数如下：
+
+$$(f(x),g(x)) = \int_{- 1}^{1}{\frac{1}{\sqrt{1 - x^{2}}}f(x})g(x)\, dx,\forall f(x),g(x) \in R\lbrack x\rbrack.$$
+
+\(1\) 请将 $1,x,x^{2},x^{3}$ 改造为正交多项式组；
+
+\(2\) 请将多项式 $4x^{3} + 3x^{2} + 2x + 1$ 用上述正交多项式组线性表示。
+
+**七、（8 分）**设 $A$ 是 $n$ 阶实矩阵，如果对于任意 $n$ 维向量 $x$，都有 $|Ax| = |x|$，则 $A$ 是正交矩阵。
+
+**八、（7 分）**设 $E_{r},E_{s}$ 分别是 $r$ 阶和 $s$ 阶单位矩阵，$a$ 为非零常数，$A,B$ 分别为 $r \times s$ 和 $s \times r$ 矩阵。
+
+\(1\) 试求 $U,W,X,Y$ 使得
+
+$$\begin{pmatrix}
+E_{r} & O \\
+X & E_{s}
+\end{pmatrix}\begin{pmatrix}
+{aE}_{r} & A \\
+B & E_{s}
+\end{pmatrix} = \begin{pmatrix}
+{aE}_{r} & A \\
+O & Y
+\end{pmatrix}$$$$\begin{pmatrix}
+E_{r} & W \\
+O & Y
+\end{pmatrix}\begin{pmatrix}
+{aE}_{r} & A \\
+B & E_{s}
+\end{pmatrix} = \begin{pmatrix}
+{aE}_{r} & A \\
+B & E_{s}
+\end{pmatrix}.$$
+
+(2)等式 $a^{s} \cdot |{aE}_{r} - AB| = a^{r} \cdot |{aE}_{s} - BA|$ 是否成立？请详细说明理由。
+
+汇总稿所列等式未出现 $U$，此处保留原式。

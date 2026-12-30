@@ -1,0 +1,63 @@
+---
+title: "2023-2024 学年秋冬学期线性代数（甲）期末整理卷"
+date: '2026-12-30'
+category-path: [MATH, LINEAR ALGEBRA, 历年卷, 期末]
+categories: [期末, 历年卷]
+execute:
+  enabled: false
+---
+
+[返回期末复习入口](/posts/20261230-linear-algebra-final-review/) · [下载试题 PDF](/assets/exams/linear-algebra-final/2023-2024-autumn-winter/questions.pdf)
+
+本卷为整理卷，按上传合订本及对应本地源稿整理。原资料未附参考解析。
+
+## 试题
+
+**一、**已知 $A = (a_{ij})_{n \times n}$ 是一个 $n$ 阶方阵，其中 $\forall i = 1,2,\cdots,n$，$a_{ii} = 2i$；$\forall i = 1,2,\cdots,n$，$j = 1,2,\cdots,n$ 且 $i \neq j$，$a_{ij} = j$。计算 $n$ 阶行列式 $D_{n} = |A|$ 的值。
+
+**二、**设 $V$ 表示次数严格小于三的一元实系数多项式与零多项式构成的实线性空间 $R\lbrack x\rbrack_{3}$，已知向量组 (I)：$\alpha_{1} = x^{2}$，$\alpha_{2} = x$，$\alpha_{3} = 1$ 和向量组 (II)：$\beta_{1} = 3x^{2} + 2x + 1$，$\beta_{2} = 2x + 1$，$\beta_{3} = 3x + 4$ 都是 $V$ 的基。
+
+\(1\) 求基 (I) 到基 (II) 的过渡矩阵 $M_{1}$；
+
+\(2\) 求基 (II) 到基 (I) 的过渡矩阵 $M_{2}$；
+
+\(3\) 问等式 $M_{1}M_{2} = E$ 是否成立？
+
+\(4\) 求向量 $\alpha = 3\alpha_{1} + 7\alpha_{2} + 6\alpha_{3}$ 在基 (II) 下的坐标。
+
+**三、**设 $\lambda$ 为实常数，求解四元非齐次线性方程组
+
+$$\left\{ \begin{matrix}
+\lambda x_{1} + x_{2} + x_{3} + x_{4} = 1 \\
+x_{1} + \lambda x_{2} + x_{3} + x_{4} = 1 \\
+x_{1} + x_{2} + \lambda x_{3} + x_{4} = 2
+\end{matrix} \right.\ $$
+
+**四、**设 $\alpha,\beta$ 是 $R^{2024}$ 中的两个列向量，令矩阵 $A = \alpha\beta^{T}$，已知 $R^{2024}$ 中的向量组 $\alpha,\eta_{1},\eta_{2},\cdots,\eta_{2023}$ 线性无关且满足 $\forall i = 1,2,\cdots,2023$，$\beta^{T}\eta_{i} = 0$。(1) 证明：$\alpha$ 是矩阵 $A$ 的一个特征向量；(2) 证明：$A$ 可在实数域上相似对角化。
+
+**五、**设 $R^{3 \times 3}$ 是所有三阶实方阵的全体在矩阵的加法和实数与矩阵的数乘运算下所构成的实线性空间，已知矩阵 $A = \begin{pmatrix}
+0 & 0 & 0 \\
+1 & 0 & 0 \\
+0 & 1 & 0
+\end{pmatrix}$，令 $W = \{ X \in R^{3 \times 3}\,|\, AX = XA\}$。
+
+\(1\) 证明：$W$ 是 $R^{3 \times 3}$ 的子空间；
+
+\(2\) 假设有矩阵 $B = (b_{ij})_{3 \times 3}$，使得 $BA = AB$，证明：$B = b_{31}A^{2} + b_{21}A + b_{11}E$；
+
+\(3\) 求 $W$ 的维数 $\dim W$。
+
+**六、**设 $t$ 实常数，问当 $t$ 取何值时，实二次型
+
+$$f(x_{1},x_{2},x_{3}) = t(x_{1}^{2} + x_{2}^{2} + x_{3}^{2}) + 2x_{1}x_{2} - 2x_{2}x_{3} + 2x_{1}x_{3}$$
+
+正定？
+
+**七、**设 $A = (a_{ij})$ 是一个 $n( \geq 2)$ 阶实对称矩阵，$B$ 是所有元素均为 $1$ 的一个 $n$ 阶方阵，已知 $tr(A) = n - 1$ 且 $\forall i = 1,2,\cdots,n$，$\sum_{j = 1}^{n}a_{ij} = 0$，证明：$\exists a \in R$ 使得 $A^{\ast} = aB$。
+
+**八、** (1) 设 $A$ 是一个 $n$ 阶正定矩阵，$\alpha,\beta$ 为任意两个 $n$ 维实列向量，证明：$(\alpha^{T}\beta)^{2} \leq (\alpha^{T}A\alpha) \cdot (\beta^{T}A^{- 1}\beta)$；
+
+\(2\) 设 $A,B,C,D$ 是 $2^{2024}$ 阶实方阵，并且 $\forall k \in Z^{+}$，行列式 $\left| \begin{matrix}
+kE + A & B \\
+C & D
+\end{matrix} \right| = 0$，证明：$|D| = 0$。
