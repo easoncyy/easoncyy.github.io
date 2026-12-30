@@ -1,7 +1,7 @@
 ---
 title: "2025-2026 学年秋冬学期线性代数（甲）期末原卷重排"
 date: '2026-12-30'
-category-path: [MATH, LINEAR ALGEBRA, 历年卷, 期末]
+category-path: [MATH, LINEAR-ALGEBRA, 历年卷, 期末]
 categories: [期末, 历年卷]
 execute:
   enabled: false

@@ -2,7 +2,7 @@
 title: "线性代数（甲）期末复习入口"
 description: "2016–2026 十三套期末试卷，在线题目、分卷打印与合订本。"
 date: '2026-12-30'
-category-path: [MATH, LINEAR ALGEBRA, 历年卷, 期末]
+category-path: [MATH, LINEAR-ALGEBRA, 历年卷, 期末]
 categories: [期末, 复习指南]
 ---
 
