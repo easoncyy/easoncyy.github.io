@@ -32,8 +32,18 @@ document.addEventListener('DOMContentLoaded',()=>{
     }
     const roots=document.createElement('div');roots.className='directory-root-list';branch(roots,[]);category.append(roots);
   }
+  const rendered = new WeakSet();
+  let queue = window.MathJax?.startup?.promise || Promise.resolve();
   function showDay(resetAnswers=false){
     days.forEach(el=>el.hidden=el.dataset.date!==selected);
+    const day=days.find(el=>!el.hidden);
+    if(day && !rendered.has(day) && window.MathJax?.typesetPromise){
+      rendered.add(day);
+      queue=queue.then(()=>MathJax.typesetPromise([day])).catch(error=>{
+        rendered.delete(day);
+        console.error(error);
+      });
+    }
     if(resetAnswers)document.querySelectorAll('.problem-answer').forEach(el=>el.open=false);
     let count=0;
     questions.forEach(q=>{
