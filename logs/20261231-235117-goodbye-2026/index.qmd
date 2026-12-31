@@ -1,0 +1,19 @@
+---
+title: "再见，2026"
+date: "2026-12-31T23:51:17+08:00"
+entry-signature: "52f316e9ea78b6e226b6817fa91314a9f5c2487f3b1e84bec62429992a735fa8"
+---
+
+::: {.log-photo-grid}
+
+![](/assets/log/20261231-235117-goodbye-2026/photo-01.jpg)
+
+![](/assets/log/20261231-235117-goodbye-2026/photo-02.jpg)
+
+![](/assets/log/20261231-235117-goodbye-2026/photo-03.jpg)
+
+![](/assets/log/20261231-235117-goodbye-2026/photo-04.jpg)
+
+![](/assets/log/20261231-235117-goodbye-2026/photo-05.jpg)
+
+:::

@@ -1,5 +1,51 @@
 ::: {.log-stream}
 
+::: {#20261231-235117-goodbye-2026 .log-entry}
+
+```{=html}
+
+<div class="log-stamp"><time datetime="2026-12-31T23:51:17+08:00">2026-12-31 23:51:17 +0800</time></div>
+
+```
+
+::: {.log-payload}
+
+```{=html}
+
+<p class="log-entry-title">再见，2026</p>
+
+```
+
+::: {.log-photo-grid}
+
+![](/assets/log/20261231-235117-goodbye-2026/photo-01.jpg)
+
+![](/assets/log/20261231-235117-goodbye-2026/photo-02.jpg)
+
+![](/assets/log/20261231-235117-goodbye-2026/photo-03.jpg)
+
+![](/assets/log/20261231-235117-goodbye-2026/photo-04.jpg)
+
+![](/assets/log/20261231-235117-goodbye-2026/photo-05.jpg)
+
+:::
+
+```{=html}
+
+<details id="comments-20261231-235117-goodbye-2026" class="log-comments" data-comment-term="/logs/20261231-235117-goodbye-2026/">
+
+<summary>comments/ <span>评论</span></summary>
+
+<div class="log-comments-body"><p class="log-comments-status" aria-live="polite">展开后加载评论，使用 GitHub 账号参与讨论。</p><div class="log-comments-widget"></div></div>
+
+</details>
+
+```
+
+:::
+
+:::
+
 ::: {#20261230-233057-entry .log-entry}
 
 ```{=html}
