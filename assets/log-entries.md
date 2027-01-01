@@ -1,5 +1,41 @@
 ::: {.log-stream}
 
+::: {#20270101-233619-entry .log-entry}
+
+```{=html}
+
+<div class="log-stamp"><time datetime="2027-01-01T23:36:19+08:00">2027-01-01 23:36:19 +0800</time></div>
+
+```
+
+::: {.log-payload}
+
+```{=html}
+
+<p class="log-entry-title"></p>
+
+```
+
+微积分越复习越不专注，好烦
+
+![](/assets/log/20270101-233619-entry/photo-01.jpg)
+
+```{=html}
+
+<details id="comments-20270101-233619-entry" class="log-comments" data-comment-term="/logs/20270101-233619-entry/">
+
+<summary>comments/ <span>评论</span></summary>
+
+<div class="log-comments-body"><p class="log-comments-status" aria-live="polite">展开后加载评论，使用 GitHub 账号参与讨论。</p><div class="log-comments-widget"></div></div>
+
+</details>
+
+```
+
+:::
+
+:::
+
 ::: {#20261231-235117-goodbye-2026 .log-entry}
 
 ```{=html}

@@ -1,0 +1,42 @@
+---
+title: "区间重叠时，凸函数的增量还单调吗？"
+category-path: ["MATH", "CALCULUS", "凸性"]
+tags: ["凸函数", "不等式"]
+source: "《微积分错题与类题-01合订本》第 2-3 题整理"
+draft: false
+---
+
+设 $f$ 在区间 $I$ 上为凸函数，固定 $h>0$。证明
+$$
+g(x)=f(x+h)-f(x)
+$$
+在所有满足 $x,x+h\in I$ 的点上单调不减。证明须覆盖两个长度为 $h$ 的区间重叠的情形。
+
+<!-- answer -->
+
+任取 $x<y$，且 $x,x+h,y,y+h\in I$，记 $d=y-x>0$。把中间的两个点都表示成外侧端点 $x$ 与 $y+h$ 的凸组合：
+$$
+\begin{aligned}
+x+h&=\frac{d}{d+h}x+\frac{h}{d+h}(y+h),\\
+y&=\frac{h}{d+h}x+\frac{d}{d+h}(y+h).
+\end{aligned}
+$$
+由凸性，
+$$
+\begin{aligned}
+f(x+h)&\le\frac{d}{d+h}f(x)+\frac{h}{d+h}f(y+h),\\
+f(y)&\le\frac{h}{d+h}f(x)+\frac{d}{d+h}f(y+h).
+\end{aligned}
+$$
+两式相加，系数恰好相消为 $1$，得到
+$$
+f(x+h)+f(y)\le f(x)+f(y+h).
+$$
+移项即为
+$$
+\boxed{f(x+h)-f(x)\le f(y+h)-f(y)}.
+$$
+
+当 $0<d<h$ 时，两个区间重叠。上面的凸组合仍然成立，故无需另外分类，也无需假设 $f$ 可导。
+
+**复盘要点**　直接比较两条不相交割线，无法覆盖重叠情形。改用共同的外侧端点，写出两组互补权重，再相加，就能统一证明。
