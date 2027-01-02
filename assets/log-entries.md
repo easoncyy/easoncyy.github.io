@@ -1,5 +1,39 @@
 ::: {.log-stream}
 
+::: {#20270102-234202-entry .log-entry}
+
+```{=html}
+
+<div class="log-stamp"><time datetime="2027-01-02T23:42:02+08:00">2027-01-02 23:42:02 +0800</time></div>
+
+```
+
+::: {.log-payload}
+
+```{=html}
+
+<p class="log-entry-title"></p>
+
+```
+
+![](/assets/log/20270102-234202-entry/photo-01.jpg)
+
+```{=html}
+
+<details id="comments-20270102-234202-entry" class="log-comments" data-comment-term="/logs/20270102-234202-entry/">
+
+<summary>comments/ <span>评论</span></summary>
+
+<div class="log-comments-body"><p class="log-comments-status" aria-live="polite">展开后加载评论，使用 GitHub 账号参与讨论。</p><div class="log-comments-widget"></div></div>
+
+</details>
+
+```
+
+:::
+
+:::
+
 ::: {#20270101-233619-entry .log-entry}
 
 ```{=html}
